@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.log
+.venv/
+venv/
+.idea/
+.cursor/
+
+# Generated experiment artifacts (run_experiments.py / visualize.py / snapshot runs)
+experiments/*
+!experiments/relu_paper/
+experiments/relu_paper/**/runs/
+
+# LaTeX / PDF build scratch files
+*.aux
+*.out
+paper/draft_tmp_*
+paper/draft_build.pdf
+
+# Local download / scratch artifacts
+*.tar.gz
+h500_checkpoints.tar.gz
+

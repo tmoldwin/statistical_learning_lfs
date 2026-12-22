@@ -1,0 +1,382 @@
+\documentclass{article}
+
+% Official NeurIPS 2026 style (change 'preprint' -> 'main' for anonymous submission)
+\usepackage[preprint,nonatbib]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{xcolor}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\hypersetup{colorlinks=true,citecolor=blue!60!black,linkcolor=blue!60!black,urlcolor=blue!60!black}
+
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Qmin}{\mathcal{Q}_{\min}}
+\newcommand{\Mmin}{\mathcal{M}_{\min}}
+\newcommand{\Trie}{\mathcal{T}}
+\newcommand{\SDFA}{\mathcal{S}_{\mathrm{DFA}}}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Lookback, Prefixes, and Minimal Automata:\\
+What Predictive Recurrent Networks Store Under Capacity Limits}
+
+\author{%
+  Toviah Moldwin \qquad Raneem Mahajne \qquad Idan Segev \\
+  Edmond and Lily Safra Center for Brain Sciences \\
+  The Hebrew University of Jerusalem
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+When a recurrent neural network (RNN) learns to predict the next character in an unsegmented stream of words, its hidden activity can solve the task in multiple ways. We study this problem through three questions: (1) \emph{what} information the network stores (a $k$-letter lookback buffer, the current-word prefix / trie, or the minimal deterministic finite automaton); (2) \emph{how} that information is organized in hidden-state geometry; and (3) \emph{how} network size ($H$) and task complexity shape that geometry. We train single-layer Elman RNNs with plain SGD across a $2{,}500$-run sweep crossing minimal DFA size ($4$--$100$ states) with hidden width ($H = 4$--$100$), alongside controlled vocabularies that vary minimal DFA size and prefix count independently. First, minimal DFA size governs learning time, hidden-state dimensionality ($d_{90} \approx 0.32 \times \mathrm{DFA}$), weight scale, and solvability, whereas prefix count has little effect on geometry and hidden width constrains geometry mainly when $H$ falls below the DFA size. Second, state information is distributed across a low-dimensional population subspace: single units gain no selectivity over initialization, and minimal-DFA decoding saturates in the leading principal components at a depth $k_{90}$ set by minimal DFA size. Third, hidden capacity selects which representation persists: wide networks ($H > |\Qmin|$) retain previous-word letters in deeper, low-variance PCs like a $k$-letter lookback buffer, whereas tight networks ($H < |\Qmin|$) erase previous-word letters across all PCs while preserving current-word prefixes above the minimal-DFA baseline.
+\end{abstract}
+
+\section{Introduction}
+
+An RNN trained to predict the next character in an unspaced stream of words learns to generate valid words and place uncertainty at word boundaries (Elman, 1990; Cleeremans et al., 1989). Because many internal mechanisms can produce the same next-character predictions, behavioral accuracy leaves open how the network actually represents the stream. The same question arises in mechanistic interpretability, which asks whether sequence models recover minimal predictive states (Crutchfield \& Young, 1989; Liu et al., 2023; Shai et al., 2024), and in cognitive science, where infants, adults, and rats segment words from continuous speech without pauses or explicit feedback (Saffran et al., 1996; Aslin et al., 1998; Toro \& Trobal\'on, 2005; Pelucchi et al., 2009). Recurrent networks are widely used to model neural population dynamics (Sussillo \& Barak, 2013; Mante et al., 2013; Barak, 2017; Vyas et al., 2020), and next-input prediction is a prominent hypothesis for cortical computation (Rao \& Ballard, 1999; Friston, 2005; Clark, 2013).
+
+We investigate predictive sequence representations in unsegmented word streams through three linked questions:
+
+\begin{enumerate}
+  \item \textbf{What information is stored?} For a finite vocabulary concatenated without spaces, three nested hypotheses describe what the hidden state $\mathbf{h}_t$ could retain at step $t$: (a) a \textbf{$k$-letter lookback buffer} holding the last $k$ characters regardless of word boundaries, like a fading-memory reservoir (Buonomano \& Maass, 2009); (b) the \textbf{current-word prefix} holding every character since the last word boundary (a prefix tree, or trie), matching cohort models of spoken-word recognition (Marslen-Wilson, 1987); or (c) the \textbf{minimal DFA state}, which merges prefixes with identical legal continuations (such as \texttt{a}, \texttt{pla}, and \texttt{sla}, all followed by \texttt{t} $\to$ \texttt{e} $\to$ word end) and collapses all completed words into one boundary state (Figure~\ref{fig:setup}A).
+  \item \textbf{How is that information stored in hidden space?} Does the network form selective single units or distributed population codes, how many dimensions does it use, how tightly do equivalent prefixes cluster, and how many leading principal components carry the minimal DFA state?
+  \item \textbf{How do network size and task complexity shape the representation?} How do hidden width $H$, minimal DFA size, and prefix count jointly determine learning time, solvability, population geometry, and which of the three storage hypotheses holds?
+\end{enumerate}
+
+The three hypotheses in Question~1 are strictly nested: a long $k$-letter buffer determines the current-word prefix, and the current-word prefix determines the minimal DFA state. Because past inputs can linger as passive echoes in unused hidden dimensions, probing a single wide network leaves an ambiguity between actively maintained state and passive lookback decay. We address all three questions by varying minimal DFA size, prefix count, and hidden width $H$ across over 2,800 single-layer Elman RNNs trained with plain SGD, progressing from a 7-word diagnostic lexicon to a $100 \times 100$ sweep of DFA size against hidden width.
+
+\section{Setup and Theoretical Intuition}
+
+\subsection{Streams, Candidate States, and Model}
+
+Streams concatenate uniformly sampled words from a finite vocabulary $\mathcal{V}$ with no spaces or boundary markers. At every character step $t$, we record three ground-truth targets corresponding to our three hypotheses: the letters $k = 1\text{--}4$ steps back (split by whether each letter belongs to the current word or the previous word), the \textbf{current-word prefix} $p_t$ (the exact partial word since the last word boundary; the set of all prefixes forms the trie $\Trie(\mathcal{V})$), and the \textbf{minimal DFA state} $q_t$ (built by looping every completed word back to the root and applying Hopcroft minimization so all completed words share one boundary state $q_{\mathrm{acc}}$).
+
+Every network is a single-layer Elman RNN of width $H$:
+\begin{equation}
+  \mathbf{h}_t = \tanh(W_{xh}\mathbf{x}_t + W_{hh}\mathbf{h}_{t-1} + \mathbf{b}_h), \qquad
+  \hat{\mathbf{p}}_{t+1} = \mathrm{softmax}(W_{\mathrm{out}}\mathbf{h}_t + \mathbf{b}_y),
+\end{equation}
+with one-hot letter input $\mathbf{x}_t$. Weights are drawn from $\mathcal{N}(0, 0.01^2)$ with zero biases and trained by truncated BPTT with vanilla SGD ($\eta = 0.01$, gradient clipping to $[-5,5]$, no dropout, no weight decay) to minimize next-character cross-entropy. Keeping the architecture and optimizer fixed makes every width and vocabulary directly comparable.
+
+\subsection{How Capacity Separates the Three Models}
+
+Three facts explain why minimal DFA size sets the network's macro-geometry and why $H = |\Qmin|$ (the number of minimal DFA states) separates a $k$-letter lookback buffer from a boundary-resetting prefix representation (proofs in Appendix~\ref{app:proofs}).
+
+\paragraph{Prediction only requires the minimal DFA.} Two prefixes in the same minimal DFA state have identical future distributions. Once the readout matches those distributions, cross-entropy applies zero expected gradient separating merged prefixes. Output rank and required hidden capacity therefore depend on $|\Qmin|$ alone. Because $\tanh$ is nonlinear, the network can pack $|\Qmin|$ states into far fewer than $|\Qmin|$ dimensions, so the task remains solvable well below $H = |\Qmin|$.
+
+\paragraph{Spare dimensions hold $k$-letter echoes; tight capacity forces cross-boundary forgetting.} Let $\SDFA = \mathrm{span}\{\bar{\mathbf{h}}(q) : q \in \Qmin\} \subset \R^H$ be the subspace spanned by the minimal-DFA state centroids. When $H > |\Qmin|$, $\dim(\SDFA) \le |\Qmin| < H$, leaving an orthogonal subspace invisible to $W_{\mathrm{out}}$ where past letters---including letters from the previous word---can decay passively as a $k$-letter echo without raising loss. When $H < |\Qmin|$, no spare directions remain. Any carryover from the previous word overlaps with active predictive directions and increases cross-entropy at word boundaries. SGD lowers the loss by suppressing cross-boundary carryover while keeping within-word transitions intact.
+
+\paragraph{High-variance DFA surface vs.\ deeper spare PCs.} Because task gradients live in $\SDFA$, the minimal DFA state concentrates in the top few principal components regardless of $H$. When $H > |\Qmin|$, passive $k$-letter echoes from the previous word occupy the deeper, low-variance PCs beyond $\SDFA$; when $H < |\Qmin|$, those spare PCs vanish and cross-boundary echoes are cleared across the entire spectrum.
+
+\subsection{Experiments and Measurements}
+
+Table~\ref{tab:suites} lists the three experimental suites. \textbf{Word error} is the fraction of free-generated characters that cannot be parsed into vocabulary words; a run is \emph{solved} once word error reaches and finishes at $\le 3\%$, and learning time is the step count to reach it. Dimensionality is $d_{90}$, the number of principal components accounting for 90\% of hidden-state variance. \textbf{Single-unit selectivity} (SI) is the mean over units of $(r_{\max} - \bar r_{\mathrm{rest}})/(r_{\max} + \bar r_{\mathrm{rest}})$ on DFA-state-averaged activity; because raw SI depends on the number of states even at initialization, we report trained minus untrained SI for the same network. \textbf{Prefix merging} is measured by the per-unit RMS Euclidean distance $d(\mathbf{h}_i, \mathbf{h}_j) = \|\mathbf{h}_i - \mathbf{h}_j\|_2 / \sqrt{H} \in [0, 2]$ between hidden states of \emph{distinct} prefixes sharing a DFA state ($d_{\mathrm{within}}$) versus prefixes in different DFA states ($d_{\mathrm{between}}$). Unlike mean-centred cosine, per-unit RMS distance is invariant to constant offsets, normalized for width $H$, and free of the $-1/(K-1)$ algebraic bias on between-state cosine. \textbf{Top-$k$ PC decoding depth} $k_{90}$ is the smallest number of leading principal components from which a linear probe achieves $\ge 90\%$ chance-corrected minimal-DFA accuracy. Linear probes use 3-fold cross-validated $L_2$-regularized logistic regression and report chance-corrected accuracy (0 = chance, 1 = perfect). Every probe is benchmarked against a \textbf{DFA-only oracle}: the same classifier applied to one-hot minimal DFA states.
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Experimental suites} (all vanilla SGD).}
+\label{tab:suites}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Suite & Vocabularies & DFA / Prefixes & $H$ & Runs (Figures) \\
+\midrule
+Diagnostic lexicon & 7 English words (len 3--5) & 9 / 23 & $50$ & 6 seeds (Figs.~\ref{fig:setup}--\ref{fig:diag}) \\
+DFA $\times$ $H$ sweep & 100 artificial prefix-free & 4--100 (step 4) & 4--100 & 2,500 (Figs.~\ref{fig:capacity}--\ref{fig:lookback}, \ref{fig:training}) \\
+DFA $\times$ prefix grid & 316 artificial prefix-free & 9--49 / 20--100 & $50$ & 316 (Fig.~\ref{fig:grid}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+
+\subsection{Diagnostic Lexicon: Population Geometry and Nested Readouts}
+
+On the 7-word diagnostic lexicon, next-character prediction solves the unsegmented stream quickly (Figure~\ref{fig:setup}C): validation cross-entropy reaches the branching floor, free-generation word error drops below 3\%, and generated word frequencies match the uniform training distribution.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig1_setup.jpg}
+  \caption{\textbf{Reference automata, setup, acquisition, and live predictions on the 7-word lexicon} (\texttt{ate, cat, hat, plate, plum, slate, slum}). \textbf{A:} Candidate representations on the 7-word lexicon: (1) a $k$-letter lookback buffer holding the last $k$ characters without word boundaries (top), (2) lookback reset at word boundaries, yielding all 23 current-word prefixes in a prefix tree (bottom left), and (3) the color-matched minimal DFA merging equivalent prefixes (9 states, bottom right). \textbf{B:} Elman RNN and BPTT setup. \textbf{C:} Cross-entropy, word error, and total-variation distance over training ($H=50$, seed 1) with pre- vs.\ post-training samples. \textbf{D:} Live hidden activations (top) aligned above next-character output probabilities (bottom; red dots = true next letter; character colors = minimal DFA state from \textbf{A}).}
+  \label{fig:setup}
+\end{figure}
+
+Live hidden activity on a test stream (Figure~\ref{fig:setup}D) and prefix-averaged activity across all 23 partial words (Figure~\ref{fig:diag}A) follow the minimal DFA closely. Inside deterministic stems, output probability locks near 1; at branching prefixes (\texttt{pl}, \texttt{sl}), probability splits evenly between \texttt{a} and \texttt{u}; and across all seven completed words, regardless of length, activity and predictions collapse onto one shared boundary pattern. Prefixes that share legal continuations form clear correlation blocks in hidden space (Figure~\ref{fig:diag}B) and cluster tightly in the leading two principal components (Figure~\ref{fig:diag}C). During closed-loop generation in that plane, each word traces a reproducible loop anchored to the shared boundary hub (Figure~\ref{fig:diag}D).
+
+Comparing all three storage hypotheses on the same distance scale orders within-group spread cleanly (Figure~\ref{fig:diag}E): repeated instances of the exact same prefix sit closest together, followed by distinct prefixes sharing a minimal DFA state, and then individual letters $0$--$4$ steps back, which grow progressively more dispersed with lag while remaining below between-group distance. In this wide network ($H = 50$ for 9 DFA states), however, a full-state linear decoder (LDA; Figure~\ref{fig:diag}F) still recovers the minimal DFA, the current-word prefix, and all $0$--$4$-back letters well above their DFA-only baselines. A single wide network therefore shows minimal-DFA macro-geometry alongside linearly readable prefix and lookback traces, motivating a systematic sweep of task complexity and hidden width.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig2_7word_demo.jpg}
+  \caption{\textbf{Prefix activations, population geometry, and linear decoding on the 7-word lexicon} ($H=50$, seed 1). \textbf{A:} Prefix-averaged hidden activations (top) and next-letter probabilities (bottom) across all 23 prefixes (colored by minimal DFA state). \textbf{B:} Pairwise Pearson correlation matrix across the 23 prefixes. \textbf{C:} 2D PCA of averaged prefix states. \textbf{D:} One closed-loop rollout trajectory per word in the same PCA plane (circles = word start, stars = word end). \textbf{E:} Pairwise per-unit RMS Euclidean distance $\|\mathbf{h}_i - \mathbf{h}_j\|_2/\sqrt{H}$ (within vs.\ between; $^{***}\,p < 10^{-3}$, per-class paired $t$-test) for distinct prefixes sharing a minimal DFA state (black), exact prefix repeats (purple), and letters 0--4 steps back (0 back = current character). \textbf{F:} Chance-corrected full-state linear decoding (3-fold LDA) for the same targets against their DFA-only oracles (dotted; $^{***}\,p < 10^{-3}$, one-sided binomial test vs.\ oracle).}
+  \label{fig:diag}
+\end{figure}
+
+\subsection{How Task Complexity and Network Size Shape Geometry}\label{sec:capacity}
+
+In random vocabularies, minimal DFA size and prefix count (trie size) are strongly correlated, so we first decoupled them across 316 artificial vocabularies at fixed $H=50$ (Appendix Figure~\ref{fig:grid}). Joint standardized regressions confirm that hidden-state dimensionality and geometry are governed by minimal DFA size ($d_{90}$: $\beta_{\mathrm{DFA}} = 0.94$, $\beta_{\mathrm{prefix}} = -0.03$, $R^2 = 0.86$; $\Delta\cos$: $\beta_{\mathrm{DFA}} = -0.79$, $\beta_{\mathrm{prefix}} = -0.03$); increasing prefix count slows learning modestly because individual words become rarer ($\log_{10}$ steps: $\beta_{\mathrm{DFA}} = 0.75$, $\beta_{\mathrm{prefix}} = 0.26$), while recruiting essentially no additional dimensions. From here on we vary minimal DFA size directly.
+
+We crossed minimal DFA size (4--100 states) with hidden width ($H = 4$--$100$) across 2,500 runs (Figure~\ref{fig:capacity}). Networks fail to solve the task only when $H$ is roughly four to five times smaller than the minimal DFA (Figure~\ref{fig:capacity}A, grey). Across solved runs, minimal DFA size orders every geometric quantity, and curves for different hidden widths largely overlap whenever $H$ exceeds the DFA size:
+
+\begin{itemize}
+  \item \textbf{Learning time} increases steadily with minimal DFA size on a log scale, with only a small speedup at larger $H$ (Figure~\ref{fig:capacity}A).
+  \item \textbf{Dimensionality} grows linearly with minimal DFA size ($d_{90} \approx 0.32 \times \mathrm{DFA}$) whenever $H \ge \mathrm{DFA}$, and is capped by $H$ below the diagonal (Figure~\ref{fig:capacity}B). The PCA spectrum flattens as DFA size grows (Figure~\ref{fig:capacity}F), and hidden-unit rasters shift from sparse repeating motifs in small DFAs to dense population patterns in large DFAs (Figure~\ref{fig:capacity}G).
+  \item \textbf{Distributed coding without single-unit selectivity.} Training produces essentially zero change in single-unit selectivity relative to the untrained network at initialization across the entire sweep (Figure~\ref{fig:capacity}C). State encoding is distributed across the population.
+  \item \textbf{DFA separation margin.} For ample $H$, the distance margin between different and same DFA states ($d_{\mathrm{between}} - d_{\mathrm{within}}$) shrinks steadily as more states are packed into hidden space (Figure~\ref{fig:capacity}D). Along the tight-capacity edge ($H < \mathrm{DFA}$; inset), this margin rebounds sharply as tighter networks push distinct DFA states further apart toward $\tanh$ saturation while merging equivalent prefixes more closely together.
+  \item \textbf{Low-dimensional minimal-DFA readout.} Linear decoding of the minimal DFA state saturates rapidly with the number of leading principal components (Figure~\ref{fig:capacity}E). The number of PCs needed to reach 90\% chance-corrected decoding ($k_{90}$; inset) increases steadily with minimal DFA size and depends little on hidden width $H$ once the task is solved.
+\end{itemize}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig3_capacity_scaling.jpg}
+  \caption{\textbf{Minimal DFA size sets learning time and geometry across 2,500 networks} (DFA size 4--100 $\times$ $H = 4$--$100$, step 4; 4 vocabularies per DFA size; solved runs only, median over vocabularies). Lines in \textbf{A--D} are hidden sizes (green, darker = larger $H$); lines in \textbf{E--F} are minimal DFA sizes (viridis, purple = small, yellow = large); red dashed line = $H = \mathrm{DFA}$. \textbf{A:} $\log_{10}$ steps to $\le 3\%$ word error; inset: full DFA $\times$ $H$ map (grey = unsolved; dashed = $H = \mathrm{DFA}$). \textbf{B:} $d_{90}$; inset: full DFA $\times$ $H$ map (grey = unsolved; dashed = $H = \mathrm{DFA}$). \textbf{C:} Trained minus untrained single-unit selectivity (DFA state). \textbf{D:} Between minus within DFA per-unit RMS Euclidean distance ($d_{\mathrm{between}} - d_{\mathrm{within}}$, where $d = \|\mathbf{h}_i - \mathbf{h}_j\|_2/\sqrt{H}$). \textbf{E:} Chance-corrected linear decoding of the minimal DFA state from top-$k$ PCs; inset: full DFA $\times$ $H$ map of $k_{90}$ (PCs needed for $\ge 90\%$ DFA decoding). \textbf{F:} Percent variance per PC; inset: full DFA $\times$ $H$ map of participation ratio ($\PR$). \textbf{G:} Hidden-unit activity over 120 characters at $H = 48$ for 8, 48, and 96 DFA states (units sorted by PC1 loading).}
+  \label{fig:capacity}
+\end{figure}
+
+\subsection{Capacity Separates \texorpdfstring{$k$}{k}-Letter Lookback From Current-Word Prefix Storage}\label{sec:lookback}
+
+To determine which of the three storage hypotheses holds as capacity changes, Figure~\ref{fig:lookback} plots every readout against capacity load $\mathrm{DFA}/H$ and benchmarks it against the DFA-only oracle.
+
+At ample capacity ($\mathrm{DFA}/H < 1$), hidden activity behaves like a $k$-letter lookback buffer. Letters 1--4 back and the current-word prefix remain far above their DFA-only oracles through the end of training (Figure~\ref{fig:lookback}B). At tight capacity ($\mathrm{DFA}/H > 1$), those same $k$-back readouts peak early alongside the DFA and then decay back toward their oracles while word accuracy rises and validation cross-entropy continues to fall (Figure~\ref{fig:lookback}A). Across the full sweep, post-peak decay is near zero below $\mathrm{DFA}/H = 1$ and rises sharply above it (Figure~\ref{fig:lookback}C), pulling final $k$-back decoding down toward the oracle once $\mathrm{DFA}/H > 1$ (Figure~\ref{fig:lookback}D).
+
+Splitting the $k$-back letters by word boundary shows that tight networks selectively erase the previous word. Letters belonging to the \emph{current} word stay near ceiling well past $\mathrm{DFA}/H = 1$ and remain well above their DFA oracles even at the highest loads, and the current-word prefix (trie) tracks them closely (Figure~\ref{fig:lookback}E). By contrast, letters from the \emph{previous} word begin dropping right at $\mathrm{DFA}/H = 1$ and collapse all the way onto the DFA-only oracle at high load (Figure~\ref{fig:lookback}F).
+
+Inspecting decoding as a function of the leading $k$ principal components separates all three storage models cleanly across the spectrum (Figure~\ref{fig:lookback}G--I). At $\mathrm{DFA} = 48$, an ample network ($H = 100$; \textbf{H}) saturates minimal DFA, prefix, and current-word letters in the top few PCs while carrying previous-word 1- and 2-back letters in the deeper spare PCs; a tight network ($H = 16$; \textbf{G}) eliminates previous-word 2-back across the entire spectrum and suppresses previous-word 1-back near its oracle. Summarizing PC depth across all $(\mathrm{DFA}, H)$ via $k_{80}/d_{90}$ (the number of top PCs needed to reach 80\% of a run's above-oracle decoding, normalized by its own $d_{90}$) reveals a strict vertical hierarchy across the entire sweep (Figure~\ref{fig:lookback}I): the minimal DFA sits at the top of the spectrum, followed by the current-word prefix and current-word letters, while previous-word letters occupy the low-variance tail beyond $d_{90}$ and vanish at high load. Under tight capacity, the network discards cross-boundary $k$-letter lookback while retaining the current-word prefix on top of the minimal-DFA geometry.
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig4_lookback_vs_prefix.jpg}
+  \caption{\textbf{Capacity load separates $k$-letter lookback from current-word prefix storage} (solved runs only from the 2,500-run sweep; $\mathrm{DFA}/H$ on log axes, red dashed = $\mathrm{DFA}/H = 1$; dotted = DFA-only oracle; mean $\pm$ s.e.m.\ per load bin). \textbf{A--B:} Decoding over training for DFA $= 48$ at $H = 16$ (\textbf{A}, tight) and $H = 100$ (\textbf{B}, ample): minimal DFA, current-word prefix (trie), 1--4 letters back, word accuracy, and inverted validation cross-entropy (right axis). \textbf{C:} Post-peak decay (peak $-$ final) of $k$-back letter decoding. \textbf{D:} Final $k$-back letter decoding, all letters. \textbf{E:} Same-word $k$-back letter decoding (circles) plus current-word prefix (trie, purple diamonds) and its DFA-only oracle. \textbf{F:} Previous-word $k$-back letter decoding (triangles). \textbf{G--H:} Linear decoding from top-$k$ PCs for DFA $= 48$ (mean $\pm$ s.e.m.\ over 4 vocabularies) at tight capacity ($H = 16$, \textbf{G}) and ample capacity ($H = 100$, \textbf{H}). \textbf{I:} Scale-free depth in the PC spectrum across the full DFA $\times$ $H$ sweep (148-run grid): top PCs needed to reach 80\% of above-oracle decoding divided by each run's $d_{90}$ ($k_{80}/d_{90}$; shared legend across \textbf{G--I}).}
+  \label{fig:lookback}
+\end{figure}
+
+\section{Discussion}
+
+Returning to our three questions yields a unified picture of predictive sequence representation under capacity limits.
+
+\paragraph{What is stored, and how capacity selects it.} Whether a predictive RNN stores a $k$-letter lookback buffer, the current-word prefix, or the minimal DFA depends on hidden capacity relative to minimal DFA size. Minimal DFA size governs what the network must allocate: learning time, dimensionality, weight norms, and solvability scale with $|\Qmin|$ independently of the number of distinct prefixes. Above $H = |\Qmin|$, spare PCs allow past inputs to linger so the hidden state looks like a $k$-letter lookback buffer to any linear probe. Below $H = |\Qmin|$, SGD strips out previous-word letters across all PCs while leaving within-word letters and the current-word prefix intact above the DFA-only oracle. Because passive echoes and active state are both linearly decodable at a single hidden width (Crutchfield \& Young, 1989; Littman et al., 2001; Liu et al., 2023; Shai et al., 2024), separating them requires sweeping capacity across $H = |\Qmin|$ against a minimal-state oracle and inspecting top-$k$ PCs.
+
+\paragraph{How information is organized in hidden space.} Across the entire sweep, representations are distributed across the population with no gain in single-unit selectivity, minimal-DFA decoding concentrates in a low-dimensional leading-PC subspace governed by minimal DFA size, and equivalent prefixes cluster within that subspace while the separation margin shrinks as more states are packed in. Over-training trajectories, which collapse onto a shared sequence when aligned to each run's solve time, are documented in Appendix~\ref{app:training}.
+
+\paragraph{Implications for biological sequence learning.} Unsegmented word streams are the standard testbed for statistical learning in infants and adults (Saffran et al., 1996; Aslin et al., 1998; Frank et al., 2010), where transitional-probability accounts have long been compared with word-chunking models (Perruchet \& Vinter, 1998; Goldwater et al., 2009; French et al., 2011; Thiessen et al., 2013). Human and animal recordings show that statistical learning reshapes cortical and hippocampal representations (Schapiro et al., 2013, 2017; Batterink \& Paller, 2017; Batterink et al., 2019; Henin et al., 2021) and tracks unfolding phoneme sequences and lexical predictions (Gwilliams et al., 2022; Heilbron et al., 2022), while sequence learning in mouse hippocampus produces state-machine-like codes (Sun et al., 2025). Our networks yield concrete, testable geometric signatures: population dimensionality scales with minimal DFA size, current-word prefixes remain distinguishable even under tight capacity while previous-word history is cleared at boundaries, and minimal-DFA decoding saturates in a compact leading-PC subspace set by DFA size. All experiments use single-layer Elman RNNs trained with vanilla SGD on discrete, noiseless, uniform word streams; extending these tests to gated architectures, Transformers, and noisy or frequency-skewed streams, as well as deriving an exact formula for the solvability boundary ($H \approx |\Qmin|/4$ to $|\Qmin|/5$), are natural next steps.
+
+\FloatBarrier
+\section*{References}
+\small
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}}
+\item Aslin, R. N., Saffran, J. R., \& Newport, E. L. (1998). Computation of conditional probability statistics by 8-month-old infants. \emph{Psychological Science}, 9(4), 321--324.
+\item Barak, O. (2017). Recurrent neural networks as versatile tools of neuroscience research. \emph{Current Opinion in Neurobiology}, 46, 1--6.
+\item Batterink, L. J., \& Paller, K. A. (2017). Online neural monitoring of statistical learning. \emph{Cortex}, 90, 31--45.
+\item Batterink, L. J., Paller, K. A., \& Reber, P. J. (2019). Understanding the neural bases of implicit and statistical learning. \emph{Topics in Cognitive Science}, 11(3), 482--503.
+\item Buonomano, D. V., \& Maass, W. (2009). State-dependent computations: Spatiotemporal processing in cortical networks. \emph{Nature Reviews Neuroscience}, 10(2), 113--125.
+\item Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. \emph{Behavioral and Brain Sciences}, 36(3), 181--204.
+\item Cleeremans, A., Servan-Schreiber, D., \& McClelland, J. L. (1989). Finite state automata and simple recurrent networks. \emph{Neural Computation}, 1(3), 372--381.
+\item Crutchfield, J. P., \& Young, K. (1989). Inferring statistical complexity. \emph{Physical Review Letters}, 63(2), 105--108.
+\item Elman, J. L. (1990). Finding structure in time. \emph{Cognitive Science}, 14(2), 179--211.
+\item Frank, M. C., Goldwater, S., Griffiths, T. L., \& Tenenbaum, J. B. (2010). Modeling human performance in statistical word segmentation. \emph{Cognition}, 117(2), 107--125.
+\item French, R. M., Addyman, C., \& Mareschal, D. (2011). TRACX: A recognition-based connectionist framework for sequence segmentation and chunk extraction. \emph{Psychological Review}, 118(4), 614--636.
+\item Friston, K. (2005). A theory of cortical responses. \emph{Philosophical Transactions of the Royal Society B}, 360(1456), 815--836.
+\item Goldwater, S., Griffiths, T. L., \& Johnson, M. (2009). A Bayesian framework for word segmentation: Exploring the effects of context. \emph{Cognition}, 112(1), 21--54.
+\item Gwilliams, L., King, J.-R., Marantz, A., \& Poeppel, D. (2022). Neural dynamics of phoneme sequences reveal position-invariant code for content and order. \emph{Nature Communications}, 13, 6606.
+\item Heilbron, M., Armeni, K., Schoffelen, J.-M., Hagoort, P., \& de Lange, F. P. (2022). A hierarchy of linguistic predictions during natural language comprehension. \emph{Proceedings of the National Academy of Sciences}, 119(32), e2201968119.
+\item Henin, S., Turk-Browne, N. B., Friedman, D., Liu, A., Dugan, P., Flinker, A., Doyle, W., Devinsky, O., \& Melloni, L. (2021). Learning hierarchical sequence representations across human cortex and hippocampus. \emph{Science Advances}, 7(8), eabc4530.
+\item Littman, M. L., Sutton, R. S., \& Singh, S. (2001). Predictive representations of state. \emph{Advances in Neural Information Processing Systems}, 14.
+\item Liu, B., Ash, J. T., Goel, S., Krishnamurthy, A., \& Zhang, C. (2023). Transformers learn shortcuts to automata. \emph{International Conference on Learning Representations (ICLR)}.
+\item Mante, V., Sussillo, D., Shenoy, K. V., \& Newsome, W. T. (2013). Context-dependent computation by recurrent dynamics in prefrontal cortex. \emph{Nature}, 503(7474), 78--84.
+\item Marslen-Wilson, W. D. (1987). Functional parallelism in spoken word-recognition. \emph{Cognition}, 25(1--2), 71--102.
+\item Pelucchi, B., Hay, J. F., \& Saffran, J. R. (2009). Statistical learning in a natural language by 8-month-old infants. \emph{Child Development}, 80(3), 674--685.
+\item Perruchet, P., \& Vinter, A. (1998). PARSER: A model for word segmentation. \emph{Journal of Memory and Language}, 39(2), 246--263.
+\item Rao, R. P., \& Ballard, D. H. (1999). Predictive coding in the visual cortex: A functional interpretation of some extra-classical receptive-field effects. \emph{Nature Neuroscience}, 2(1), 79--87.
+\item Saffran, J. R., Aslin, R. N., \& Newport, E. L. (1996). Statistical learning by 8-month-old infants. \emph{Science}, 274(5294), 1926--1928.
+\item Schapiro, A. C., Rogers, T. T., Cordova, N. I., Turk-Browne, N. B., \& Botvinick, M. M. (2013). Neural representations of events arise from temporal community structure. \emph{Nature Neuroscience}, 16(4), 486--492.
+\item Schapiro, A. C., Turk-Browne, N. B., Botvinick, M. M., \& Norman, K. A. (2017). Complementary learning systems within the hippocampus: A neural network modelling approach to reconciling episodic memory with statistical learning. \emph{Philosophical Transactions of the Royal Society B}, 372(1711), 20160049.
+\item Shai, A. S., Marzen, S. E., Teixeira, L., Oldenziel, A. G., \& Riechers, P. M. (2024). Transformers represent belief state geometry in their residual stream. \emph{Advances in Neural Information Processing Systems}, 37.
+\item Sun, W., Winnubst, J., Natrajan, M., Lai, C., Kajikawa, K., Bast, A., Michaelos, M., Gattoni, R., Stringer, C., Flickinger, D., Fitzgerald, J. E., \& Spruston, N. (2025). Learning produces an orthogonalized state machine in the hippocampus. \emph{Nature}, 640(8057), 165--175.
+\item Sussillo, D., \& Barak, O. (2013). Opening the black box: Low-dimensional dynamics in high-dimensional recurrent neural networks. \emph{Neural Computation}, 25(3), 626--649.
+\item Thiessen, E. D., Kronstein, A. T., \& Hufnagle, D. G. (2013). The extraction and integration framework: A two-process account of statistical learning. \emph{Psychological Bulletin}, 139(4), 792--814.
+\item Toro, J. M., \& Trobal\'on, J. B. (2005). Statistical computations over a speech stream in a rodent. \emph{Perception \& Psychophysics}, 67(5), 867--875.
+\item Vyas, S., Golub, M. D., Sussillo, D., \& Shenoy, K. V. (2020). Computation through neural population dynamics. \emph{Annual Review of Neuroscience}, 43, 249--275.
+\end{list}
+
+\clearpage
+\appendix
+\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\theHfigure}{A\arabic{figure}}
+\setcounter{figure}{0}
+\normalsize
+
+\section{Formal Statements and Proofs}\label{app:proofs}
+
+Let $\mathcal{V} \subset \Sigma^+$ be a finite prefix-free vocabulary with prefix set (trie) $\Trie(\mathcal{V})$ and Myhill--Nerode minimal DFA $\Mmin(\mathcal{V}) = (\Qmin, \Sigma, \delta, q_{\mathrm{acc}})$, with quotient map $\pi: \Trie(\mathcal{V}) \to \Qmin$, $q_t = \pi(p_t)$. For each $q \in \Qmin$, let $\mathbf{p}^*(q) \in \Delta^{|\Sigma|-1}$ denote the true conditional next-symbol distribution $P(x_{t+1} \mid q_t = q)$ and $\mathcal{H}^* = \E[H(\mathbf{p}^*(q_t))]$ the branching entropy floor.
+
+\begin{proposition}[Minimal-DFA Sufficiency and Output-Rank Lower Bound]
+\begin{enumerate}
+  \item The minimal DFA state $q_t = \pi(p_t)$ is a minimal sufficient statistic of the history $x_{1:t}$ for all future symbols $x_{t+1:\infty}$ and for the next-symbol cross-entropy objective $\mathcal{L}$.
+  \item Let $r_{\mathrm{out}}$ be the minimum rank of a linear readout $W_{\mathrm{out}}\mathbf{h}(q) + \mathbf{b}_y$ matching $\mathbf{p}^*(q)$ within $\varepsilon$ KL divergence across all $q \in \Qmin$. Any RNN achieving $\mathcal{L} \le \mathcal{H}^* + \varepsilon$ satisfies $H \ge \mathrm{rank}(W_{\mathrm{out}}) \ge r_{\mathrm{out}}$, where $r_{\mathrm{out}} \le \min(|\Qmin|-1, |\Sigma|-1)$ depends only on $\Mmin(\mathcal{V})$ and is invariant to any expansion of the prefix count $|\Trie(\mathcal{V})|$ preserving $\Mmin(\mathcal{V})$.
+  \item For any two distinct prefixes $u \neq v$ with $\pi(u) = \pi(v) = q$, matching $\mathbf{p}^*(q)$ implies $\E[\nabla_{\mathbf{h}_t}\mathcal{L}_{\mathrm{out}} \mid p_t = u] = \E[\nabla_{\mathbf{h}_t}\mathcal{L}_{\mathrm{out}} \mid p_t = v] = \mathbf{0}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) follows from Myhill--Nerode equivalence and i.i.d.\ word concatenation across $q_{\mathrm{acc}}$: future distributions depend on $x_{1:t}$ solely via $q_t$, and merging any two inequivalent states strictly increases $\mathcal{L}$ by Gibbs' inequality. (2) follows because $\mathrm{softmax}(W_{\mathrm{out}}\mathbf{h}_t + \mathbf{b}_y)$ maps $\R^H$ through an affine subspace of dimension $\mathrm{rank}(W_{\mathrm{out}}) \le \min(H, |\Sigma|-1)$. (3) follows by taking expectations of $\nabla_{\mathbf{h}_t}\mathcal{L}_{\mathrm{out}} = W_{\mathrm{out}}^\top(\hat{\mathbf{p}}_{t+1} - \mathbf{e}_{x_{t+1}})$ over $x_{t+1} \sim \mathbf{p}^*(q)$. Nonlinear $\tanh$ recurrence can pack $|\Qmin|$ distinct prototypes inside $H \ge r_{\mathrm{out}} \ll |\Qmin|$ dimensions, consistent with the observed solvability boundary $H_{\mathrm{solve}} \approx |\Qmin|/4$ to $|\Qmin|/5$ in Figure~\ref{fig:capacity}A.
+\end{proof}
+
+\begin{proposition}[Linear-Span Capacity Bound and the $H = |\Qmin|$ Forgetting Boundary]
+Let $\bar{\mathbf{h}}(q) = \E[\mathbf{h}_t \mid q_t = q] \in \R^H$, $\SDFA = \mathrm{span}\{\bar{\mathbf{h}}(q) : q \in \Qmin\}$, and $\boldsymbol{\delta}_t = \mathbf{h}_t - \bar{\mathbf{h}}(q_t)$ denote residual history variation not determined by $q_t$. To first order around the state trajectory, $\boldsymbol{\delta}_t$ evolves via the local Jacobian $J_t = \mathrm{diag}(1-\mathbf{h}_t^2)\,W_{hh}$ with second-order excess loss
+\[
+  \boldsymbol{\delta}_t \approx J_t \boldsymbol{\delta}_{t-1}, \qquad
+  \Delta\mathcal{L}_t \approx \frac{1}{2}\,\boldsymbol{\delta}_t^\top W_{\mathrm{out}}^\top \Sigma_{\mathbf{p}^*(q_t)} W_{\mathrm{out}}\,\boldsymbol{\delta}_t,
+\]
+where $\Sigma_{\mathbf{p}} = \mathrm{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top \succeq 0$ is the Fisher matrix of softmax cross-entropy.
+\begin{enumerate}
+  \item \emph{Ample capacity ($H > |\Qmin|$):} Since $\dim(\SDFA) \le |\Qmin| < H$, there exists an orthogonal subspace $\SDFA^\perp$ of dimension at least $H - |\Qmin|$. Components of $\boldsymbol{\delta}_t$ in $\ker(W_{\mathrm{out}}) \cap \SDFA^\perp$ incur zero immediate loss and persist as passive fading echoes governed by the spectral radius of $J_t|_{\SDFA^\perp}$.
+  \item \emph{Tight capacity ($H_{\mathrm{solve}} < H < |\Qmin|$):} The $|\Qmin|$ prototypes cannot be linearly independent and generically span $\R^H$ ($\dim(\SDFA^\perp) = 0$). Residual carryover $\boldsymbol{\delta}_t$ across $q_{\mathrm{acc}}$ therefore projects onto $\mathrm{row}(W_{\mathrm{out}})$ and subsequent transition Jacobians, incurring $\Delta\mathcal{L}_t > 0$. SGD reduces loss by suppressing carryover across word boundaries---erasing previous-word history across all PCs (Figure~\ref{fig:lookback}F,G) while preserving within-word transitions and current-word prefixes (Figure~\ref{fig:lookback}E,I).
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Oracle Sandwich Between Minimal DFA and Current-Word Prefix]
+For any within-word target $Y_t$, define the DFA oracle $A_{\mathrm{DFA}}(Y) = \sup_f \mathrm{Acc}(f(q_t), Y_t)$ and prefix oracle $A_{\mathrm{prefix}}(Y) = \sup_f \mathrm{Acc}(f(p_t), Y_t)$. Since $q_t = \pi(p_t)$ is deterministic, $A_{\mathrm{DFA}}(Y) \le A_{\mathrm{prefix}}(Y)$, bracketing non-leaking hidden-state readouts between a pure minimal DFA ($\boldsymbol{\delta}_t \to \mathbf{0}$) and a full current-word prefix representation.
+\end{proposition}
+
+\section{Supplementary Figure: DFA vs.\ Prefix Count Control}\label{app:supp}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/figA1_dfa_trie_grid.jpg}
+  \caption{\textbf{Minimal DFA size sets geometry independently of prefix count} (316 artificial vocabularies, DFA size 9--49 $\times$ 20--100 prefixes, $H = 50$). \textbf{A--D:} Learning time, $d_{90}$, raw single-unit selectivity, and within- minus between-state cosine (uncentred) against prefix count (lines = DFA size); titles give standardized coefficients of a joint regression on DFA and prefix count. \textbf{E--H:} Varying DFA size at 100 prefixes: word accuracy, participation ratio over training, cumulative PCA spectra, and top-$k$ PC decoding of the DFA (solid) and current-word prefix (dashed). \textbf{I--L:} Same, varying prefix count at 25 DFA states.}
+  \label{fig:grid}
+\end{figure}
+
+\FloatBarrier
+\section{Training Dynamics}\label{app:training}
+
+Saving the 2,500 sweep networks at 15 checkpoints reveals a consistent developmental sequence across all DFA sizes (Figure~\ref{fig:training}A--H). Early in training, before word accuracy begins to rise, hidden-state dimensionality collapses to roughly 4 PCs (Figure~\ref{fig:training}F), and the recurrent weight matrix $W_{hh}$ plunges from its high random-initialization effective rank to a low-rank bottleneck alongside $d_{90}$ (Figure~\ref{fig:training}G).
+
+Right across this collapse trough, minimal-DFA decoding (Figure~\ref{fig:training}A) and current-word prefix decoding (Figure~\ref{fig:training}B) saturate well before word accuracy rises (Figure~\ref{fig:training}E). Previous-word 1-back decoding also rises early, then persists in ample networks ($\mathrm{DFA}/H < 0.8$; Figure~\ref{fig:training}D) while decaying under tight capacity ($\mathrm{DFA}/H > 1.5$; Figure~\ref{fig:training}C). Only after state decoding saturates do $d_{90}$ and $W_{hh}$ effective rank re-expand toward their DFA-determined levels as word accuracy reaches the 97\% criterion (Figure~\ref{fig:training}E--G). Geometric separation of DFA states is the slowest phase: the between- minus within-DFA distance margin stays near zero through early collapse, climbs once the DFA is acquired, and continues rising through the end of training after accuracy has plateaued (Figure~\ref{fig:training}H), consistent with the vanishing output gradient between equivalent prefixes (Appendix~\ref{app:proofs}, Proposition~1.3).
+
+Aligning every solved network to its own solve step ($t / t_{\mathrm{solve}}$) collapses all solved runs onto one shared sequence across all eight metrics (Figure~\ref{fig:training}I). First, $d_{90}$ and $W_{hh}$ effective rank collapse together while word accuracy is near zero. Second, minimal-DFA, prefix, and previous-word $1$-back decoding saturate together across that trough. Third, $d_{90}$ re-expands in lockstep with rising word accuracy up to behavioral solve ($1\times$). Finally, past solve, $d_{\mathrm{between}} - d_{\mathrm{within}}$ continues rising across all runs, while previous-word $1$-back stays saturated in ample networks and decays steadily in tight networks.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/figA2_training_dynamics.jpg}
+  \caption{\textbf{Over training, networks collapse, acquire state and prefix structure, and re-expand along one universal sequence} (solved runs only from the 2,500-run sweep). \textbf{A--H:} Median curves over training per DFA size (viridis, purple = few states, yellow = many) for the eight metrics combined in \textbf{I}: \textbf{A:} minimal-DFA decoding; \textbf{B:} current-word prefix (trie) decoding; \textbf{C--D:} previous-word $1$-back decoding under tight ($\mathrm{DFA}/H > 1.5$, \textbf{C}) vs.\ ample ($\mathrm{DFA}/H < 0.8$, \textbf{D}) capacity; \textbf{E:} free-generation word accuracy (dashed = 97\%); \textbf{F:} dimensionality ($d_{90}$); \textbf{G:} $W_{hh}$ effective rank; \textbf{H:} between minus within DFA per-unit RMS Euclidean distance ($d_{\mathrm{between}} - d_{\mathrm{within}}$). \textbf{I:} All solved runs aligned to their own solve step ($t / t_{\mathrm{solve}}$, log scale; vertical dotted = $1\times$ solve; median $\pm$ IQR), combining all curves from \textbf{A--H} with $d_{90}$, $W_{hh}$ rank, and $d_{\mathrm{between}} - d_{\mathrm{within}}$ normalized to each run's maximum.}
+  \label{fig:training}
+\end{figure}
+
+\FloatBarrier
+\section{Experimental Details}\label{app:details}
+
+\paragraph{Vocabularies.}
+The diagnostic lexicon consists of 7 English words (\texttt{ate, cat, hat, plate, plum, slate, slum}; 23 prefixes, 9 minimal DFA states). For the $100 \times 100$ sweep, we generated 100 prefix-free artificial vocabularies (4 independent vocabularies at each minimal DFA size from 4 to 100 in steps of 4) by sampling prefix-free word sets and applying Hopcroft minimization to hit each exact target $|\Qmin|$. For the DFA $\times$ prefix control (Figure~\ref{fig:grid}), we generated 316 prefix-free vocabularies spanning minimal DFA sizes 9--49 and prefix counts 20--100 independently.
+
+\paragraph{Training and evaluation.}
+All networks are single-layer $\tanh$ Elman RNNs initialized with weights drawn from $\mathcal{N}(0, 0.01^2)$ and zero biases, trained with vanilla SGD ($\eta = 0.01$, gradient clipping to $[-5, 5]$, no dropout, no weight decay) using truncated BPTT with window $T_{\mathrm{BPTT}} = 16$ on i.i.d.\ uniformly concatenated word streams. In the 2,500-run sweep, each network is trained for 25,000 steps and evaluated every 500 steps on validation cross-entropy and 800-character free-generated streams (solved criterion: word error reaches and finishes at $\le 3\%$). Weight and hidden-state snapshots are saved at 15 log-spaced steps: $\{0, 50, 150, 250, 350, 500, 650, 1100, 1800, 3000, 5000, 8000, 12000, 18000, 25000\}$.
+
+\paragraph{Probing and DFA-only oracles.}
+At each evaluated checkpoint, hidden states are collected over a fresh 1,500-character test stream following a 100-character burn-in. Linear probes fit 3-fold stratified cross-validated $L_2$-regularized multinomial logistic regression (\texttt{lbfgs}, $C = 5.0$ in the sweep; $L_2$-regularized LDA in Figure~\ref{fig:diag}F). Reported scores are chance-corrected accuracy $(\mathrm{acc} - p_{\mathrm{maj}}) / (1 - p_{\mathrm{maj}})$, where $p_{\mathrm{maj}}$ is the majority-class frequency. For every target $Y_t$, the DFA-only oracle applies the identical cross-validated classifier to one-hot encodings of the ground-truth minimal DFA state $q_t$ on the same test stream.
+
+\paragraph{Compute.}
+Batched GPU training across all 2,500 sweep networks (grouped by hidden width $H$ in padded batches) and CPU multiprocessing for cross-validated linear probes ran on a single workstation with an NVIDIA RTX-class GPU and multi-core CPU; the full 2,500-run sweep and all post-hoc probes complete in a few hours of wall-clock time.
+
+\clearpage
+\section*{NeurIPS Paper Checklist}
+
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: All claims in the abstract and introduction are supported directly by the experiments in Sections~\ref{sec:capacity}--\ref{sec:lookback}, Appendix Figures~\ref{fig:grid}--\ref{fig:training}, and the proofs in Appendix~\ref{app:proofs}.
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The Discussion explicitly notes that all experiments use single-layer Elman RNNs trained with vanilla SGD on discrete, noiseless, uniform word streams, and identifies gated architectures, Transformers, noisy/skewed streams, and an exact nonlinear solvability formula as open next steps.
+
+\item {\bf Theory assumptions and proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Propositions~1--3 in Appendix~\ref{app:proofs} state all assumptions (finite prefix-free vocabulary, i.i.d.\ concatenation, first-order linearization) and include full proofs.
+
+\item {\bf Experimental result reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Architecture, initialization, optimizer, BPTT window, stream construction, evaluation criteria, probe regularization, and oracle definitions are specified in Section~2 and Appendix~\ref{app:details}.
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: All code to generate the vocabularies, train the models, run all probes, and produce every figure will be released in a public repository upon publication (and included in the supplementary archive).
+
+\item {\bf Experimental setting/details}
+    \item[] Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer, etc.) necessary to understand the results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: All hyperparameters, stream lengths, burn-in lengths, and cross-validation folds are reported in Section~2 and Appendix~\ref{app:details}.
+
+\item {\bf Experiment statistical significance}
+    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Figure~\ref{fig:diag} reports paired $t$-tests and binomial tests against the DFA-only oracle; Figure~\ref{fig:lookback} reports mean $\pm$ s.e.m.\ across load bins and vocabularies; Figure~\ref{fig:capacity} reports medians across 4 vocabularies per DFA size; Figure~\ref{fig:training}I reports median $\pm$ IQR across solved runs.
+
+\item {\bf Experiments compute resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Compute hardware and wall-clock runtime are documented in Appendix~\ref{app:details}.
+
+\item {\bf Code of ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: This is a foundational study of synthetic recurrent networks on toy word streams with no human subjects, private data, or dual-use deployment risks.
+
+\item {\bf Broader impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: This work studies internal representations of small Elman RNNs on synthetic character streams and has no direct societal or deployment impact.
+
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pretrained language models, image generators, or scraped datasets)?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper does not release high-risk models or scraped datasets.
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: All vocabularies and synthetic streams are generated from scratch by our own code using standard open-source scientific Python libraries (PyTorch, NumPy, scikit-learn).
+
+\item {\bf New assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: All synthetic vocabulary suites and experimental configurations are documented in Table~\ref{tab:suites} and Appendix~\ref{app:details}.
+
+\item {\bf Crowdsourcing and research with human subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper does not involve crowdsourcing or human subjects.
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper does not involve human subjects.
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: LLMs were used only as general-purpose coding, plotting, and editing assistants during preparation; they are not a component of the experimental models or core methodology.
+
+\end{enumerate}
+
+\end{document}

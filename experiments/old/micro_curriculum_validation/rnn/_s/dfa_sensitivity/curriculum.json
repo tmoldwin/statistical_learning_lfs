@@ -1,0 +1,83 @@
+[
+  {
+    "regime": "two_word_disjoint",
+    "exp": "two_word_disjoint_s",
+    "words": [
+      "cat",
+      "mop"
+    ],
+    "dfa_gap": 4.7341686552221125,
+    "char_gap": 4.7262663277644235,
+    "pos_gap": 3.9024853584697317,
+    "within_dfa_median": 0.5381038645697785,
+    "between_dfa_median": 5.272272519791891
+  },
+  {
+    "regime": "two_word_pos_overlap",
+    "exp": "two_word_pos_overlap_s",
+    "words": [
+      "cub",
+      "nut"
+    ],
+    "dfa_gap": 4.599398139467987,
+    "char_gap": 4.599398139467987,
+    "pos_gap": 4.7034411381836145,
+    "within_dfa_median": 0.5482038316968659,
+    "between_dfa_median": 5.147601971164853
+  },
+  {
+    "regime": "two_word_prefix_branch",
+    "exp": "two_word_prefix_branch_s",
+    "words": [
+      "can",
+      "cat"
+    ],
+    "dfa_gap": 4.826785825009094,
+    "char_gap": 4.821945412517879,
+    "pos_gap": 4.8862297375735695,
+    "within_dfa_median": 0.4701235386289563,
+    "between_dfa_median": 5.296909363638051
+  },
+  {
+    "regime": "three_word_overlap",
+    "exp": "three_word_overlap_s",
+    "words": [
+      "cat",
+      "hat",
+      "mat"
+    ],
+    "dfa_gap": 4.702747433167946,
+    "char_gap": 4.679529349349128,
+    "pos_gap": 4.809387472215692,
+    "within_dfa_median": 0.5114778545213648,
+    "between_dfa_median": 5.214225287689311
+  },
+  {
+    "regime": "three_word_permutation",
+    "exp": "three_word_permutation_s",
+    "words": [
+      "ate",
+      "eat",
+      "tea"
+    ],
+    "dfa_gap": 5.838280342480491,
+    "char_gap": 3.4907557849237456,
+    "pos_gap": 3.9019520130471053,
+    "within_dfa_median": 1.4651610419378878,
+    "between_dfa_median": 7.303441384418379
+  },
+  {
+    "regime": "three_word_ca_hub",
+    "exp": "three_word_ca_hub_s",
+    "words": [
+      "can",
+      "cat",
+      "cab"
+    ],
+    "dfa_gap": 4.587482063880186,
+    "char_gap": 4.57608648201787,
+    "pos_gap": 4.405365422997358,
+    "within_dfa_median": 0.5020288423172183,
+    "between_dfa_median": 5.089510906197404
+  }
+]

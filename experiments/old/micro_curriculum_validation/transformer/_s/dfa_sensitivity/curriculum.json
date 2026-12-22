@@ -1,0 +1,83 @@
+[
+  {
+    "regime": "two_word_disjoint",
+    "exp": "two_word_disjoint_s",
+    "words": [
+      "cat",
+      "mop"
+    ],
+    "dfa_gap": 7.4136259670942435,
+    "char_gap": 7.437343804359438,
+    "pos_gap": 6.9430476112856665,
+    "within_dfa_median": 0.4604425270204361,
+    "between_dfa_median": 7.874068494114679
+  },
+  {
+    "regime": "two_word_pos_overlap",
+    "exp": "two_word_pos_overlap_s",
+    "words": [
+      "cub",
+      "nut"
+    ],
+    "dfa_gap": 7.477855583685621,
+    "char_gap": 7.423554346335079,
+    "pos_gap": 7.2622046758895324,
+    "within_dfa_median": 0.5250185867311998,
+    "between_dfa_median": 8.00287417041682
+  },
+  {
+    "regime": "two_word_prefix_branch",
+    "exp": "two_word_prefix_branch_s",
+    "words": [
+      "can",
+      "cat"
+    ],
+    "dfa_gap": 7.747981242571773,
+    "char_gap": 7.7737072024969365,
+    "pos_gap": 7.823838400028005,
+    "within_dfa_median": 0.3638008055009358,
+    "between_dfa_median": 8.111782048072708
+  },
+  {
+    "regime": "three_word_overlap",
+    "exp": "three_word_overlap_s",
+    "words": [
+      "cat",
+      "hat",
+      "mat"
+    ],
+    "dfa_gap": 7.719642832813522,
+    "char_gap": 7.749447837395321,
+    "pos_gap": 7.521347816933522,
+    "within_dfa_median": 0.3425964967951404,
+    "between_dfa_median": 8.062239329608662
+  },
+  {
+    "regime": "three_word_permutation",
+    "exp": "three_word_permutation_s",
+    "words": [
+      "ate",
+      "eat",
+      "tea"
+    ],
+    "dfa_gap": 7.5025863890033095,
+    "char_gap": 7.250023881967176,
+    "pos_gap": 6.6579346979609495,
+    "within_dfa_median": 0.5658168380420224,
+    "between_dfa_median": 8.068403227045332
+  },
+  {
+    "regime": "three_word_ca_hub",
+    "exp": "three_word_ca_hub_s",
+    "words": [
+      "can",
+      "cat",
+      "cab"
+    ],
+    "dfa_gap": 7.577282931041591,
+    "char_gap": 7.62368100821829,
+    "pos_gap": 7.4156162102349334,
+    "within_dfa_median": 0.5210423849033723,
+    "between_dfa_median": 8.098325315944964
+  }
+]

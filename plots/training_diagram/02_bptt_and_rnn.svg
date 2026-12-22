@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744">
+<defs>
+<marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 Z" fill="#555"/></marker>
+<marker id="arrowhead-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 Z" fill="#4477AA"/></marker>
+<marker id="arrowhead-orange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 Z" fill="#F58518"/></marker>
+</defs>
+<style>text { font-family: Segoe UI, Helvetica, Arial, sans-serif; fill: #1a1a1a; }</style>
+<rect width="1280" height="744" fill="#ffffff"/>
+<line x1="205.1" y1="130.0" x2="640.0" y2="143.2" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="130.0" x2="640.0" y2="222.4" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="130.0" x2="640.0" y2="301.6" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="130.0" x2="640.0" y2="380.8" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="196.0" x2="640.0" y2="143.2" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="196.0" x2="640.0" y2="222.4" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="196.0" x2="640.0" y2="301.6" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="196.0" x2="640.0" y2="380.8" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="262.0" x2="640.0" y2="143.2" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="262.0" x2="640.0" y2="222.4" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="262.0" x2="640.0" y2="301.6" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="262.0" x2="640.0" y2="380.8" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="328.0" x2="640.0" y2="143.2" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="328.0" x2="640.0" y2="222.4" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="328.0" x2="640.0" y2="301.6" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="328.0" x2="640.0" y2="380.8" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="394.0" x2="640.0" y2="143.2" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="394.0" x2="640.0" y2="222.4" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="394.0" x2="640.0" y2="301.6" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="205.1" y1="394.0" x2="640.0" y2="380.8" stroke="#8eb5d6" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="143.2" x2="978.2" y2="130.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="143.2" x2="978.2" y2="196.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="143.2" x2="978.2" y2="262.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="143.2" x2="978.2" y2="328.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="143.2" x2="978.2" y2="394.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="222.4" x2="978.2" y2="130.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="222.4" x2="978.2" y2="196.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="222.4" x2="978.2" y2="262.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="222.4" x2="978.2" y2="328.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="222.4" x2="978.2" y2="394.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="301.6" x2="978.2" y2="130.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="301.6" x2="978.2" y2="196.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="301.6" x2="978.2" y2="262.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="301.6" x2="978.2" y2="328.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="301.6" x2="978.2" y2="394.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="380.8" x2="978.2" y2="130.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="380.8" x2="978.2" y2="196.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="380.8" x2="978.2" y2="262.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="380.8" x2="978.2" y2="328.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<line x1="640.0" y1="380.8" x2="978.2" y2="394.0" stroke="#7ec4b8" stroke-width="1.3" opacity="0.85"/>
+<path d="M640.0,143.2 Q664.0,182.8 640.0,222.4" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<path d="M640.0,143.2 Q670.0,222.4 640.0,301.6" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<path d="M640.0,143.2 Q676.0,262.0 640.0,380.8" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<path d="M640.0,222.4 Q616.0,182.8 640.0,143.2" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<path d="M640.0,222.4 Q664.0,262.0 640.0,301.6" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<path d="M640.0,222.4 Q670.0,301.6 640.0,380.8" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<path d="M640.0,301.6 Q610.0,222.4 640.0,143.2" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<path d="M640.0,301.6 Q616.0,262.0 640.0,222.4" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<path d="M640.0,301.6 Q664.0,341.2 640.0,380.8" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<path d="M640.0,380.8 Q604.0,262.0 640.0,143.2" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<path d="M640.0,380.8 Q610.0,301.6 640.0,222.4" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<path d="M640.0,380.8 Q616.0,341.2 640.0,301.6" fill="none" stroke="#F58518" stroke-width="1.6" opacity="0.9"/>
+<circle cx="205.1" cy="130.0" r="24.0" fill="#eef4fb" stroke="#4477AA" stroke-width="1.6"/>
+<text x="205.1" y="136.0" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">a</text>
+<circle cx="205.1" cy="196.0" r="24.0" fill="#eef4fb" stroke="#4477AA" stroke-width="1.6"/>
+<text x="205.1" y="202.0" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">c</text>
+<circle cx="205.1" cy="262.0" r="24.0" fill="#eef4fb" stroke="#4477AA" stroke-width="1.6"/>
+<text x="205.1" y="268.0" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">h</text>
+<circle cx="205.1" cy="328.0" r="24.0" fill="#cce0f5" stroke="#225588" stroke-width="2.0"/>
+<text x="205.1" y="334.0" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">t</text>
+<circle cx="205.1" cy="394.0" r="24.0" fill="#eef4fb" stroke="#4477AA" stroke-width="1.6"/>
+<text x="205.1" y="400.0" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">m</text>
+<circle cx="640.0" cy="143.2" r="24.0" fill="#fff3e6" stroke="#F58518" stroke-width="1.6"/>
+<text x="640.0" y="149.2" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">h0</text>
+<circle cx="640.0" cy="222.4" r="24.0" fill="#fff3e6" stroke="#F58518" stroke-width="1.6"/>
+<text x="640.0" y="228.4" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">h1</text>
+<circle cx="640.0" cy="301.6" r="24.0" fill="#fff3e6" stroke="#F58518" stroke-width="1.6"/>
+<text x="640.0" y="307.6" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">h2</text>
+<circle cx="640.0" cy="380.8" r="24.0" fill="#fff3e6" stroke="#F58518" stroke-width="1.6"/>
+<text x="640.0" y="386.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">h3</text>
+<circle cx="978.2" cy="130.0" r="24.0" fill="#e8f6f4" stroke="#2a9d8f" stroke-width="1.6"/>
+<text x="978.2" y="136.0" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">a</text>
+<circle cx="978.2" cy="196.0" r="24.0" fill="#e8f6f4" stroke="#2a9d8f" stroke-width="1.6"/>
+<text x="978.2" y="202.0" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">c</text>
+<circle cx="978.2" cy="262.0" r="24.0" fill="#e8f6f4" stroke="#2a9d8f" stroke-width="1.6"/>
+<text x="978.2" y="268.0" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">h</text>
+<circle cx="978.2" cy="328.0" r="24.0" fill="#e8f6f4" stroke="#2a9d8f" stroke-width="1.6"/>
+<text x="978.2" y="334.0" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">t</text>
+<circle cx="978.2" cy="394.0" r="24.0" fill="#e8f6f4" stroke="#2a9d8f" stroke-width="1.6"/>
+<text x="978.2" y="400.0" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#1a1a1a">m</text>
+<text x="205.1" y="42" text-anchor="middle" font-size="24" font-weight="600" fill="#4477AA">input x<tspan baseline-shift="sub" font-size="12">t</tspan></text>
+<text x="640.0" y="42" text-anchor="middle" font-size="24" font-weight="600" fill="#F58518">hidden h<tspan baseline-shift="sub" font-size="12">t</tspan></text>
+<text x="978.2" y="42" text-anchor="middle" font-size="24" font-weight="600" fill="#2a9d8f">softmax</text>
+<text x="423" y="72" text-anchor="middle" font-size="22" font-weight="600"><tspan fill="#4477AA">W</tspan><tspan baseline-shift="sub" font-size="10" fill="#4477AA">xh</tspan></text>
+<text x="692" y="262" text-anchor="start" font-size="22" font-weight="600"><tspan fill="#F58518">W</tspan><tspan baseline-shift="sub" font-size="10" fill="#F58518">hh</tspan></text>
+<text x="809" y="72" text-anchor="middle" font-size="22" font-weight="600"><tspan fill="#2a9d8f">W</tspan><tspan baseline-shift="sub" font-size="10" fill="#2a9d8f">yh</tspan></text>
+<text x="640" y="490" text-anchor="middle" font-size="22" fill="#666">h<tspan baseline-shift="sub" font-size="12">t</tspan> = tanh(<tspan fill="#4477AA">W</tspan><tspan baseline-shift="sub" font-size="10" fill="#4477AA">xh</tspan> x<tspan baseline-shift="sub" font-size="12">t</tspan> + <tspan fill="#F58518">W</tspan><tspan baseline-shift="sub" font-size="10" fill="#F58518">hh</tspan> h<tspan baseline-shift="sub" font-size="12">t-1</tspan>) · predict next char · cross-entropy loss</text>
+<line x1="36" y1="520" x2="1244" y2="520" stroke="#ddd8cc" stroke-width="1"/>
+<rect x="36.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="49.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">m</text>
+<rect x="66.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="79.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">a</text>
+<rect x="96.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="109.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">t</text>
+<rect x="126.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="139.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">a</text>
+<rect x="156.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="169.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">t</text>
+<rect x="186.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="199.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">e</text>
+<rect x="216.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="229.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">a</text>
+<rect x="246.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="259.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">t</text>
+<rect x="276.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="289.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">e</text>
+<rect x="306.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="319.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">m</text>
+<rect x="336.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="349.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">a</text>
+<rect x="366.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="379.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">t</text>
+<rect x="396.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="409.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">n</text>
+<rect x="426.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="439.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">e</text>
+<rect x="456.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="469.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">t</text>
+<rect x="486.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="499.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">p</text>
+<rect x="516.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="529.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">e</text>
+<rect x="546.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="559.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">t</text>
+<rect x="576.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="589.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">n</text>
+<rect x="606.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="619.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">e</text>
+<rect x="636.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="649.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">t</text>
+<rect x="666.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="679.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">e</text>
+<rect x="696.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="709.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">a</text>
+<rect x="726.0" y="544.0" width="26.0" height="32.0" rx="4" fill="#ffffff" stroke="#ddd8cc" stroke-width="1"/>
+<text x="739.0" y="565.8" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="16" fill="#4477AA">t</text>
+<rect x="151.0" y="539.0" width="246.0" height="42.0" rx="6" fill="none" stroke="#F58518" stroke-width="2" stroke-dasharray="6 3"/>
+<rect x="36" y="600" width="40" height="48" rx="5" fill="#ffffff" stroke="#4477AA" stroke-width="1.5"/>
+<text x="56.0" y="635" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#4477AA">t</text>
+<line x1="56.0" y1="648.0" x2="56.0" y2="666.0" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<rect x="84" y="600" width="40" height="48" rx="5" fill="#ffffff" stroke="#4477AA" stroke-width="1.5"/>
+<text x="104.0" y="635" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#4477AA">e</text>
+<line x1="104.0" y1="648.0" x2="104.0" y2="666.0" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<rect x="132" y="600" width="40" height="48" rx="5" fill="#ffffff" stroke="#4477AA" stroke-width="1.5"/>
+<text x="152.0" y="635" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#4477AA">a</text>
+<line x1="152.0" y1="648.0" x2="152.0" y2="666.0" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<rect x="180" y="600" width="40" height="48" rx="5" fill="#ffffff" stroke="#4477AA" stroke-width="1.5"/>
+<text x="200.0" y="635" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#4477AA">t</text>
+<line x1="200.0" y1="648.0" x2="200.0" y2="666.0" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<rect x="228" y="600" width="40" height="48" rx="5" fill="#ffffff" stroke="#4477AA" stroke-width="1.5"/>
+<text x="248.0" y="635" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#4477AA">e</text>
+<line x1="248.0" y1="648.0" x2="248.0" y2="666.0" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<rect x="276" y="600" width="40" height="48" rx="5" fill="#ffffff" stroke="#4477AA" stroke-width="1.5"/>
+<text x="296.0" y="635" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#4477AA">m</text>
+<line x1="296.0" y1="648.0" x2="296.0" y2="666.0" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<rect x="324" y="600" width="40" height="48" rx="5" fill="#ffffff" stroke="#4477AA" stroke-width="1.5"/>
+<text x="344.0" y="635" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#4477AA">a</text>
+<line x1="344.0" y1="648.0" x2="344.0" y2="666.0" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<rect x="372" y="600" width="40" height="48" rx="5" fill="#ffffff" stroke="#4477AA" stroke-width="1.5"/>
+<text x="392.0" y="635" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#4477AA">t</text>
+<line x1="392.0" y1="648.0" x2="392.0" y2="666.0" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<rect x="36" y="676" width="40" height="48" rx="5" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.5"/>
+<text x="56.0" y="711" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#2a9d8f">e</text>
+<rect x="84" y="676" width="40" height="48" rx="5" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.5"/>
+<text x="104.0" y="711" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#2a9d8f">a</text>
+<rect x="132" y="676" width="40" height="48" rx="5" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.5"/>
+<text x="152.0" y="711" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#2a9d8f">t</text>
+<rect x="180" y="676" width="40" height="48" rx="5" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.5"/>
+<text x="200.0" y="711" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#2a9d8f">e</text>
+<rect x="228" y="676" width="40" height="48" rx="5" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.5"/>
+<text x="248.0" y="711" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#2a9d8f">m</text>
+<rect x="276" y="676" width="40" height="48" rx="5" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.5"/>
+<text x="296.0" y="711" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#2a9d8f">a</text>
+<rect x="324" y="676" width="40" height="48" rx="5" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.5"/>
+<text x="344.0" y="711" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#2a9d8f">t</text>
+<rect x="372" y="676" width="40" height="48" rx="5" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.5"/>
+<text x="392.0" y="711" text-anchor="middle" font-family="ui-monospace, Consolas, 'Courier New', monospace" font-size="21" fill="#2a9d8f">…</text>
+</svg>

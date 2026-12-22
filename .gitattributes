@@ -1,0 +1,2 @@
+experiments/relu_paper/**/*.npz filter=lfs diff=lfs merge=lfs -text
+experiments/relu_paper/**/*.json filter=lfs diff=lfs merge=lfs -text

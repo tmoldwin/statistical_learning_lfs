@@ -1,0 +1,270 @@
+{
+  "copied": 19,
+  "missing": [
+    "experiments/five_word_overlap_ns/shared/vocabulary_trie.svg",
+    "experiments/five_word_overlap_ns/shared/vocabulary_min_dfa.svg",
+    "experiments/five_word_overlap_ns/rnn/plots/training/3_learning_curve.png",
+    "experiments/five_word_overlap_ns/rnn/plots/embeddings/12_dfa_and_embedding_pca_condensed.png",
+    "experiments/sixteen_word_four_letter_ns/rnn/plots/separation/20_feature_separation_summary_condensed.png",
+    "experiments/sixteen_word_four_letter_ns/rnn/plots/separation/19_dfa_state_distance_comparison_condensed.png",
+    "experiments/sixteen_word_four_letter_ns/rnn/plots/unit_selectivity/example_units_combined.png"
+  ],
+  "figures": [
+    {
+      "section": "demo",
+      "paper_name": "fig01_trie.svg",
+      "source": "experiments/five_word_overlap_ns/shared/vocabulary_trie.svg",
+      "dest": "paper/figures/demo/fig01_trie.svg",
+      "exists": false,
+      "skipped_self": false
+    },
+    {
+      "section": "demo",
+      "paper_name": "fig01_trie.jpg",
+      "source": "paper/figures/demo/fig01_trie.jpg",
+      "dest": "paper/figures/demo/fig01_trie.jpg",
+      "exists": true,
+      "skipped_self": true
+    },
+    {
+      "section": "demo",
+      "paper_name": "fig02_dfa.svg",
+      "source": "experiments/five_word_overlap_ns/shared/vocabulary_min_dfa.svg",
+      "dest": "paper/figures/demo/fig02_dfa.svg",
+      "exists": false,
+      "skipped_self": false
+    },
+    {
+      "section": "demo",
+      "paper_name": "fig02_dfa.jpg",
+      "source": "paper/figures/demo/fig02_dfa.jpg",
+      "dest": "paper/figures/demo/fig02_dfa.jpg",
+      "exists": true,
+      "skipped_self": true
+    },
+    {
+      "section": "demo",
+      "paper_name": "fig03_learning_curve.jpg",
+      "source": "experiments/five_word_overlap_ns/rnn/plots/training/3_learning_curve.png",
+      "dest": "paper/figures/demo/fig03_learning_curve.jpg",
+      "exists": false,
+      "skipped_self": false
+    },
+    {
+      "section": "demo",
+      "paper_name": "fig04_corpus_stream.svg",
+      "source": "paper/figures/demo/fig04_corpus_stream.svg",
+      "dest": "paper/figures/demo/fig04_corpus_stream.svg",
+      "exists": true,
+      "skipped_self": true
+    },
+    {
+      "section": "demo",
+      "paper_name": "fig04_corpus_stream.jpg",
+      "source": "paper/figures/demo/fig04_corpus_stream.jpg",
+      "dest": "paper/figures/demo/fig04_corpus_stream.jpg",
+      "exists": true,
+      "skipped_self": true
+    },
+    {
+      "section": "demo",
+      "paper_name": "fig04_samples.svg",
+      "source": "paper/figures/demo/fig04_samples.svg",
+      "dest": "paper/figures/demo/fig04_samples.svg",
+      "exists": true,
+      "skipped_self": true
+    },
+    {
+      "section": "demo",
+      "paper_name": "fig04_samples.jpg",
+      "source": "paper/figures/demo/fig04_samples.jpg",
+      "dest": "paper/figures/demo/fig04_samples.jpg",
+      "exists": true,
+      "skipped_self": true
+    },
+    {
+      "section": "main",
+      "paper_name": "fig_next_char_probs.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/activations/8_next_char_prob_sequence.png",
+      "dest": "paper/figures/main/fig_next_char_probs.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig_activation_heatmap.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/activations/7_activation_heatmap.png",
+      "dest": "paper/figures/main/fig_activation_heatmap.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig_activation_clustered.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/activations/10_activation_clustered_heatmap.png",
+      "dest": "paper/figures/main/fig_activation_clustered.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "demo",
+      "paper_name": "fig_dfa_pca_geometry.jpg",
+      "source": "experiments/five_word_overlap_ns/rnn/plots/embeddings/12_dfa_and_embedding_pca_condensed.png",
+      "dest": "paper/figures/demo/fig_dfa_pca_geometry.jpg",
+      "exists": false,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig11_embedding_panels.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/embeddings/11_embedding_panels_context.png",
+      "dest": "paper/figures/main/fig11_embedding_panels.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig20_feature_separation.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/separation/20_feature_separation_summary_condensed.png",
+      "dest": "paper/figures/main/fig20_feature_separation.jpg",
+      "exists": false,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig19_dfa_distance.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/separation/19_dfa_state_distance_comparison_condensed.png",
+      "dest": "paper/figures/main/fig19_dfa_distance.jpg",
+      "exists": false,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig_unit_selectivity.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/unit_selectivity/unit_selectivity_summary.png",
+      "dest": "paper/figures/main/fig_unit_selectivity.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig_example_units.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/unit_selectivity/example_units_combined.png",
+      "dest": "paper/figures/main/fig_example_units.jpg",
+      "exists": false,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig_decoding_seed_mean.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/decoding/decoding_curves_seed_mean.png",
+      "dest": "paper/figures/main/fig_decoding_seed_mean.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig_word_trajectories.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/trajectories/word_trajectories_closed_loop.png",
+      "dest": "paper/figures/main/fig_word_trajectories.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig_word_trajectories_by_start.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/trajectories/closed_loop_run_seed_row.png",
+      "dest": "paper/figures/main/fig_word_trajectories_by_start.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "compare",
+      "paper_name": "fig_traj_by_length.jpg",
+      "source": "experiments/comparisons/paper_seed_grids/trajectories/closed_loop_by_length_16words.png",
+      "dest": "paper/figures/compare/fig_traj_by_length.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "compare",
+      "paper_name": "fig_traj_by_wordcount.jpg",
+      "source": "experiments/comparisons/paper_seed_grids/trajectories/closed_loop_by_wordcount_4letter.png",
+      "dest": "paper/figures/compare/fig_traj_by_wordcount.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "compare",
+      "paper_name": "fig_compare_learning.jpg",
+      "source": "experiments/comparisons/sixteen_word_345_ns/learning_curves/summary.png",
+      "dest": "paper/figures/compare/fig_compare_learning.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "compare",
+      "paper_name": "fig_compare_separation.jpg",
+      "source": "experiments/comparisons/sixteen_word_345_ns/feature_separation/summary.png",
+      "dest": "paper/figures/compare/fig_compare_separation.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "compare",
+      "paper_name": "fig_sweep_pc_spectra.jpg",
+      "source": "experiments/comparisons/word_count_pow2_sweep_h100_ns/trajectories/sweep_pc_spectra_overlay.png",
+      "dest": "paper/figures/compare/fig_sweep_pc_spectra.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "compare",
+      "paper_name": "fig_sweep_all_metrics.jpg",
+      "source": "experiments/comparisons/word_count_pow2_sweep_h100_ns/weights/sweep_all_metrics.png",
+      "dest": "paper/figures/compare/fig_sweep_all_metrics.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "compare",
+      "paper_name": "fig_sweep_metrics_scatter3d.jpg",
+      "source": "experiments/comparisons/word_count_pow2_sweep_h100_ns/weights/sweep_all_metrics_scatter3d.png",
+      "dest": "paper/figures/compare/fig_sweep_metrics_scatter3d.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "compare",
+      "paper_name": "fig_sweep_metrics_scatter2d.jpg",
+      "source": "experiments/comparisons/word_count_pow2_sweep_h100_ns/weights/sweep_all_metrics_scatter2d.png",
+      "dest": "paper/figures/compare/fig_sweep_metrics_scatter2d.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig05_weights_init_final.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/weights/weight_init_vs_final.png",
+      "dest": "paper/figures/main/fig05_weights_init_final.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig_weight_matrices_by_seed.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/weights/weight_matrices_by_seed.png",
+      "dest": "paper/figures/main/fig_weight_matrices_by_seed.jpg",
+      "exists": true,
+      "skipped_self": false
+    },
+    {
+      "section": "main",
+      "paper_name": "fig_weight_metrics_all_seeds.jpg",
+      "source": "experiments/sixteen_word_four_letter_ns/rnn/plots/weights/weight_metrics_all_seeds.png",
+      "dest": "paper/figures/main/fig_weight_metrics_all_seeds.jpg",
+      "exists": true,
+      "skipped_self": false
+    }
+  ]
+}

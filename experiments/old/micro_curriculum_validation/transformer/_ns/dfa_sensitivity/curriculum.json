@@ -1,0 +1,83 @@
+[
+  {
+    "regime": "two_word_disjoint",
+    "exp": "two_word_disjoint",
+    "words": [
+      "cat",
+      "mop"
+    ],
+    "dfa_gap": -0.03294173169826298,
+    "char_gap": 7.683618284099486,
+    "pos_gap": NaN,
+    "within_dfa_median": 7.945765854263447,
+    "between_dfa_median": 7.912824122565184
+  },
+  {
+    "regime": "two_word_pos_overlap",
+    "exp": "two_word_pos_overlap",
+    "words": [
+      "cub",
+      "nut"
+    ],
+    "dfa_gap": -0.06430361068550638,
+    "char_gap": 7.554217263160204,
+    "pos_gap": NaN,
+    "within_dfa_median": 8.033683136184113,
+    "between_dfa_median": 7.969379525498606
+  },
+  {
+    "regime": "two_word_prefix_branch",
+    "exp": "two_word_prefix_branch",
+    "words": [
+      "can",
+      "cat"
+    ],
+    "dfa_gap": -0.08069632612487254,
+    "char_gap": 8.204557417286866,
+    "pos_gap": NaN,
+    "within_dfa_median": 8.332179700736123,
+    "between_dfa_median": 8.25148337461125
+  },
+  {
+    "regime": "three_word_overlap",
+    "exp": "three_word_overlap",
+    "words": [
+      "cat",
+      "hat",
+      "mat"
+    ],
+    "dfa_gap": -0.07673335978934404,
+    "char_gap": 7.932261666885179,
+    "pos_gap": NaN,
+    "within_dfa_median": 8.082072276438657,
+    "between_dfa_median": 8.005338916649313
+  },
+  {
+    "regime": "three_word_permutation",
+    "exp": "three_word_permutation",
+    "words": [
+      "ate",
+      "eat",
+      "tea"
+    ],
+    "dfa_gap": -0.0612519091497834,
+    "char_gap": 2.554380635617105,
+    "pos_gap": NaN,
+    "within_dfa_median": 6.215977063631055,
+    "between_dfa_median": 6.154725154481271
+  },
+  {
+    "regime": "three_word_ca_hub",
+    "exp": "three_word_ca_hub",
+    "words": [
+      "can",
+      "cat",
+      "cab"
+    ],
+    "dfa_gap": 0.04977470232542913,
+    "char_gap": 7.803279430904153,
+    "pos_gap": NaN,
+    "within_dfa_median": 8.012149459231061,
+    "between_dfa_median": 8.06192416155649
+  }
+]

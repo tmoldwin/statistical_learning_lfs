@@ -1,0 +1,4981 @@
+{
+  "comparison": "sixteen_word_lengths_ns",
+  "model_type": "rnn",
+  "seeds": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    53
+  ],
+  "tasks": [
+    "sixteen_word_ns",
+    "sixteen_word_four_letter_ns",
+    "sixteen_word_five_letter_ns",
+    "sixteen_word_six_letter_ns",
+    "sixteen_word_seven_letter_ns",
+    "sixteen_word_mixed_ns"
+  ],
+  "panels": [
+    {
+      "task": "sixteen_word_ns",
+      "seed": 1,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.522718946425833,
+        "gap_over_diameter": 0.47010603321727445,
+        "diameter": 22.383713891973013,
+        "planarity_top2": 0.8822186434458158,
+        "mean_min_distance": 2.231928516761063,
+        "mean_min_distance_over_diameter": 0.09971216249156273,
+        "turn_angle_std": 0.053554688743910374,
+        "turn_regularity": 0.9491676233648958,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.075117454285794,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.42067434175205426,
+        "pc2_variance_frac": 0.37848607922015975,
+        "closure_gap": 8.951953080615773,
+        "closure_gap_over_diameter": 0.3383504293041899,
+        "diameter": 26.457637719051412,
+        "bbox_aspect": 1.004967450521173,
+        "mean_min_distance": 0.28286968247416827,
+        "mean_min_distance_over_diameter": 0.010691418692700658,
+        "turn_angle_std": 0.05867182231749023,
+        "turn_regularity": 0.9445797828178194,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.076947624991018
+      },
+      "jpca": {
+        "omega": 151.39919723250785
+      },
+      "state_space": {
+        "corpus_effective_dim": 3.07098481875838,
+        "corpus_top2_variance_frac": 0.7991604209722143,
+        "corpus_dims_90pct": 5.0,
+        "corpus_mean_abs_corr": 0.4516967505890742,
+        "loop_effective_dim": 2.543856766771923,
+        "loop_top2_variance_frac": 0.8822186434458158,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.4920183021052878
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9527399453909224,
+        "n_corners": 4.0,
+        "circularity": 0.6518046325945069,
+        "word_spread_over_diameter": 0.08810028033101103,
+        "within_word_spread_over_diameter": 0.18440972568861982
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 2,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.289775099768608,
+        "gap_over_diameter": 0.5961531465696571,
+        "diameter": 15.582866840883394,
+        "planarity_top2": 0.8832935277253577,
+        "mean_min_distance": 1.8546975385167377,
+        "mean_min_distance_over_diameter": 0.11902158681422671,
+        "turn_angle_std": 0.05771034578114083,
+        "turn_regularity": 0.9454384217651568,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.0950149608160045,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.37696455611594926,
+        "pc2_variance_frac": 0.3298106228767817,
+        "closure_gap": 2.9329887933493337,
+        "closure_gap_over_diameter": 0.23319504028987964,
+        "diameter": 12.577406404970704,
+        "bbox_aspect": 1.1176291403194034,
+        "mean_min_distance": 0.3632045025986298,
+        "mean_min_distance_over_diameter": 0.02887753570999249,
+        "turn_angle_std": 0.08805818325781187,
+        "turn_regularity": 0.9190684977947116,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.1041465615604706
+      },
+      "jpca": {
+        "omega": 43.763788740055894
+      },
+      "state_space": {
+        "corpus_effective_dim": 3.7597165752488264,
+        "corpus_top2_variance_frac": 0.7067751789927309,
+        "corpus_dims_90pct": 6.0,
+        "corpus_mean_abs_corr": 0.6762105875288803,
+        "loop_effective_dim": 2.5106088375434643,
+        "loop_top2_variance_frac": 0.8832935277253577,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.7240964297220672
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9938493341836938,
+        "n_corners": 3.0,
+        "circularity": 0.6880757645559168,
+        "word_spread_over_diameter": 0.0634379857302919,
+        "within_word_spread_over_diameter": 0.09092413364509976
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 3,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.250375898126299,
+        "gap_over_diameter": 0.5134230308721583,
+        "diameter": 18.01706456839804,
+        "planarity_top2": 0.9269970375385163,
+        "mean_min_distance": 2.337672250466812,
+        "mean_min_distance_over_diameter": 0.12974767568780837,
+        "turn_angle_std": 0.05746360759181198,
+        "turn_regularity": 0.9456590210960779,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.0923155337332497,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.43640604234241065,
+        "pc2_variance_frac": 0.34657151347790927,
+        "closure_gap": 4.345929257708662,
+        "closure_gap_over_diameter": 0.273575300411534,
+        "diameter": 15.885678462826014,
+        "bbox_aspect": 1.2413718697036542,
+        "mean_min_distance": 0.42073457232244116,
+        "mean_min_distance_over_diameter": 0.026485149709343528,
+        "turn_angle_std": 0.07032267802094572,
+        "turn_regularity": 0.9342976847402934,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.0964322830318576
+      },
+      "jpca": {
+        "omega": 73.20922716384493
+      },
+      "state_space": {
+        "corpus_effective_dim": 3.1568503128219985,
+        "corpus_top2_variance_frac": 0.7829775558203198,
+        "corpus_dims_90pct": 5.0,
+        "corpus_mean_abs_corr": 0.5120403880470771,
+        "loop_effective_dim": 2.296462855954149,
+        "loop_top2_variance_frac": 0.9269970375385163,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.5539207220808169
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9909240311793099,
+        "n_corners": 3.0,
+        "circularity": 0.6916698898688786,
+        "word_spread_over_diameter": 0.06032328727753991,
+        "within_word_spread_over_diameter": 0.05252958036592889
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 5,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.303554710372058,
+        "gap_over_diameter": 0.4627278734830837,
+        "diameter": 22.26698519977689,
+        "planarity_top2": 0.9076917594769882,
+        "mean_min_distance": 2.7980382404501736,
+        "mean_min_distance_over_diameter": 0.12565860242625973,
+        "turn_angle_std": 0.05972589202063919,
+        "turn_regularity": 0.9436402446421721,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.0790742645004663,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.4459121864040485,
+        "pc2_variance_frac": 0.3829395070764253,
+        "closure_gap": 8.427565359362143,
+        "closure_gap_over_diameter": 0.336933965276088,
+        "diameter": 25.012513512718993,
+        "bbox_aspect": 1.1664390036625836,
+        "mean_min_distance": 0.2873076073978578,
+        "mean_min_distance_over_diameter": 0.011486554809925857,
+        "turn_angle_std": 0.07693566055976338,
+        "turn_regularity": 0.9285605785216787,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.087155254786132
+      },
+      "jpca": {
+        "omega": 144.01444397802283
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.8717618750756753,
+        "corpus_top2_variance_frac": 0.8288516934804738,
+        "corpus_dims_90pct": 5.0,
+        "corpus_mean_abs_corr": 0.43149385497527576,
+        "loop_effective_dim": 2.402917336653566,
+        "loop_top2_variance_frac": 0.9076917594769882,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.4843035030471051
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9961438968569095,
+        "n_corners": 3.0,
+        "circularity": 0.6975618440861149,
+        "word_spread_over_diameter": 0.0535480763124273,
+        "within_word_spread_over_diameter": 0.05737219333442922
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 7,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.709465464936295,
+        "gap_over_diameter": 0.4797164735263704,
+        "diameter": 22.324573067527954,
+        "planarity_top2": 0.9347856541071852,
+        "mean_min_distance": 3.3269522335799224,
+        "mean_min_distance_over_diameter": 0.14902646619563428,
+        "turn_angle_std": 0.041095754942044406,
+        "turn_regularity": 0.960526440774574,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.092019193576542,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.4204598589758132,
+        "pc2_variance_frac": 0.3906322103140886,
+        "closure_gap": 9.150726527911116,
+        "closure_gap_over_diameter": 0.3980932074720554,
+        "diameter": 22.986392021153645,
+        "bbox_aspect": 1.0347812861633743,
+        "mean_min_distance": 0.5085328985553097,
+        "mean_min_distance_over_diameter": 0.022123215252194562,
+        "turn_angle_std": 0.0511523755247737,
+        "turn_regularity": 0.9513368597019661,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.0957325798512563
+      },
+      "jpca": {
+        "omega": 144.1023122018237
+      },
+      "state_space": {
+        "corpus_effective_dim": 3.0036178043385378,
+        "corpus_top2_variance_frac": 0.8110920692899019,
+        "corpus_dims_90pct": 6.0,
+        "corpus_mean_abs_corr": 0.42998426183081634,
+        "loop_effective_dim": 2.282606486178327,
+        "loop_top2_variance_frac": 0.9347856541071852,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.5005278796744277
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9941531107876825,
+        "n_corners": 3.0,
+        "circularity": 0.6893173546241815,
+        "word_spread_over_diameter": 0.04886627630051992,
+        "within_word_spread_over_diameter": 0.010583878295005431
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 8,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.368613663062991,
+        "gap_over_diameter": 0.4202448639131864,
+        "diameter": 22.29322584891447,
+        "planarity_top2": 0.798208035720445,
+        "mean_min_distance": 2.8002870213147792,
+        "mean_min_distance_over_diameter": 0.1256115665042318,
+        "turn_angle_std": 0.07782645309377458,
+        "turn_regularity": 0.9277931499357963,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.56891340109698,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.5647503569612633,
+        "pc2_variance_frac": 0.16115625857436094,
+        "closure_gap": 7.806585133481321,
+        "closure_gap_over_diameter": 0.391669698867173,
+        "diameter": 19.931552417918265,
+        "bbox_aspect": 1.521306410904516,
+        "mean_min_distance": 0.3276478768419414,
+        "mean_min_distance_over_diameter": 0.01643865314512026,
+        "turn_angle_std": 0.21446856138052156,
+        "turn_regularity": 0.8234054234086315,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.758743941305369
+      },
+      "jpca": {
+        "omega": 55.86857698308864
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.7422739442004107,
+        "corpus_top2_variance_frac": 0.7259066155356244,
+        "corpus_dims_90pct": 5.0,
+        "corpus_mean_abs_corr": 0.51589979889701,
+        "loop_effective_dim": 2.313968946309844,
+        "loop_top2_variance_frac": 0.798208035720445,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.5618857968354731
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.5288118220356509,
+        "n_corners": 6.0,
+        "circularity": 0.29427915785025266,
+        "word_spread_over_diameter": 0.17095860548323608,
+        "within_word_spread_over_diameter": 0.4939754397557962
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 11,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.036582128980717,
+        "gap_over_diameter": 0.4525716643018115,
+        "diameter": 22.176779769153885,
+        "planarity_top2": 0.7890415791251953,
+        "mean_min_distance": 2.708720393334726,
+        "mean_min_distance_over_diameter": 0.12214218752816124,
+        "turn_angle_std": 0.07780241643229222,
+        "turn_regularity": 0.9278138411585388,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.566632716944561,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.5686950467402501,
+        "pc2_variance_frac": 0.16950564319319048,
+        "closure_gap": 8.198957239186047,
+        "closure_gap_over_diameter": 0.40618595190306084,
+        "diameter": 20.18523092877123,
+        "bbox_aspect": 1.49652319099451,
+        "mean_min_distance": 0.3651869374923346,
+        "mean_min_distance_over_diameter": 0.01809178893127309,
+        "turn_angle_std": 0.17849843900778897,
+        "turn_regularity": 0.8485373988631908,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.7605357472924488
+      },
+      "jpca": {
+        "omega": 57.1268939730836
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.6761967861451845,
+        "corpus_top2_variance_frac": 0.7382006899334406,
+        "corpus_dims_90pct": 5.0,
+        "corpus_mean_abs_corr": 0.5124734752818416,
+        "loop_effective_dim": 2.31832482481572,
+        "loop_top2_variance_frac": 0.7890415791251953,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.5553250550846764
+      },
+      "shape": {
+        "polygon_order": 6.0,
+        "polygon_score": 0.6844568017298774,
+        "n_corners": 6.0,
+        "circularity": 0.310550193573504,
+        "word_spread_over_diameter": 0.16172483016140252,
+        "within_word_spread_over_diameter": 0.5226694583776494
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 13,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.211598447135781,
+        "gap_over_diameter": 0.41994099029838744,
+        "diameter": 21.935459171514825,
+        "planarity_top2": 0.9399011833061599,
+        "mean_min_distance": 2.5376466352145557,
+        "mean_min_distance_over_diameter": 0.11568696216352375,
+        "turn_angle_std": 0.041227398797597195,
+        "turn_regularity": 0.9604050000555052,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.0874330618355654,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.45340786250594667,
+        "pc2_variance_frac": 0.4166954221142595,
+        "closure_gap": 7.601606567997672,
+        "closure_gap_over_diameter": 0.3427108298679904,
+        "diameter": 22.18081807022484,
+        "bbox_aspect": 1.0173791803543561,
+        "mean_min_distance": 0.3594959551873915,
+        "mean_min_distance_over_diameter": 0.016207515613230375,
+        "turn_angle_std": 0.04120665451621548,
+        "turn_regularity": 0.9604241345005985,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.090351605438618
+      },
+      "jpca": {
+        "omega": 143.73381774610743
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.627215899980601,
+        "corpus_top2_variance_frac": 0.8701032846202061,
+        "corpus_dims_90pct": 4.0,
+        "corpus_mean_abs_corr": 0.43993460327056283,
+        "loop_effective_dim": 2.2516757572497603,
+        "loop_top2_variance_frac": 0.9399011833061599,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.475387140598944
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9937315860352987,
+        "n_corners": 3.0,
+        "circularity": 0.6854257411581136,
+        "word_spread_over_diameter": 0.05078733972217592,
+        "within_word_spread_over_diameter": 0.051359506758310844
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 17,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.569348752954951,
+        "gap_over_diameter": 0.5155388970244442,
+        "diameter": 18.56183657176351,
+        "planarity_top2": 0.9024165140179556,
+        "mean_min_distance": 3.357590952311022,
+        "mean_min_distance_over_diameter": 0.1808867856006571,
+        "turn_angle_std": 0.046467143162881086,
+        "turn_regularity": 0.955596175697942,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.089457538001832,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.36455339341971416,
+        "pc2_variance_frac": 0.32384955896496476,
+        "closure_gap": 5.987756421520905,
+        "closure_gap_over_diameter": 0.37052005227579565,
+        "diameter": 16.160411251005478,
+        "bbox_aspect": 1.1841472837845328,
+        "mean_min_distance": 0.44825369204002263,
+        "mean_min_distance_over_diameter": 0.02773776515199345,
+        "turn_angle_std": 0.047518678938723274,
+        "turn_regularity": 0.9546369149360984,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.096340495705766
+      },
+      "jpca": {
+        "omega": 71.05501280081637
+      },
+      "state_space": {
+        "corpus_effective_dim": 4.040424878754195,
+        "corpus_top2_variance_frac": 0.6884029523846789,
+        "corpus_dims_90pct": 9.0,
+        "corpus_mean_abs_corr": 0.4487858185704616,
+        "loop_effective_dim": 2.429193823693491,
+        "loop_top2_variance_frac": 0.9024165140179556,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.5128780883647488
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9850268967126433,
+        "n_corners": 3.0,
+        "circularity": 0.6848419176527295,
+        "word_spread_over_diameter": 0.0551299986016873,
+        "within_word_spread_over_diameter": 0.16752973334877932
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 19,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.524291304758828,
+        "gap_over_diameter": 0.4686095622258653,
+        "diameter": 22.458550044879836,
+        "planarity_top2": 0.8515031118295422,
+        "mean_min_distance": 2.4802839510816685,
+        "mean_min_distance_over_diameter": 0.11043829392927042,
+        "turn_angle_std": 0.09315712201460782,
+        "turn_regularity": 0.9147815806725695,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.654488343751677,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.6708800552146027,
+        "pc2_variance_frac": 0.12895127433163578,
+        "closure_gap": 9.383626690041815,
+        "closure_gap_over_diameter": 0.44329448946917577,
+        "diameter": 21.167929926849002,
+        "bbox_aspect": 1.7190116315177488,
+        "mean_min_distance": 0.2888651685064698,
+        "mean_min_distance_over_diameter": 0.013646358878960511,
+        "turn_angle_std": 0.23112623292700907,
+        "turn_regularity": 0.8122643911359885,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.808742673184313
+      },
+      "jpca": {
+        "omega": 44.46543074381174
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.0911237012472124,
+        "corpus_top2_variance_frac": 0.7998313295462384,
+        "corpus_dims_90pct": 3.0,
+        "corpus_mean_abs_corr": 0.6204245316657409,
+        "loop_effective_dim": 1.8480048246206742,
+        "loop_top2_variance_frac": 0.8515031118295422,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.6585203365523474
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.5909111264744844,
+        "n_corners": 6.0,
+        "circularity": 0.26835635875388136,
+        "word_spread_over_diameter": 0.1567233938165435,
+        "within_word_spread_over_diameter": 0.6919671740139473
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 23,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.565339430848644,
+        "gap_over_diameter": 0.48269559749022467,
+        "diameter": 21.888203426306593,
+        "planarity_top2": 0.9221278592134983,
+        "mean_min_distance": 3.0101411401169127,
+        "mean_min_distance_over_diameter": 0.13752344500321756,
+        "turn_angle_std": 0.05041748396501633,
+        "turn_regularity": 0.9520024326187857,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.1135241711400665,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.45424258126839695,
+        "pc2_variance_frac": 0.3897295876651628,
+        "closure_gap": 9.41553719417833,
+        "closure_gap_over_diameter": 0.3914356045116446,
+        "diameter": 24.053859908643627,
+        "bbox_aspect": 1.0212994499836354,
+        "mean_min_distance": 0.3498105827224467,
+        "mean_min_distance_over_diameter": 0.014542804524971234,
+        "turn_angle_std": 0.09330379029636957,
+        "turn_regularity": 0.9146588614029436,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.1307415140178074
+      },
+      "jpca": {
+        "omega": 147.1765836625309
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.7686660658760087,
+        "corpus_top2_variance_frac": 0.8439721689335598,
+        "corpus_dims_90pct": 4.0,
+        "corpus_mean_abs_corr": 0.4403572727721717,
+        "loop_effective_dim": 2.3372585258994363,
+        "loop_top2_variance_frac": 0.9221278592134983,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.48507594309321816
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9886207870321729,
+        "n_corners": 3.0,
+        "circularity": 0.6948803265647773,
+        "word_spread_over_diameter": 0.051671547468559884,
+        "within_word_spread_over_diameter": 0.056146697463453424
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 29,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.220322631270637,
+        "gap_over_diameter": 0.4566709604879618,
+        "diameter": 22.38005810649756,
+        "planarity_top2": 0.9736253163600854,
+        "mean_min_distance": 2.700968173955304,
+        "mean_min_distance_over_diameter": 0.12068637896749414,
+        "turn_angle_std": 0.08010940171397717,
+        "turn_regularity": 0.9258321410897311,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.099468077295711,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.48096639241988837,
+        "pc2_variance_frac": 0.37868282570865086,
+        "closure_gap": 9.53493282780411,
+        "closure_gap_over_diameter": 0.4049116876640172,
+        "diameter": 23.54817882094797,
+        "bbox_aspect": 1.2209405519970278,
+        "mean_min_distance": 0.2291060257596244,
+        "mean_min_distance_over_diameter": 0.0097292460492026,
+        "turn_angle_std": 0.09470969219839755,
+        "turn_regularity": 0.9134841932309912,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.104273695805673
+      },
+      "jpca": {
+        "omega": 158.63064419215738
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.6445709967504674,
+        "corpus_top2_variance_frac": 0.859649218128539,
+        "corpus_dims_90pct": 3.0,
+        "corpus_mean_abs_corr": 0.4721668732145857,
+        "loop_effective_dim": 2.069427660580978,
+        "loop_top2_variance_frac": 0.9736253163600854,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.5273716816237042
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9837781672478709,
+        "n_corners": 3.0,
+        "circularity": 0.6852886691775169,
+        "word_spread_over_diameter": 0.0411934736149687,
+        "within_word_spread_over_diameter": 0.06486224257597663
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 31,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 8.860084555017961,
+        "gap_over_diameter": 0.39850601921072093,
+        "diameter": 22.233251514158308,
+        "planarity_top2": 0.4919253565771729,
+        "mean_min_distance": 3.1116089181011977,
+        "mean_min_distance_over_diameter": 0.13995294013202256,
+        "turn_angle_std": 0.08334659776786581,
+        "turn_regularity": 0.923065620975232,
+        "n_corners": 12.0,
+        "mean_turn_angle": 1.9002031255492082,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2409078146550734,
+        "pc2_variance_frac": 0.21971309673358214,
+        "closure_gap": 5.485758398669218,
+        "closure_gap_over_diameter": 0.23662397441692365,
+        "diameter": 23.18344289578829,
+        "bbox_aspect": 1.0005257024079848,
+        "mean_min_distance": 0.977782809807973,
+        "mean_min_distance_over_diameter": 0.04217591037721174,
+        "turn_angle_std": 0.4480356743380496,
+        "turn_regularity": 0.6905907207411425,
+        "n_corners": 12.0,
+        "mean_turn_angle": 1.6223219595568898
+      },
+      "jpca": {
+        "omega": 73.82657689678277
+      },
+      "state_space": {
+        "corpus_effective_dim": 5.615809339452552,
+        "corpus_top2_variance_frac": 0.4606209113886555,
+        "corpus_dims_90pct": 9.0,
+        "corpus_mean_abs_corr": 0.2969470267813436,
+        "loop_effective_dim": 4.81286988568626,
+        "loop_top2_variance_frac": 0.4919253565771729,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.3291420935266676
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.749808694112608,
+        "n_corners": 5.0,
+        "circularity": 0.6379970234137484,
+        "word_spread_over_diameter": 0.07528187125097775,
+        "within_word_spread_over_diameter": 0.4337848176395313
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 37,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.769273177229865,
+        "gap_over_diameter": 0.5639981068852334,
+        "diameter": 17.321464483599392,
+        "planarity_top2": 0.9002212625408804,
+        "mean_min_distance": 2.5744694337188205,
+        "mean_min_distance_over_diameter": 0.1486288550345396,
+        "turn_angle_std": 0.0807880202032756,
+        "turn_regularity": 0.9252508182057007,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.0976642858571743,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.38812910162150643,
+        "pc2_variance_frac": 0.2925935683671348,
+        "closure_gap": 3.72318015351453,
+        "closure_gap_over_diameter": 0.2605594774890532,
+        "diameter": 14.289175697594613,
+        "bbox_aspect": 1.246787629824058,
+        "mean_min_distance": 0.30557791052303274,
+        "mean_min_distance_over_diameter": 0.02138527211016606,
+        "turn_angle_std": 0.09301657186861058,
+        "turn_regularity": 0.9148992117204678,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.102332897215931
+      },
+      "jpca": {
+        "omega": 55.05796954830891
+      },
+      "state_space": {
+        "corpus_effective_dim": 3.989879193290669,
+        "corpus_top2_variance_frac": 0.6807226699886413,
+        "corpus_dims_90pct": 7.0,
+        "corpus_mean_abs_corr": 0.5767637648155831,
+        "loop_effective_dim": 2.4021781710049654,
+        "loop_top2_variance_frac": 0.9002212625408804,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.6292402777560296
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9926647195372533,
+        "n_corners": 3.0,
+        "circularity": 0.6867481078566252,
+        "word_spread_over_diameter": 0.04142805656153831,
+        "within_word_spread_over_diameter": 0.06012890666159622
+      }
+    },
+    {
+      "task": "sixteen_word_ns",
+      "seed": 53,
+      "summary_seed": "b",
+      "summary_steps": 49,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 8.848532006144008,
+        "gap_over_diameter": 0.4188160634820111,
+        "diameter": 21.127489553714476,
+        "planarity_top2": 0.9231042601373632,
+        "mean_min_distance": 2.7763917433909855,
+        "mean_min_distance_over_diameter": 0.1314113414342151,
+        "turn_angle_std": 0.036798100504586234,
+        "turn_regularity": 0.96450793989044,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.1013373650164904,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.418034431097417,
+        "pc2_variance_frac": 0.4023269040252267,
+        "closure_gap": 6.151242928148156,
+        "closure_gap_over_diameter": 0.31417521809064897,
+        "diameter": 19.579020158023216,
+        "bbox_aspect": 1.114772141242581,
+        "mean_min_distance": 0.2650908981411908,
+        "mean_min_distance_over_diameter": 0.013539538546956354,
+        "turn_angle_std": 0.05439739933255206,
+        "turn_regularity": 0.948409016024711,
+        "n_corners": 12.0,
+        "mean_turn_angle": 2.106350700681822
+      },
+      "jpca": {
+        "omega": 112.61684718586281
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.9379553364590634,
+        "corpus_top2_variance_frac": 0.8203613351226436,
+        "corpus_dims_90pct": 5.0,
+        "corpus_mean_abs_corr": 0.2998249744999597,
+        "loop_effective_dim": 2.3383276907045856,
+        "loop_top2_variance_frac": 0.9231042601373632,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.32423374555617007
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9935135767586768,
+        "n_corners": 3.0,
+        "circularity": 0.6880001437881272,
+        "word_spread_over_diameter": 0.053097770714206745,
+        "within_word_spread_over_diameter": 0.011880313940242845
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 1,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.448984606028946,
+        "gap_over_diameter": 0.5177332151029226,
+        "diameter": 18.250682649654877,
+        "planarity_top2": 0.7954914096903999,
+        "mean_min_distance": 3.072233766055884,
+        "mean_min_distance_over_diameter": 0.1683352795635828,
+        "turn_angle_std": 0.05697571321928038,
+        "turn_regularity": 0.9460955322750542,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.8097289074881542,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.3430900159270464,
+        "pc2_variance_frac": 0.28928072828996876,
+        "closure_gap": 3.8239286704658033,
+        "closure_gap_over_diameter": 0.22524783367942597,
+        "diameter": 16.976539165779684,
+        "bbox_aspect": 1.0181525902694926,
+        "mean_min_distance": 0.5045081116139443,
+        "mean_min_distance_over_diameter": 0.029717959985089436,
+        "turn_angle_std": 0.09629308172479524,
+        "turn_regularity": 0.912164836821466,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.5717514117146867
+      },
+      "jpca": {
+        "omega": 100.1870071582909
+      },
+      "state_space": {
+        "corpus_effective_dim": 4.588769210909589,
+        "corpus_top2_variance_frac": 0.6323707442170152,
+        "corpus_dims_90pct": 8.0,
+        "corpus_mean_abs_corr": 0.5309044427049329,
+        "loop_effective_dim": 3.018377227150358,
+        "loop_top2_variance_frac": 0.7954914096903999,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.6096294310507853
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.939561443683047,
+        "n_corners": 4.0,
+        "circularity": 0.851373801243821,
+        "word_spread_over_diameter": 0.055284890397551044,
+        "within_word_spread_over_diameter": 0.006408310527896223
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 2,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.368108513664124,
+        "gap_over_diameter": 0.5108602140560408,
+        "diameter": 18.337909776306155,
+        "planarity_top2": 0.6903224946714951,
+        "mean_min_distance": 2.927466232200078,
+        "mean_min_distance_over_diameter": 0.15964012626905638,
+        "turn_angle_std": 0.06753638816990773,
+        "turn_regularity": 0.936736219094427,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.961769806029967,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2791238213471174,
+        "pc2_variance_frac": 0.21427612827867476,
+        "closure_gap": 3.750780687849608,
+        "closure_gap_over_diameter": 0.24571510064769558,
+        "diameter": 15.264754498045477,
+        "bbox_aspect": 1.0660963256684166,
+        "mean_min_distance": 0.8258780177972178,
+        "mean_min_distance_over_diameter": 0.054103589933461725,
+        "turn_angle_std": 0.15603777351428247,
+        "turn_regularity": 0.8650236375581939,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.5761720573494187
+      },
+      "jpca": {
+        "omega": 71.73557770801133
+      },
+      "state_space": {
+        "corpus_effective_dim": 6.341617480929931,
+        "corpus_top2_variance_frac": 0.49339994962579226,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.5511166796468611,
+        "loop_effective_dim": 3.562111763751763,
+        "loop_top2_variance_frac": 0.6903224946714951,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.6181254834979043
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.7748119307178406,
+        "n_corners": 4.0,
+        "circularity": 0.844685069861808,
+        "word_spread_over_diameter": 0.07264124971608588,
+        "within_word_spread_over_diameter": 0.04009253777134619
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 3,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 8.858758773025086,
+        "gap_over_diameter": 0.39696582972865513,
+        "diameter": 22.316174616541844,
+        "planarity_top2": 0.9255974215067545,
+        "mean_min_distance": 3.1338600142818906,
+        "mean_min_distance_over_diameter": 0.1404299826529821,
+        "turn_angle_std": 0.06420645337168229,
+        "turn_regularity": 0.9396672956001538,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.6305338780400838,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.4364270731346122,
+        "pc2_variance_frac": 0.3950533043811024,
+        "closure_gap": 7.7028781472727195,
+        "closure_gap_over_diameter": 0.34193882761359656,
+        "diameter": 22.527064858446714,
+        "bbox_aspect": 1.037400221560542,
+        "mean_min_distance": 0.5497379658326819,
+        "mean_min_distance_over_diameter": 0.02440344400333863,
+        "turn_angle_std": 0.07616742285398832,
+        "turn_regularity": 0.9292234449431735,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.5785722359234529
+      },
+      "jpca": {
+        "omega": 278.4780113515885
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.85716936892501,
+        "corpus_top2_variance_frac": 0.8314803775157145,
+        "corpus_dims_90pct": 5.0,
+        "corpus_mean_abs_corr": 0.4371728961980218,
+        "loop_effective_dim": 2.3287756731310933,
+        "loop_top2_variance_frac": 0.9255974215067545,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.4498263618645232
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.9535300788172765,
+        "n_corners": 4.0,
+        "circularity": 0.8446306910999345,
+        "word_spread_over_diameter": 0.049791277282453014,
+        "within_word_spread_over_diameter": 0.027190478897409623
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 5,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.310853055527593,
+        "gap_over_diameter": 0.4973249356506084,
+        "diameter": 18.7218705278612,
+        "planarity_top2": 0.6513947000142309,
+        "mean_min_distance": 2.6011272998775112,
+        "mean_min_distance_over_diameter": 0.1389352253027607,
+        "turn_angle_std": 0.04416504908650802,
+        "turn_regularity": 0.957702999994928,
+        "n_corners": 16.0,
+        "mean_turn_angle": 2.059466679962703,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2981577958348909,
+        "pc2_variance_frac": 0.24579324380646794,
+        "closure_gap": 3.461724950288383,
+        "closure_gap_over_diameter": 0.20579637966897307,
+        "diameter": 16.821116852767894,
+        "bbox_aspect": 1.0685220332446368,
+        "mean_min_distance": 0.5542249189811204,
+        "mean_min_distance_over_diameter": 0.032948164133936406,
+        "turn_angle_std": 0.720761714777298,
+        "turn_regularity": 0.5811379875623398,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.5973247259626824
+      },
+      "jpca": {
+        "omega": 103.3425630487844
+      },
+      "state_space": {
+        "corpus_effective_dim": 4.974051713918985,
+        "corpus_top2_variance_frac": 0.5439510396413588,
+        "corpus_dims_90pct": 8.0,
+        "corpus_mean_abs_corr": 0.4530674468729055,
+        "loop_effective_dim": 3.4163358964834236,
+        "loop_top2_variance_frac": 0.6513947000142309,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.5231256167692694
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9723900178662964,
+        "n_corners": 3.0,
+        "circularity": 0.7635776738973259,
+        "word_spread_over_diameter": 0.07287744690950244,
+        "within_word_spread_over_diameter": 0.01639838421136489
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 7,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.84996247033156,
+        "gap_over_diameter": 0.4644108331742708,
+        "diameter": 21.20958807744984,
+        "planarity_top2": 0.9656602690977821,
+        "mean_min_distance": 3.9580470813623547,
+        "mean_min_distance_over_diameter": 0.1866159336479794,
+        "turn_angle_std": 0.07714307144493178,
+        "turn_regularity": 0.9283817781592855,
+        "n_corners": 16.0,
+        "mean_turn_angle": 2.971328255257506,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.7473646775172305,
+        "pc2_variance_frac": 0.08718464172985846,
+        "closure_gap": 8.768295971635174,
+        "closure_gap_over_diameter": 0.4488543224027122,
+        "diameter": 19.534836881370737,
+        "bbox_aspect": 5.23048133915556,
+        "mean_min_distance": 1.4389327494225275,
+        "mean_min_distance_over_diameter": 0.07365982926608186,
+        "turn_angle_std": 0.05214747644287264,
+        "turn_regularity": 0.9504371035330768,
+        "n_corners": 16.0,
+        "mean_turn_angle": 3.065254529347207
+      },
+      "jpca": {
+        "omega": 76.14634107307295
+      },
+      "state_space": {
+        "corpus_effective_dim": 1.7431695217858263,
+        "corpus_top2_variance_frac": 0.834549319247089,
+        "corpus_dims_90pct": 3.0,
+        "corpus_mean_abs_corr": 0.7062332748944703,
+        "loop_effective_dim": 1.0967639824607578,
+        "loop_top2_variance_frac": 0.9656602690977821,
+        "loop_dims_90pct": 1.0,
+        "loop_mean_abs_corr": 0.8968705625657925
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.5274041673230155,
+        "n_corners": 8.0,
+        "circularity": 0.3047415013526453,
+        "word_spread_over_diameter": 0.3330959029452822,
+        "within_word_spread_over_diameter": 0.00747305625663022
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 8,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.930171293511552,
+        "gap_over_diameter": 0.4471368634927954,
+        "diameter": 22.208348504174616,
+        "planarity_top2": 0.9230822159983072,
+        "mean_min_distance": 3.271259846008148,
+        "mean_min_distance_over_diameter": 0.1472986541702204,
+        "turn_angle_std": 0.08393332830005826,
+        "turn_regularity": 0.9225659677503489,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.6677155608014065,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.4263286432336841,
+        "pc2_variance_frac": 0.38059728960600825,
+        "closure_gap": 8.421745522677579,
+        "closure_gap_over_diameter": 0.30899845651822155,
+        "diameter": 27.254976020182646,
+        "bbox_aspect": 1.0558449999386479,
+        "mean_min_distance": 0.5220615445905085,
+        "mean_min_distance_over_diameter": 0.019154724047598333,
+        "turn_angle_std": 0.087554120114698,
+        "turn_regularity": 0.9194944706701453,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.5839005589415072
+      },
+      "jpca": {
+        "omega": 263.2077784124888
+      },
+      "state_space": {
+        "corpus_effective_dim": 3.0276893550699095,
+        "corpus_top2_variance_frac": 0.8069259328396923,
+        "corpus_dims_90pct": 6.0,
+        "corpus_mean_abs_corr": 0.40905423380190786,
+        "loop_effective_dim": 2.3347446568798325,
+        "loop_top2_variance_frac": 0.9230822159983072,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.43607142334036314
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.977597124909226,
+        "n_corners": 4.0,
+        "circularity": 0.8438863241960298,
+        "word_spread_over_diameter": 0.0338985733710941,
+        "within_word_spread_over_diameter": 0.027020919586981947
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 11,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.552102918260793,
+        "gap_over_diameter": 0.4769667819515418,
+        "diameter": 22.12334971229265,
+        "planarity_top2": 0.9508288759841995,
+        "mean_min_distance": 2.908103619843928,
+        "mean_min_distance_over_diameter": 0.131449516355476,
+        "turn_angle_std": 0.08807580291103113,
+        "turn_regularity": 0.9190536149453984,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.623221844377702,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.43495335085527,
+        "pc2_variance_frac": 0.4174287849494915,
+        "closure_gap": 9.495115493377462,
+        "closure_gap_over_diameter": 0.39615155754457204,
+        "diameter": 23.96839116884992,
+        "bbox_aspect": 1.0193199329316243,
+        "mean_min_distance": 0.43640952076296635,
+        "mean_min_distance_over_diameter": 0.018207710216701485,
+        "turn_angle_std": 0.10116943634222864,
+        "turn_regularity": 0.9081254591679508,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.5882731447627494
+      },
+      "jpca": {
+        "omega": 282.0503962610997
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.731096479375997,
+        "corpus_top2_variance_frac": 0.8523821358047615,
+        "corpus_dims_90pct": 4.0,
+        "corpus_mean_abs_corr": 0.42603714224667066,
+        "loop_effective_dim": 2.208806475009132,
+        "loop_top2_variance_frac": 0.9508288759841995,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.4603263219056551
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.9613333575871141,
+        "n_corners": 4.0,
+        "circularity": 0.8431469459825061,
+        "word_spread_over_diameter": 0.03991688396830394,
+        "within_word_spread_over_diameter": 0.06231192945691673
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 13,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.442913290795815,
+        "gap_over_diameter": 0.4666387603394489,
+        "diameter": 22.379009585914563,
+        "planarity_top2": 0.8876178234887159,
+        "mean_min_distance": 3.455714072773512,
+        "mean_min_distance_over_diameter": 0.1544176501425046,
+        "turn_angle_std": 0.07902671225929356,
+        "turn_regularity": 0.9267611159562256,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.7305577506523433,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.4134556079476814,
+        "pc2_variance_frac": 0.3673646181805356,
+        "closure_gap": 8.681793433921838,
+        "closure_gap_over_diameter": 0.3297885435476433,
+        "diameter": 26.32533362296017,
+        "bbox_aspect": 1.0680227636591986,
+        "mean_min_distance": 0.6869906499295907,
+        "mean_min_distance_over_diameter": 0.02609618019543038,
+        "turn_angle_std": 0.09311774073956446,
+        "turn_regularity": 0.9148145371087251,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.586173105357234
+      },
+      "jpca": {
+        "omega": 260.1094147266805
+      },
+      "state_space": {
+        "corpus_effective_dim": 3.192286907226452,
+        "corpus_top2_variance_frac": 0.780820226128217,
+        "corpus_dims_90pct": 5.0,
+        "corpus_mean_abs_corr": 0.39240822132442665,
+        "loop_effective_dim": 2.495115416614943,
+        "loop_top2_variance_frac": 0.8876178234887159,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.4217917486677806
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.9722242505849675,
+        "n_corners": 4.0,
+        "circularity": 0.841810919978435,
+        "word_spread_over_diameter": 0.03625576886905476,
+        "within_word_spread_over_diameter": 0.034992825222159504
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 17,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.205760339828691,
+        "gap_over_diameter": 0.4132286532454936,
+        "diameter": 22.277642819603006,
+        "planarity_top2": 0.6695892665123104,
+        "mean_min_distance": 3.617528339422166,
+        "mean_min_distance_over_diameter": 0.16238380194510324,
+        "turn_angle_std": 0.027819222263054076,
+        "turn_regularity": 0.9729337400386406,
+        "n_corners": 16.0,
+        "mean_turn_angle": 2.084007287047844,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2784064179703576,
+        "pc2_variance_frac": 0.2708606721417663,
+        "closure_gap": 7.657480937744986,
+        "closure_gap_over_diameter": 0.37518327622638425,
+        "diameter": 20.40997406591356,
+        "bbox_aspect": 1.0839056812405028,
+        "mean_min_distance": 0.48745303757389424,
+        "mean_min_distance_over_diameter": 0.023883079713853405,
+        "turn_angle_std": 0.5885658228757024,
+        "turn_regularity": 0.6294986242305965,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.572813940529775
+      },
+      "jpca": {
+        "omega": 177.70301514352255
+      },
+      "state_space": {
+        "corpus_effective_dim": 4.6688204602245795,
+        "corpus_top2_variance_frac": 0.5492670901121238,
+        "corpus_dims_90pct": 7.0,
+        "corpus_mean_abs_corr": 0.3111656944583496,
+        "loop_effective_dim": 3.266694193339634,
+        "loop_top2_variance_frac": 0.6695892665123104,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.38563989369970514
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.9729627594724425,
+        "n_corners": 3.0,
+        "circularity": 0.7164791594977407,
+        "word_spread_over_diameter": 0.04537586909043294,
+        "within_word_spread_over_diameter": 0.07057867205517881
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 19,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 8.502437637633548,
+        "gap_over_diameter": 0.45022836665039834,
+        "diameter": 18.884722215283425,
+        "planarity_top2": 0.8759406088834525,
+        "mean_min_distance": 2.3840787095563876,
+        "mean_min_distance_over_diameter": 0.12624377962133593,
+        "turn_angle_std": 0.08108982578988051,
+        "turn_regularity": 0.9249925178690555,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.7422344615561187,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.39287333150999876,
+        "pc2_variance_frac": 0.3481777208592024,
+        "closure_gap": 4.586321088985724,
+        "closure_gap_over_diameter": 0.224933429449724,
+        "diameter": 20.38968196148379,
+        "bbox_aspect": 1.0560281192736918,
+        "mean_min_distance": 0.40136232420870566,
+        "mean_min_distance_over_diameter": 0.01968457992463448,
+        "turn_angle_std": 0.13306789465054703,
+        "turn_regularity": 0.8825596460028665,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.5803591224354057
+      },
+      "jpca": {
+        "omega": 141.22445561402827
+      },
+      "state_space": {
+        "corpus_effective_dim": 3.5101728239215118,
+        "corpus_top2_variance_frac": 0.7410510523692011,
+        "corpus_dims_90pct": 6.0,
+        "corpus_mean_abs_corr": 0.4302558926853068,
+        "loop_effective_dim": 2.5564213263123827,
+        "loop_top2_variance_frac": 0.8759406088834525,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.46427549908322524
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.88266859125811,
+        "n_corners": 4.0,
+        "circularity": 0.8405311743148506,
+        "word_spread_over_diameter": 0.03894713776517549,
+        "within_word_spread_over_diameter": 0.005283018595662695
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 23,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.858549933311927,
+        "gap_over_diameter": 0.4492263103310719,
+        "diameter": 21.94562007297914,
+        "planarity_top2": 0.9277371496753282,
+        "mean_min_distance": 3.6414920615370283,
+        "mean_min_distance_over_diameter": 0.16593252090519273,
+        "turn_angle_std": 0.15631995483318742,
+        "turn_regularity": 0.864812542428416,
+        "n_corners": 16.0,
+        "mean_turn_angle": 2.8584487803763974,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.7356452417446953,
+        "pc2_variance_frac": 0.0944664746535451,
+        "closure_gap": 9.043111417096362,
+        "closure_gap_over_diameter": 0.45370381135912674,
+        "diameter": 19.93175104702468,
+        "bbox_aspect": 3.2289192669596116,
+        "mean_min_distance": 1.1062139122464807,
+        "mean_min_distance_over_diameter": 0.05550008675287018,
+        "turn_angle_std": 0.13319095371457712,
+        "turn_regularity": 0.8824638042882537,
+        "n_corners": 16.0,
+        "mean_turn_angle": 2.9732849855974663
+      },
+      "jpca": {
+        "omega": 72.19374745118964
+      },
+      "state_space": {
+        "corpus_effective_dim": 1.7965601558635145,
+        "corpus_top2_variance_frac": 0.8301117163982402,
+        "corpus_dims_90pct": 3.0,
+        "corpus_mean_abs_corr": 0.6960160297112847,
+        "loop_effective_dim": 1.2432408708734093,
+        "loop_top2_variance_frac": 0.9277371496753282,
+        "loop_dims_90pct": 2.0,
+        "loop_mean_abs_corr": 0.8257760147023683
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.5759198513352464,
+        "n_corners": 5.0,
+        "circularity": 0.32684135052395297,
+        "word_spread_over_diameter": 0.2505091007717172,
+        "within_word_spread_over_diameter": 0.07372687567100268
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 29,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.45357708204349,
+        "gap_over_diameter": 0.46953599348945974,
+        "diameter": 22.263633090948872,
+        "planarity_top2": 0.7963635245281235,
+        "mean_min_distance": 2.961075414900934,
+        "mean_min_distance_over_diameter": 0.13300054859890495,
+        "turn_angle_std": 0.0440866276942038,
+        "turn_regularity": 0.9577749331091748,
+        "n_corners": 16.0,
+        "mean_turn_angle": 2.4434881722396553,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.5377212432877208,
+        "pc2_variance_frac": 0.16865774524324664,
+        "closure_gap": 7.868699460175326,
+        "closure_gap_over_diameter": 0.3800829395211876,
+        "diameter": 20.702585257017798,
+        "bbox_aspect": 1.4169071029473053,
+        "mean_min_distance": 0.3898486453363668,
+        "mean_min_distance_over_diameter": 0.018830916066591985,
+        "turn_angle_std": 0.16878308849071352,
+        "turn_regularity": 0.8555907506253633,
+        "n_corners": 16.0,
+        "mean_turn_angle": 2.653610002467782
+      },
+      "jpca": {
+        "omega": 122.74346584826058
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.914069509419956,
+        "corpus_top2_variance_frac": 0.7063789885309676,
+        "corpus_dims_90pct": 5.0,
+        "corpus_mean_abs_corr": 0.4825908285363161,
+        "loop_effective_dim": 2.3005968737308646,
+        "loop_top2_variance_frac": 0.7963635245281235,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.5497956683330999
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.2791759826861422,
+        "n_corners": 3.0,
+        "circularity": 0.604611385051903,
+        "word_spread_over_diameter": 0.073580293062105,
+        "within_word_spread_over_diameter": 0.09704869376598156
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 31,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.27109290076856,
+        "gap_over_diameter": 0.46006089050137744,
+        "diameter": 22.325507585691653,
+        "planarity_top2": 0.8614617366679428,
+        "mean_min_distance": 2.6968765336416247,
+        "mean_min_distance_over_diameter": 0.1207979941011529,
+        "turn_angle_std": 0.13937547922328067,
+        "turn_regularity": 0.8776737943155546,
+        "n_corners": 16.0,
+        "mean_turn_angle": 2.620982599591548,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.6966851605160536,
+        "pc2_variance_frac": 0.11888995654255821,
+        "closure_gap": 9.412681948046272,
+        "closure_gap_over_diameter": 0.4542382869954796,
+        "diameter": 20.7219034976238,
+        "bbox_aspect": 2.149143661381115,
+        "mean_min_distance": 0.5650853318125646,
+        "mean_min_distance_over_diameter": 0.02726995287268679,
+        "turn_angle_std": 0.1768418425662735,
+        "turn_regularity": 0.8497318533638775,
+        "n_corners": 16.0,
+        "mean_turn_angle": 2.8063944285627547
+      },
+      "jpca": {
+        "omega": 91.37575467190337
+      },
+      "state_space": {
+        "corpus_effective_dim": 1.9638318015440948,
+        "corpus_top2_variance_frac": 0.8155751170586119,
+        "corpus_dims_90pct": 3.0,
+        "corpus_mean_abs_corr": 0.6538583705414512,
+        "loop_effective_dim": 1.6919615708978921,
+        "loop_top2_variance_frac": 0.8614617366679428,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.6991156568253538
+      },
+      "shape": {
+        "polygon_order": 6.0,
+        "polygon_score": 0.19491266034844607,
+        "n_corners": 3.0,
+        "circularity": 0.5622663051160788,
+        "word_spread_over_diameter": 0.107710675477618,
+        "within_word_spread_over_diameter": 0.006269069642866148
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 37,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.401944938637486,
+        "gap_over_diameter": 0.44319027072149636,
+        "diameter": 21.214240383326757,
+        "planarity_top2": 0.9366822394033033,
+        "mean_min_distance": 3.6670865439209255,
+        "mean_min_distance_over_diameter": 0.17285966773540742,
+        "turn_angle_std": 0.09767145175131235,
+        "turn_regularity": 0.9110194115047088,
+        "n_corners": 16.0,
+        "mean_turn_angle": 2.887235638204376,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.7042668751141843,
+        "pc2_variance_frac": 0.08303685306679798,
+        "closure_gap": 8.459576948096252,
+        "closure_gap_over_diameter": 0.43113939007153534,
+        "diameter": 19.62144295535749,
+        "bbox_aspect": 3.70867625658515,
+        "mean_min_distance": 1.220994950736981,
+        "mean_min_distance_over_diameter": 0.06222758201397198,
+        "turn_angle_std": 0.07098869396753651,
+        "turn_regularity": 0.9337166728580906,
+        "n_corners": 16.0,
+        "mean_turn_angle": 2.9880738820641706
+      },
+      "jpca": {
+        "omega": 67.68296461589392
+      },
+      "state_space": {
+        "corpus_effective_dim": 1.9573430211270288,
+        "corpus_top2_variance_frac": 0.7873037281809825,
+        "corpus_dims_90pct": 5.0,
+        "corpus_mean_abs_corr": 0.6261437781143867,
+        "loop_effective_dim": 1.2003147734009652,
+        "loop_top2_variance_frac": 0.9366822394033033,
+        "loop_dims_90pct": 1.0,
+        "loop_mean_abs_corr": 0.8305068371544949
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.7821464900016192,
+        "n_corners": 4.0,
+        "circularity": 0.3377562465817291,
+        "word_spread_over_diameter": 0.25362799563706917,
+        "within_word_spread_over_diameter": 0.13297653011823862
+      }
+    },
+    {
+      "task": "sixteen_word_four_letter_ns",
+      "seed": 53,
+      "summary_seed": "r",
+      "summary_steps": 65,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 11.357372404242696,
+        "gap_over_diameter": 0.5617824908298714,
+        "diameter": 20.21667209219258,
+        "planarity_top2": 0.5625024893016489,
+        "mean_min_distance": 2.388513121870909,
+        "mean_min_distance_over_diameter": 0.11814571216166295,
+        "turn_angle_std": 0.08893235796544316,
+        "turn_regularity": 0.9183306866446654,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.8392342347513873,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.25252782763885717,
+        "pc2_variance_frac": 0.2033890960573779,
+        "closure_gap": 5.8874610269064895,
+        "closure_gap_over_diameter": 0.36794204562908467,
+        "diameter": 16.001055320656466,
+        "bbox_aspect": 1.4046229902088565,
+        "mean_min_distance": 0.5060531811771296,
+        "mean_min_distance_over_diameter": 0.03162623783469102,
+        "turn_angle_std": 0.15536392238862365,
+        "turn_regularity": 0.8655281514525562,
+        "n_corners": 16.0,
+        "mean_turn_angle": 1.581038935389933
+      },
+      "jpca": {
+        "omega": 65.1045971783569
+      },
+      "state_space": {
+        "corpus_effective_dim": 6.398611184410961,
+        "corpus_top2_variance_frac": 0.45591692369623504,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.590742307061753,
+        "loop_effective_dim": 4.414070245017066,
+        "loop_top2_variance_frac": 0.5625024893016489,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.6517908748186039
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.8312960381214576,
+        "n_corners": 4.0,
+        "circularity": 0.8377260131461991,
+        "word_spread_over_diameter": 0.07155153051676087,
+        "within_word_spread_over_diameter": 0.03149678008391829
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 1,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 9.083314281941904,
+        "gap_over_diameter": 0.4203229977913056,
+        "diameter": 21.61031951540243,
+        "planarity_top2": 0.7288302724661214,
+        "mean_min_distance": 3.281493971860303,
+        "mean_min_distance_over_diameter": 0.15184847079754965,
+        "turn_angle_std": 0.052742224342280764,
+        "turn_regularity": 0.949900153026319,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.3208051368583495,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.3466544310307205,
+        "pc2_variance_frac": 0.27193607288052873,
+        "closure_gap": 7.3721867037268725,
+        "closure_gap_over_diameter": 0.3687405707290503,
+        "diameter": 19.992881958041817,
+        "bbox_aspect": 1.0774673628910203,
+        "mean_min_distance": 0.5101239215576054,
+        "mean_min_distance_over_diameter": 0.02551527701849989,
+        "turn_angle_std": 0.06591711119842836,
+        "turn_regularity": 0.9381592522477505,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.507247674748943
+      },
+      "jpca": {
+        "omega": 147.86421021167712
+      },
+      "state_space": {
+        "corpus_effective_dim": 4.587877922298821,
+        "corpus_top2_variance_frac": 0.6185905039112493,
+        "corpus_dims_90pct": 7.0,
+        "corpus_mean_abs_corr": 0.3421288562333364,
+        "loop_effective_dim": 3.3980486981694367,
+        "loop_top2_variance_frac": 0.7288302724661214,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.39121906785851224
+      },
+      "shape": {
+        "polygon_order": 5.0,
+        "polygon_score": 0.959086531476607,
+        "n_corners": 5.0,
+        "circularity": 0.3697429181954931,
+        "word_spread_over_diameter": 0.0927337834188454,
+        "within_word_spread_over_diameter": 0.02217239106700722
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 2,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.04295445636838,
+        "gap_over_diameter": 0.3705249573235039,
+        "diameter": 19.008043364321082,
+        "planarity_top2": 0.5467614318976454,
+        "mean_min_distance": 3.711924539842259,
+        "mean_min_distance_over_diameter": 0.1952817798600829,
+        "turn_angle_std": 0.0606659411575973,
+        "turn_regularity": 0.9428039132741575,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.1088918182292375,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2011511266498768,
+        "pc2_variance_frac": 0.15631652315413555,
+        "closure_gap": 4.585380897140713,
+        "closure_gap_over_diameter": 0.30762397798128405,
+        "diameter": 14.905798069549991,
+        "bbox_aspect": 1.0982676335008708,
+        "mean_min_distance": 0.597671143933708,
+        "mean_min_distance_over_diameter": 0.04009655445116008,
+        "turn_angle_std": 0.3146126592694671,
+        "turn_regularity": 0.7606803364845901,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.3886814164231227
+      },
+      "jpca": {
+        "omega": 67.92176281201017
+      },
+      "state_space": {
+        "corpus_effective_dim": 9.20631674230515,
+        "corpus_top2_variance_frac": 0.3574676498040124,
+        "corpus_dims_90pct": 11.0,
+        "corpus_mean_abs_corr": 0.19139972819456233,
+        "loop_effective_dim": 4.562152004527527,
+        "loop_top2_variance_frac": 0.5467614318976454,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.23219363926326742
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.8141490512833272,
+        "n_corners": 3.0,
+        "circularity": 0.5403158570245618,
+        "word_spread_over_diameter": 0.06583826928922229,
+        "within_word_spread_over_diameter": 0.06775083786435969
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 3,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.547215128471281,
+        "gap_over_diameter": 0.3758946783259308,
+        "diameter": 20.07800472750306,
+        "planarity_top2": 0.5797761967141934,
+        "mean_min_distance": 3.6848023835370447,
+        "mean_min_distance_over_diameter": 0.1835243309057281,
+        "turn_angle_std": 0.09645207262125859,
+        "turn_regularity": 0.9120325684727166,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.0060092695125564,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.25341210669409564,
+        "pc2_variance_frac": 0.1860645169347783,
+        "closure_gap": 5.97385782101187,
+        "closure_gap_over_diameter": 0.3667289661298712,
+        "diameter": 16.289571789364256,
+        "bbox_aspect": 1.1982385845253003,
+        "mean_min_distance": 0.487072629990722,
+        "mean_min_distance_over_diameter": 0.029900886056976658,
+        "turn_angle_std": 0.5847323366300428,
+        "turn_regularity": 0.6310213888400328,
+        "n_corners": 20.0,
+        "mean_turn_angle": 1.3137425121970234
+      },
+      "jpca": {
+        "omega": 121.82267937010467
+      },
+      "state_space": {
+        "corpus_effective_dim": 6.6523062244616655,
+        "corpus_top2_variance_frac": 0.4394766236288739,
+        "corpus_dims_90pct": 9.0,
+        "corpus_mean_abs_corr": 0.2518657978388395,
+        "loop_effective_dim": 4.162423256573567,
+        "loop_top2_variance_frac": 0.5797761967141934,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.31280249116215486
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.7712293392515109,
+        "n_corners": 4.0,
+        "circularity": 0.8355781036172047,
+        "word_spread_over_diameter": 0.053086759995025684,
+        "within_word_spread_over_diameter": 0.04376425894952663
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 5,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.711376946845494,
+        "gap_over_diameter": 0.33772467333684647,
+        "diameter": 19.872332336677008,
+        "planarity_top2": 0.5541336335988049,
+        "mean_min_distance": 3.5750009858821636,
+        "mean_min_distance_over_diameter": 0.17989840977468097,
+        "turn_angle_std": 0.08438953003932215,
+        "turn_regularity": 0.9221778450440573,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.137269874667951,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.21549611102117744,
+        "pc2_variance_frac": 0.18014486618092387,
+        "closure_gap": 4.8690358429690885,
+        "closure_gap_over_diameter": 0.3057549794245032,
+        "diameter": 15.9246330252206,
+        "bbox_aspect": 1.0855462008724595,
+        "mean_min_distance": 0.5461119725475235,
+        "mean_min_distance_over_diameter": 0.0342935357871431,
+        "turn_angle_std": 0.8458124962758053,
+        "turn_regularity": 0.5417668381905774,
+        "n_corners": 20.0,
+        "mean_turn_angle": 1.9588050170088418
+      },
+      "jpca": {
+        "omega": 90.40275726279783
+      },
+      "state_space": {
+        "corpus_effective_dim": 8.03215990059122,
+        "corpus_top2_variance_frac": 0.3956409772021014,
+        "corpus_dims_90pct": 11.0,
+        "corpus_mean_abs_corr": 0.22071859782566308,
+        "loop_effective_dim": 4.551761420388615,
+        "loop_top2_variance_frac": 0.5541336335988049,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.2755061199038124
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.7587718781957339,
+        "n_corners": 3.0,
+        "circularity": 0.4931697549133289,
+        "word_spread_over_diameter": 0.11657446690588175,
+        "within_word_spread_over_diameter": 0.016279111680357772
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 7,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.637164498189972,
+        "gap_over_diameter": 0.3589176431372123,
+        "diameter": 18.49216561263504,
+        "planarity_top2": 0.5946534521427722,
+        "mean_min_distance": 3.662780993843335,
+        "mean_min_distance_over_diameter": 0.19807204145633903,
+        "turn_angle_std": 0.0734228693424505,
+        "turn_regularity": 0.931599305884523,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.230706526787456,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.21308032853507067,
+        "pc2_variance_frac": 0.17609326799053068,
+        "closure_gap": 2.903798527091245,
+        "closure_gap_over_diameter": 0.21699703793942177,
+        "diameter": 13.381742694118651,
+        "bbox_aspect": 1.1468961425127384,
+        "mean_min_distance": 0.7941914176508553,
+        "mean_min_distance_over_diameter": 0.05934887822943321,
+        "turn_angle_std": 0.29829039740651997,
+        "turn_regularity": 0.7702437004830442,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.5174773349113497
+      },
+      "jpca": {
+        "omega": 87.04164919609181
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.65875305063895,
+        "corpus_top2_variance_frac": 0.38917359652560135,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.20193663605325407,
+        "loop_effective_dim": 4.419941134435182,
+        "loop_top2_variance_frac": 0.5946534521427722,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.2694271418572293
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.730148214241843,
+        "n_corners": 5.0,
+        "circularity": 0.40162288173998073,
+        "word_spread_over_diameter": 0.18921638705123062,
+        "within_word_spread_over_diameter": 0.013138799599399226
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 8,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 8.834610214595923,
+        "gap_over_diameter": 0.41760560214005615,
+        "diameter": 21.155391999825184,
+        "planarity_top2": 0.8348386168774821,
+        "mean_min_distance": 3.4022946284371702,
+        "mean_min_distance_over_diameter": 0.16082399364026367,
+        "turn_angle_std": 0.07757649400885992,
+        "turn_regularity": 0.9280083646588694,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.726919392824941,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.5920615485923856,
+        "pc2_variance_frac": 0.0796920795022705,
+        "closure_gap": 7.853176730248831,
+        "closure_gap_over_diameter": 0.45570212034871077,
+        "diameter": 17.233136251899488,
+        "bbox_aspect": 2.2839467576102757,
+        "mean_min_distance": 0.3594258038521143,
+        "mean_min_distance_over_diameter": 0.020856668142021875,
+        "turn_angle_std": 0.1238881767036352,
+        "turn_regularity": 0.8897682356024071,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.9738079965289357
+      },
+      "jpca": {
+        "omega": 48.352980833330506
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.7010426712050664,
+        "corpus_top2_variance_frac": 0.6717536280946561,
+        "corpus_dims_90pct": 7.0,
+        "corpus_mean_abs_corr": 0.5611050360359628,
+        "loop_effective_dim": 1.6633558736169738,
+        "loop_top2_variance_frac": 0.8348386168774821,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.7227575699198062
+      },
+      "shape": {
+        "polygon_order": 6.0,
+        "polygon_score": 0.45020843375460673,
+        "n_corners": 6.0,
+        "circularity": 0.26284916408521497,
+        "word_spread_over_diameter": 0.17756206484036535,
+        "within_word_spread_over_diameter": 0.565244125144994
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 11,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.548890406898632,
+        "gap_over_diameter": 0.3714665810439664,
+        "diameter": 20.321856102595547,
+        "planarity_top2": 0.7353303904454469,
+        "mean_min_distance": 3.646465568648982,
+        "mean_min_distance_over_diameter": 0.1794356553968143,
+        "turn_angle_std": 0.056171258281397476,
+        "turn_regularity": 0.9468161457330325,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.3366036624527426,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2915726978566948,
+        "pc2_variance_frac": 0.24169120287553286,
+        "closure_gap": 5.681340033604149,
+        "closure_gap_over_diameter": 0.3344141191399705,
+        "diameter": 16.98893589844572,
+        "bbox_aspect": 1.2006684246444765,
+        "mean_min_distance": 0.5722505327304096,
+        "mean_min_distance_over_diameter": 0.03368371840067767,
+        "turn_angle_std": 0.08107389195436675,
+        "turn_regularity": 0.9250061512374503,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.5209060412918114
+      },
+      "jpca": {
+        "omega": 106.04123816765023
+      },
+      "state_space": {
+        "corpus_effective_dim": 5.817107587356667,
+        "corpus_top2_variance_frac": 0.5332639007322275,
+        "corpus_dims_90pct": 9.0,
+        "corpus_mean_abs_corr": 0.2865481123643497,
+        "loop_effective_dim": 3.4242988635736884,
+        "loop_top2_variance_frac": 0.7353303904454469,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.38977059701552097
+      },
+      "shape": {
+        "polygon_order": 5.0,
+        "polygon_score": 0.6049474375435581,
+        "n_corners": 5.0,
+        "circularity": 0.3807522747344636,
+        "word_spread_over_diameter": 0.12749896382489845,
+        "within_word_spread_over_diameter": 0.09640341931359718
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 13,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.8996749552254375,
+        "gap_over_diameter": 0.3804086622022293,
+        "diameter": 20.766285682069686,
+        "planarity_top2": 0.7196766546376149,
+        "mean_min_distance": 3.2092430643938226,
+        "mean_min_distance_over_diameter": 0.1545410245013046,
+        "turn_angle_std": 0.11133194259900119,
+        "turn_regularity": 0.8998211620385569,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.5917853463857403,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.44470911879788017,
+        "pc2_variance_frac": 0.13038688432278409,
+        "closure_gap": 6.08534329940655,
+        "closure_gap_over_diameter": 0.390194463070746,
+        "diameter": 15.59566799466147,
+        "bbox_aspect": 1.8434519313606281,
+        "mean_min_distance": 0.5609904115357578,
+        "mean_min_distance_over_diameter": 0.035970912674454826,
+        "turn_angle_std": 0.18493347478692493,
+        "turn_regularity": 0.8439292342380827,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.8174412311086283
+      },
+      "jpca": {
+        "omega": 73.48453827373747
+      },
+      "state_space": {
+        "corpus_effective_dim": 4.1675334641899235,
+        "corpus_top2_variance_frac": 0.5750960031206643,
+        "corpus_dims_90pct": 8.0,
+        "corpus_mean_abs_corr": 0.41697511414127825,
+        "loop_effective_dim": 2.494358802538138,
+        "loop_top2_variance_frac": 0.7196766546376149,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.5630710625984653
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.60102404394484,
+        "n_corners": 8.0,
+        "circularity": 0.415881012133571,
+        "word_spread_over_diameter": 0.2127303574163179,
+        "within_word_spread_over_diameter": 0.69087129427716
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 17,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.6493578212337585,
+        "gap_over_diameter": 0.3356702004572479,
+        "diameter": 19.809199065559124,
+        "planarity_top2": 0.7465846783819231,
+        "mean_min_distance": 4.223478635748499,
+        "mean_min_distance_over_diameter": 0.21320794554947795,
+        "turn_angle_std": 0.14688989820605022,
+        "turn_regularity": 0.8719232783933196,
+        "n_corners": 20.0,
+        "mean_turn_angle": 1.7137645217061348,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2897570988712137,
+        "pc2_variance_frac": 0.2309510424206299,
+        "closure_gap": 5.337043524303786,
+        "closure_gap_over_diameter": 0.31757944674407435,
+        "diameter": 16.805380760691083,
+        "bbox_aspect": 1.219349975979693,
+        "mean_min_distance": 1.0120957405283344,
+        "mean_min_distance_over_diameter": 0.060224505171325514,
+        "turn_angle_std": 0.3340566365639201,
+        "turn_regularity": 0.7495933625244448,
+        "n_corners": 20.0,
+        "mean_turn_angle": 1.2867201369073995
+      },
+      "jpca": {
+        "omega": 151.7849945726428
+      },
+      "state_space": {
+        "corpus_effective_dim": 5.950708777142229,
+        "corpus_top2_variance_frac": 0.5207081412918435,
+        "corpus_dims_90pct": 9.0,
+        "corpus_mean_abs_corr": 0.27892413386553194,
+        "loop_effective_dim": 3.384694852399744,
+        "loop_top2_variance_frac": 0.7465846783819231,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.4078080967711945
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.5249458366178024,
+        "n_corners": 5.0,
+        "circularity": 0.8935929719853972,
+        "word_spread_over_diameter": 0.11570348626893655,
+        "within_word_spread_over_diameter": 0.14637425439362656
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 19,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.238918137745717,
+        "gap_over_diameter": 0.35758185865182607,
+        "diameter": 20.24408666882114,
+        "planarity_top2": 0.609491985712276,
+        "mean_min_distance": 3.2329164467492024,
+        "mean_min_distance_over_diameter": 0.15969682898702303,
+        "turn_angle_std": 0.057788662408218595,
+        "turn_regularity": 0.9453684233326402,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.2028199934996135,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.27091238538251633,
+        "pc2_variance_frac": 0.19944153219701052,
+        "closure_gap": 5.39465343497755,
+        "closure_gap_over_diameter": 0.3267253572360457,
+        "diameter": 16.511278710088405,
+        "bbox_aspect": 1.1583076578296712,
+        "mean_min_distance": 0.6081969792113668,
+        "mean_min_distance_over_diameter": 0.03683524394992848,
+        "turn_angle_std": 0.13203662883385295,
+        "turn_regularity": 0.8833636425970879,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.518112539116411
+      },
+      "jpca": {
+        "omega": 93.93318891053526
+      },
+      "state_space": {
+        "corpus_effective_dim": 6.423163911104552,
+        "corpus_top2_variance_frac": 0.4703539175795269,
+        "corpus_dims_90pct": 9.0,
+        "corpus_mean_abs_corr": 0.2605462493363151,
+        "loop_effective_dim": 4.072091015435143,
+        "loop_top2_variance_frac": 0.609491985712276,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.3113843052829038
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.8357964792623108,
+        "n_corners": 5.0,
+        "circularity": 0.44217414692246504,
+        "word_spread_over_diameter": 0.09591723508890035,
+        "within_word_spread_over_diameter": 0.008218589483639436
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 23,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.674655546104819,
+        "gap_over_diameter": 0.3374139129214066,
+        "diameter": 19.781802974021222,
+        "planarity_top2": 0.5322236845846713,
+        "mean_min_distance": 3.7574750451640764,
+        "mean_min_distance_over_diameter": 0.18994603525768822,
+        "turn_angle_std": 0.06929331957255447,
+        "turn_regularity": 0.9351970892324903,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.1214247622395277,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.20042855400227752,
+        "pc2_variance_frac": 0.16216468568808787,
+        "closure_gap": 3.894436857022704,
+        "closure_gap_over_diameter": 0.28667043248922786,
+        "diameter": 13.58506638862745,
+        "bbox_aspect": 1.426199022829501,
+        "mean_min_distance": 0.5720301544610552,
+        "mean_min_distance_over_diameter": 0.042107277071529246,
+        "turn_angle_std": 0.3752843438939107,
+        "turn_regularity": 0.7271223615973483,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.4765273539655195
+      },
+      "jpca": {
+        "omega": 76.58425221060911
+      },
+      "state_space": {
+        "corpus_effective_dim": 8.869810114400556,
+        "corpus_top2_variance_frac": 0.36259323969036533,
+        "corpus_dims_90pct": 12.0,
+        "corpus_mean_abs_corr": 0.21629054377114978,
+        "loop_effective_dim": 4.506662574115005,
+        "loop_top2_variance_frac": 0.5322236845846713,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.30424275578767007
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.5316895615624069,
+        "n_corners": 5.0,
+        "circularity": 0.461429567493233,
+        "word_spread_over_diameter": 0.10768194743389502,
+        "within_word_spread_over_diameter": 0.0669654992963709
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 29,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.031893226750248,
+        "gap_over_diameter": 0.2758944370605013,
+        "diameter": 18.23847294770498,
+        "planarity_top2": 0.4873487975793432,
+        "mean_min_distance": 5.428517558911198,
+        "mean_min_distance_over_diameter": 0.29764101273589844,
+        "turn_angle_std": 0.07918938483958916,
+        "turn_regularity": 0.9266214197878161,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.062949352835424,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.25378724171433004,
+        "pc2_variance_frac": 0.21833424553976613,
+        "closure_gap": 3.178759938523118,
+        "closure_gap_over_diameter": 0.29930764248396596,
+        "diameter": 10.620376787383254,
+        "bbox_aspect": 1.0471504824779625,
+        "mean_min_distance": 2.681501560917319,
+        "mean_min_distance_over_diameter": 0.2524864809036603,
+        "turn_angle_std": 0.32367295830024045,
+        "turn_regularity": 0.7554736188643784,
+        "n_corners": 20.0,
+        "mean_turn_angle": 1.3067709020627134
+      },
+      "jpca": {
+        "omega": 143.97195113405226
+      },
+      "state_space": {
+        "corpus_effective_dim": 6.380052790789836,
+        "corpus_top2_variance_frac": 0.4721214872540962,
+        "corpus_dims_90pct": 8.0,
+        "corpus_mean_abs_corr": 0.26512146324825453,
+        "loop_effective_dim": 5.3282117179154085,
+        "loop_top2_variance_frac": 0.4873487975793432,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.243401288137864
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.6503038488609225,
+        "n_corners": 5.0,
+        "circularity": 0.895283713995155,
+        "word_spread_over_diameter": 0.41307165484252795,
+        "within_word_spread_over_diameter": 0.3099617464990061
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 31,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.24752927709786,
+        "gap_over_diameter": 0.35575745811348236,
+        "diameter": 20.372107771205137,
+        "planarity_top2": 0.6910285117926257,
+        "mean_min_distance": 4.109719052852145,
+        "mean_min_distance_over_diameter": 0.20173263851769963,
+        "turn_angle_std": 0.09926998496960254,
+        "turn_regularity": 0.9096946279558905,
+        "n_corners": 20.0,
+        "mean_turn_angle": 1.8262957618508617,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2775307094090339,
+        "pc2_variance_frac": 0.23518564604698028,
+        "closure_gap": 5.691210632249591,
+        "closure_gap_over_diameter": 0.3177119527136142,
+        "diameter": 17.913114642493962,
+        "bbox_aspect": 1.0825190715125175,
+        "mean_min_distance": 0.647732917169098,
+        "mean_min_distance_over_diameter": 0.036159703663846875,
+        "turn_angle_std": 0.2227362683736309,
+        "turn_regularity": 0.8178378493099793,
+        "n_corners": 20.0,
+        "mean_turn_angle": 1.262409675239018
+      },
+      "jpca": {
+        "omega": 148.69880588223128
+      },
+      "state_space": {
+        "corpus_effective_dim": 6.149232802922461,
+        "corpus_top2_variance_frac": 0.5127163554560143,
+        "corpus_dims_90pct": 8.0,
+        "corpus_mean_abs_corr": 0.2661896215514051,
+        "loop_effective_dim": 3.6898552767240953,
+        "loop_top2_variance_frac": 0.6910285117926257,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.3583398378025726
+      },
+      "shape": {
+        "polygon_order": 5.0,
+        "polygon_score": 0.6053761674257199,
+        "n_corners": 5.0,
+        "circularity": 0.9019314579830044,
+        "word_spread_over_diameter": 0.07095608058829508,
+        "within_word_spread_over_diameter": 0.010197885342370082
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 37,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.618723324141607,
+        "gap_over_diameter": 0.3770954654784976,
+        "diameter": 17.55185073822908,
+        "planarity_top2": 0.5562058925852608,
+        "mean_min_distance": 3.8767469539342634,
+        "mean_min_distance_over_diameter": 0.22087397003043413,
+        "turn_angle_std": 0.06661599776809765,
+        "turn_regularity": 0.9375445353271542,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.1289840475857993,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.22205403839780521,
+        "pc2_variance_frac": 0.17979696905664488,
+        "closure_gap": 4.691903085859309,
+        "closure_gap_over_diameter": 0.3774357491547252,
+        "diameter": 12.430998113895988,
+        "bbox_aspect": 1.0842230059764784,
+        "mean_min_distance": 1.0255502268493988,
+        "mean_min_distance_over_diameter": 0.08249942743559648,
+        "turn_angle_std": 0.5949393163295756,
+        "turn_regularity": 0.626983101966095,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.008727257342333
+      },
+      "jpca": {
+        "omega": 82.6247222630466
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.69161041230155,
+        "corpus_top2_variance_frac": 0.4018510074544501,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.22966271231516672,
+        "loop_effective_dim": 4.719493694478219,
+        "loop_top2_variance_frac": 0.5562058925852608,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.2734838112452901
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.7214540978878472,
+        "n_corners": 3.0,
+        "circularity": 0.4817747837015193,
+        "word_spread_over_diameter": 0.13683481872732936,
+        "within_word_spread_over_diameter": 0.07001860069899535
+      }
+    },
+    {
+      "task": "sixteen_word_five_letter_ns",
+      "seed": 53,
+      "summary_seed": "b",
+      "summary_steps": 81,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.042899969667056,
+        "gap_over_diameter": 0.31102726786341034,
+        "diameter": 19.42884304382224,
+        "planarity_top2": 0.527940684324841,
+        "mean_min_distance": 4.1136114189023125,
+        "mean_min_distance_over_diameter": 0.21172703951665878,
+        "turn_angle_std": 0.07286873876332149,
+        "turn_regularity": 0.9320804716080029,
+        "n_corners": 20.0,
+        "mean_turn_angle": 2.06911488049763,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2338925254402956,
+        "pc2_variance_frac": 0.1898789755063552,
+        "closure_gap": 4.312368631466986,
+        "closure_gap_over_diameter": 0.31227347900767277,
+        "diameter": 13.809589739002547,
+        "bbox_aspect": 1.1670999795171502,
+        "mean_min_distance": 1.138872575820757,
+        "mean_min_distance_over_diameter": 0.08246968934958503,
+        "turn_angle_std": 0.606060602703332,
+        "turn_regularity": 0.6226415107355185,
+        "n_corners": 20.0,
+        "mean_turn_angle": 1.3281544679769548
+      },
+      "jpca": {
+        "omega": 116.36626352013795
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.4647350028301585,
+        "corpus_top2_variance_frac": 0.4237715009466508,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.24138717086777575,
+        "loop_effective_dim": 4.540103914087085,
+        "loop_top2_variance_frac": 0.527940684324841,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.28892835054580457
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.6661899342810017,
+        "n_corners": 4.0,
+        "circularity": 0.8299142680888809,
+        "word_spread_over_diameter": 0.12376277531876795,
+        "within_word_spread_over_diameter": 0.009843128876483503
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 1,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.582355684993515,
+        "gap_over_diameter": 0.37112935814289616,
+        "diameter": 17.736014520465684,
+        "planarity_top2": 0.5676084052062218,
+        "mean_min_distance": 5.173096307970734,
+        "mean_min_distance_over_diameter": 0.291671857958927,
+        "turn_angle_std": 0.06666489951852986,
+        "turn_regularity": 0.9375015531601152,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.407843474984749,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2140171460343385,
+        "pc2_variance_frac": 0.18474865338984298,
+        "closure_gap": 3.5054997807156654,
+        "closure_gap_over_diameter": 0.3275490663992942,
+        "diameter": 10.702212707400404,
+        "bbox_aspect": 1.0863106317161773,
+        "mean_min_distance": 1.7432416454485997,
+        "mean_min_distance_over_diameter": 0.16288609590455783,
+        "turn_angle_std": 0.5404696054848429,
+        "turn_regularity": 0.6491526976186348,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.0847222398320118
+      },
+      "jpca": {
+        "omega": 110.43867734696332
+      },
+      "state_space": {
+        "corpus_effective_dim": 8.028038142853402,
+        "corpus_top2_variance_frac": 0.39876579942418156,
+        "corpus_dims_90pct": 11.0,
+        "corpus_mean_abs_corr": 0.2651828497366176,
+        "loop_effective_dim": 4.483363836074519,
+        "loop_top2_variance_frac": 0.5676084052062218,
+        "loop_dims_90pct": 7.0,
+        "loop_mean_abs_corr": 0.4774703357900397
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.8318150831394417,
+        "n_corners": 4.0,
+        "circularity": 0.5458815140680451,
+        "word_spread_over_diameter": 0.49309509662170936,
+        "within_word_spread_over_diameter": 0.004608245193596879
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 2,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.727502009606098,
+        "gap_over_diameter": 0.39316172898494955,
+        "diameter": 17.111284017838955,
+        "planarity_top2": 0.8124154175789455,
+        "mean_min_distance": 5.129729186338519,
+        "mean_min_distance_over_diameter": 0.29978633871021276,
+        "turn_angle_std": 0.05757143666100387,
+        "turn_regularity": 0.9455626025200056,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.0894823684795676,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.1863321925059447,
+        "pc2_variance_frac": 0.17403986478808456,
+        "closure_gap": 2.7223163153896435,
+        "closure_gap_over_diameter": 0.2330429355833591,
+        "diameter": 11.681608406515611,
+        "bbox_aspect": 1.1028453926104913,
+        "mean_min_distance": 1.3124855593818174,
+        "mean_min_distance_over_diameter": 0.11235486704465772,
+        "turn_angle_std": 0.19918576120804676,
+        "turn_regularity": 0.8338991608711321,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.091557246516502
+      },
+      "jpca": {
+        "omega": 104.27091064537254
+      },
+      "state_space": {
+        "corpus_effective_dim": 8.624368310002197,
+        "corpus_top2_variance_frac": 0.3603720572940293,
+        "corpus_dims_90pct": 11.0,
+        "corpus_mean_abs_corr": 0.2597463470943563,
+        "loop_effective_dim": 2.995614007246841,
+        "loop_top2_variance_frac": 0.8124154175789455,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.4585118459902008
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.8933405724045502,
+        "n_corners": 4.0,
+        "circularity": 0.742016893219371,
+        "word_spread_over_diameter": 0.18289218349208375,
+        "within_word_spread_over_diameter": 0.04704131396888815
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 3,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 8.163108220334909,
+        "gap_over_diameter": 0.4034137880006566,
+        "diameter": 20.235074911028136,
+        "planarity_top2": 0.7708705614919251,
+        "mean_min_distance": 4.596265388411455,
+        "mean_min_distance_over_diameter": 0.22714348272100962,
+        "turn_angle_std": 0.05832562974159843,
+        "turn_regularity": 0.9448887675942996,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.624234026714853,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.36553393090516556,
+        "pc2_variance_frac": 0.15233642818598012,
+        "closure_gap": 5.439589268539033,
+        "closure_gap_over_diameter": 0.37503845021636567,
+        "diameter": 14.504084222299998,
+        "bbox_aspect": 1.9074138386338084,
+        "mean_min_distance": 1.0065651821628172,
+        "mean_min_distance_over_diameter": 0.06939874084674891,
+        "turn_angle_std": 0.1577738500220412,
+        "turn_regularity": 0.8637265386335703,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.8655704620523514
+      },
+      "jpca": {
+        "omega": 100.26531551694568
+      },
+      "state_space": {
+        "corpus_effective_dim": 5.401493866964927,
+        "corpus_top2_variance_frac": 0.5178703590911458,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.32610756461285056,
+        "loop_effective_dim": 2.1259304581859513,
+        "loop_top2_variance_frac": 0.7708705614919251,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.587653948788297
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.6493026786764128,
+        "n_corners": 6.0,
+        "circularity": 0.3455654913179373,
+        "word_spread_over_diameter": 0.2572209456148291,
+        "within_word_spread_over_diameter": 0.048847759717894824
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 5,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 11.149539698911791,
+        "gap_over_diameter": 0.5133273966212734,
+        "diameter": 21.720133724204448,
+        "planarity_top2": 0.8072768937771598,
+        "mean_min_distance": 2.6449814157627856,
+        "mean_min_distance_over_diameter": 0.1217755585369751,
+        "turn_angle_std": 0.08484177751836572,
+        "turn_regularity": 0.9217934087010865,
+        "n_corners": 24.0,
+        "mean_turn_angle": 1.6295979483890268,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.3644479995453634,
+        "pc2_variance_frac": 0.3096019305483733,
+        "closure_gap": 8.712993059626776,
+        "closure_gap_over_diameter": 0.374261369191093,
+        "diameter": 23.28050335106329,
+        "bbox_aspect": 1.149453078906899,
+        "mean_min_distance": 0.21938917041003098,
+        "mean_min_distance_over_diameter": 0.009423729680656188,
+        "turn_angle_std": 0.12720367601612642,
+        "turn_regularity": 0.8871511167656034,
+        "n_corners": 24.0,
+        "mean_turn_angle": 1.0569850169694304
+      },
+      "jpca": {
+        "omega": 286.95166132041226
+      },
+      "state_space": {
+        "corpus_effective_dim": 4.148268496376191,
+        "corpus_top2_variance_frac": 0.6740499300937368,
+        "corpus_dims_90pct": 8.0,
+        "corpus_mean_abs_corr": 0.39653386921032796,
+        "loop_effective_dim": 2.957353051168151,
+        "loop_top2_variance_frac": 0.8072768937771598,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.47340585225176895
+      },
+      "shape": {
+        "polygon_order": 6.0,
+        "polygon_score": 0.8680052460413805,
+        "n_corners": 6.0,
+        "circularity": 0.9371305547412108,
+        "word_spread_over_diameter": 0.02661175420065596,
+        "within_word_spread_over_diameter": 0.0005864843214955976
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 7,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.734214825337025,
+        "gap_over_diameter": 0.29888933493159914,
+        "diameter": 19.185076732996514,
+        "planarity_top2": 0.582449390625115,
+        "mean_min_distance": 6.342610397322845,
+        "mean_min_distance_over_diameter": 0.33060125250446126,
+        "turn_angle_std": 0.0925632827263606,
+        "turn_regularity": 0.9152787905379907,
+        "n_corners": 24.0,
+        "mean_turn_angle": 1.7855990515153595,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.20671198546044509,
+        "pc2_variance_frac": 0.18093848845013266,
+        "closure_gap": 1.843563298629453,
+        "closure_gap_over_diameter": 0.14720355647843128,
+        "diameter": 12.523904603484072,
+        "bbox_aspect": 1.0481906964942025,
+        "mean_min_distance": 1.8077895581794636,
+        "mean_min_distance_over_diameter": 0.14434711980132361,
+        "turn_angle_std": 0.3109031800527576,
+        "turn_regularity": 0.7628328432003306,
+        "n_corners": 24.0,
+        "mean_turn_angle": 1.047940578806455
+      },
+      "jpca": {
+        "omega": 147.05140178952172
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.551893061007885,
+        "corpus_top2_variance_frac": 0.3876504739105778,
+        "corpus_dims_90pct": 9.0,
+        "corpus_mean_abs_corr": 0.2249652978461521,
+        "loop_effective_dim": 4.840217414794209,
+        "loop_top2_variance_frac": 0.582449390625115,
+        "loop_dims_90pct": 7.0,
+        "loop_mean_abs_corr": 0.3043359409884303
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.5331244786766097,
+        "n_corners": 5.0,
+        "circularity": 0.9263952187150704,
+        "word_spread_over_diameter": 0.260266006015889,
+        "within_word_spread_over_diameter": 0.0063631576614275685
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 8,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.000920037670648,
+        "gap_over_diameter": 0.3231699574550564,
+        "diameter": 18.568929132297832,
+        "planarity_top2": 0.5211729472938275,
+        "mean_min_distance": 6.899213834352572,
+        "mean_min_distance_over_diameter": 0.37154613414687643,
+        "turn_angle_std": 0.05801332060614704,
+        "turn_regularity": 0.9451676841148743,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.2965732616073358,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2262691867077069,
+        "pc2_variance_frac": 0.19253861605607323,
+        "closure_gap": 1.9157869349366423,
+        "closure_gap_over_diameter": 0.21565069104794654,
+        "diameter": 8.883750502383956,
+        "bbox_aspect": 1.2169123553248429,
+        "mean_min_distance": 3.244772312883784,
+        "mean_min_distance_over_diameter": 0.365248023569893,
+        "turn_angle_std": 0.1940818305856668,
+        "turn_regularity": 0.8374635426028761,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.090859565938921
+      },
+      "jpca": {
+        "omega": 160.46139354319916
+      },
+      "state_space": {
+        "corpus_effective_dim": 6.86003112305288,
+        "corpus_top2_variance_frac": 0.4188078027637802,
+        "corpus_dims_90pct": 9.0,
+        "corpus_mean_abs_corr": 0.24556717095980174,
+        "loop_effective_dim": 5.076343370442719,
+        "loop_top2_variance_frac": 0.5211729472938275,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.2885800391990292
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.8651019874576974,
+        "n_corners": 3.0,
+        "circularity": 0.7352044501926865,
+        "word_spread_over_diameter": 0.6054962789786911,
+        "within_word_spread_over_diameter": 0.07705646288395052
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 11,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 8.972162896111477,
+        "gap_over_diameter": 0.43827052628488067,
+        "diameter": 20.47174600620867,
+        "planarity_top2": 0.5632695094028213,
+        "mean_min_distance": 3.5241645709547766,
+        "mean_min_distance_over_diameter": 0.17214772838066517,
+        "turn_angle_std": 0.11802792250264216,
+        "turn_regularity": 0.8944320440240496,
+        "n_corners": 24.0,
+        "mean_turn_angle": 1.921985382742622,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.24610959704435947,
+        "pc2_variance_frac": 0.19837045103040857,
+        "closure_gap": 4.564922170843584,
+        "closure_gap_over_diameter": 0.2837057655051635,
+        "diameter": 16.09033980227836,
+        "bbox_aspect": 1.1466846900866359,
+        "mean_min_distance": 0.8847345394103772,
+        "mean_min_distance_over_diameter": 0.054985447807951233,
+        "turn_angle_std": 0.6790042176752548,
+        "turn_regularity": 0.5955911185170206,
+        "n_corners": 24.0,
+        "mean_turn_angle": 1.7156997407354524
+      },
+      "jpca": {
+        "omega": 171.85750005663704
+      },
+      "state_space": {
+        "corpus_effective_dim": 6.69859999582759,
+        "corpus_top2_variance_frac": 0.44448004807476804,
+        "corpus_dims_90pct": 9.0,
+        "corpus_mean_abs_corr": 0.24461537266669928,
+        "loop_effective_dim": 4.794005719813049,
+        "loop_top2_variance_frac": 0.5632695094028213,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.29343822711497425
+      },
+      "shape": {
+        "polygon_order": 5.0,
+        "polygon_score": 0.5694101645064741,
+        "n_corners": 5.0,
+        "circularity": 0.8880878712473536,
+        "word_spread_over_diameter": 0.08304075052332781,
+        "within_word_spread_over_diameter": 0.08659561644106253
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 13,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.620889856647523,
+        "gap_over_diameter": 0.33085147898856226,
+        "diameter": 16.989163457364626,
+        "planarity_top2": 0.3850855208041536,
+        "mean_min_distance": 5.835329074481774,
+        "mean_min_distance_over_diameter": 0.3434735965149726,
+        "turn_angle_std": 0.10076448722537823,
+        "turn_regularity": 0.9084595402606345,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.0473658230038683,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.20433593076742415,
+        "pc2_variance_frac": 0.1762267824557812,
+        "closure_gap": 1.0466641409972812,
+        "closure_gap_over_diameter": 0.11397434555955709,
+        "diameter": 9.183331001890673,
+        "bbox_aspect": 1.1523228880558294,
+        "mean_min_distance": 2.071229588733576,
+        "mean_min_distance_over_diameter": 0.22554229922749697,
+        "turn_angle_std": 0.5884793752765295,
+        "turn_regularity": 0.6295328825568891,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.0058408245796833
+      },
+      "jpca": {
+        "omega": 116.26426399331301
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.901883661662329,
+        "corpus_top2_variance_frac": 0.3805627132232054,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.22494816078984967,
+        "loop_effective_dim": 7.064051702091794,
+        "loop_top2_variance_frac": 0.3850855208041536,
+        "loop_dims_90pct": 8.0,
+        "loop_mean_abs_corr": 0.370882344763919
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.600891869088759,
+        "n_corners": 5.0,
+        "circularity": 0.5629544919365499,
+        "word_spread_over_diameter": 0.3784847326259672,
+        "within_word_spread_over_diameter": 0.03458791239614026
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 17,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.164214853560443,
+        "gap_over_diameter": 0.3308021509761208,
+        "diameter": 18.634143808833368,
+        "planarity_top2": 0.5903075907416679,
+        "mean_min_distance": 6.785965547585599,
+        "mean_min_distance_over_diameter": 0.36416835767730665,
+        "turn_angle_std": 0.058777490106588275,
+        "turn_regularity": 0.9444855121535771,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.39393451981623,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.22742924607240073,
+        "pc2_variance_frac": 0.19302511751744017,
+        "closure_gap": 2.1487624338599116,
+        "closure_gap_over_diameter": 0.22418308695880282,
+        "diameter": 9.584855231540194,
+        "bbox_aspect": 1.1371546680251414,
+        "mean_min_distance": 2.804035388677653,
+        "mean_min_distance_over_diameter": 0.2925485383911293,
+        "turn_angle_std": 0.3675002818731069,
+        "turn_regularity": 0.731261275230064,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.092009220665485
+      },
+      "jpca": {
+        "omega": 142.14227465209638
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.226407433198998,
+        "corpus_top2_variance_frac": 0.42045436358984095,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.2343303323636743,
+        "loop_effective_dim": 4.164085828671225,
+        "loop_top2_variance_frac": 0.5903075907416679,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.34460795571054265
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.6679351321601895,
+        "n_corners": 5.0,
+        "circularity": 0.5662095830985391,
+        "word_spread_over_diameter": 0.4765726077984796,
+        "within_word_spread_over_diameter": 0.10800616015836931
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 19,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 8.907915956096629,
+        "gap_over_diameter": 0.412767026722223,
+        "diameter": 21.580977596089156,
+        "planarity_top2": 0.7944957549553456,
+        "mean_min_distance": 3.354767896515023,
+        "mean_min_distance_over_diameter": 0.15545022840498962,
+        "turn_angle_std": 0.09369308236817168,
+        "turn_regularity": 0.9143332952556505,
+        "n_corners": 24.0,
+        "mean_turn_angle": 1.666245156051383,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.33627509518211185,
+        "pc2_variance_frac": 0.30262819275756797,
+        "closure_gap": 6.485598723795508,
+        "closure_gap_over_diameter": 0.29821919683462467,
+        "diameter": 21.747757329626406,
+        "bbox_aspect": 1.2165307435730026,
+        "mean_min_distance": 0.27303859744272363,
+        "mean_min_distance_over_diameter": 0.012554793273822779,
+        "turn_angle_std": 0.11927297177724815,
+        "turn_regularity": 0.8934371017752181,
+        "n_corners": 24.0,
+        "mean_turn_angle": 1.056363684111896
+      },
+      "jpca": {
+        "omega": 264.5212152567628
+      },
+      "state_space": {
+        "corpus_effective_dim": 4.4471769907087655,
+        "corpus_top2_variance_frac": 0.6389032879396798,
+        "corpus_dims_90pct": 7.0,
+        "corpus_mean_abs_corr": 0.3616901164033693,
+        "loop_effective_dim": 3.033289107920517,
+        "loop_top2_variance_frac": 0.7944957549553456,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.46121840108285356
+      },
+      "shape": {
+        "polygon_order": 6.0,
+        "polygon_score": 0.8332848845001353,
+        "n_corners": 6.0,
+        "circularity": 0.93885767025047,
+        "word_spread_over_diameter": 0.023054134486507668,
+        "within_word_spread_over_diameter": 0.0007953472038552624
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 23,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.997880371366333,
+        "gap_over_diameter": 0.3952092571627932,
+        "diameter": 20.237077513778665,
+        "planarity_top2": 0.6205012149640139,
+        "mean_min_distance": 3.1452344204067044,
+        "mean_min_distance_over_diameter": 0.15541939878745992,
+        "turn_angle_std": 0.07122827726110162,
+        "turn_regularity": 0.9335078444314251,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.373238878115907,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.304462373258558,
+        "pc2_variance_frac": 0.16943489370458242,
+        "closure_gap": 3.546328474150075,
+        "closure_gap_over_diameter": 0.23914154679661076,
+        "diameter": 14.829411792532303,
+        "bbox_aspect": 1.169496770841347,
+        "mean_min_distance": 0.46593308356932933,
+        "mean_min_distance_over_diameter": 0.03141952560815398,
+        "turn_angle_std": 0.2632477136961134,
+        "turn_regularity": 0.7916103778839372,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.679734340195674
+      },
+      "jpca": {
+        "omega": 97.07892501755599
+      },
+      "state_space": {
+        "corpus_effective_dim": 6.366412983171969,
+        "corpus_top2_variance_frac": 0.47389726696314044,
+        "corpus_dims_90pct": 11.0,
+        "corpus_mean_abs_corr": 0.27013370213436894,
+        "loop_effective_dim": 3.8303109557499986,
+        "loop_top2_variance_frac": 0.6205012149640139,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.3422841324075731
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.5386454324760501,
+        "n_corners": 5.0,
+        "circularity": 0.3020292023857144,
+        "word_spread_over_diameter": 0.15743073646628447,
+        "within_word_spread_over_diameter": 0.034772937961299405
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 29,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.016900706524753,
+        "gap_over_diameter": 0.347729431080312,
+        "diameter": 20.179197040425723,
+        "planarity_top2": 0.5740009444231692,
+        "mean_min_distance": 4.238143860431934,
+        "mean_min_distance_over_diameter": 0.2100253965478163,
+        "turn_angle_std": 0.058914027621501566,
+        "turn_regularity": 0.9443637291746598,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.3573952118340142,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.22756618524682268,
+        "pc2_variance_frac": 0.1456473951257618,
+        "closure_gap": 3.1105661763440997,
+        "closure_gap_over_diameter": 0.22553560309129242,
+        "diameter": 13.791907502448751,
+        "bbox_aspect": 1.2786390893973203,
+        "mean_min_distance": 0.9056378638578413,
+        "mean_min_distance_over_diameter": 0.06566443863526822,
+        "turn_angle_std": 0.2811521763045907,
+        "turn_regularity": 0.780547399829146,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.7970044091967794
+      },
+      "jpca": {
+        "omega": 90.58641218384693
+      },
+      "state_space": {
+        "corpus_effective_dim": 8.30213050389961,
+        "corpus_top2_variance_frac": 0.37321358037258445,
+        "corpus_dims_90pct": 12.0,
+        "corpus_mean_abs_corr": 0.21640542515087344,
+        "loop_effective_dim": 4.085418435953325,
+        "loop_top2_variance_frac": 0.5740009444231692,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.35219260150257936
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.24302578072751777,
+        "n_corners": 4.0,
+        "circularity": 0.560939816253827,
+        "word_spread_over_diameter": 0.13319617006182588,
+        "within_word_spread_over_diameter": 0.22357901888613707
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 31,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.62089720843191,
+        "gap_over_diameter": 0.38803529168417883,
+        "diameter": 19.63970126365347,
+        "planarity_top2": 0.775832267523032,
+        "mean_min_distance": 5.05119172574659,
+        "mean_min_distance_over_diameter": 0.2571929001330921,
+        "turn_angle_std": 0.07430146430837499,
+        "turn_regularity": 0.930837416891906,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.65059745147861,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.35130319642609303,
+        "pc2_variance_frac": 0.16054827213809786,
+        "closure_gap": 5.162911438012465,
+        "closure_gap_over_diameter": 0.3871307218790596,
+        "diameter": 13.336351640997814,
+        "bbox_aspect": 1.7512923729460772,
+        "mean_min_distance": 1.300199469368449,
+        "mean_min_distance_over_diameter": 0.09749289043725075,
+        "turn_angle_std": 0.16211854325897862,
+        "turn_regularity": 0.8604974129365988,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.880765492973249
+      },
+      "jpca": {
+        "omega": 105.17391303043661
+      },
+      "state_space": {
+        "corpus_effective_dim": 5.481090258960668,
+        "corpus_top2_variance_frac": 0.511851468564191,
+        "corpus_dims_90pct": 8.0,
+        "corpus_mean_abs_corr": 0.32043570434900576,
+        "loop_effective_dim": 2.0223292799519665,
+        "loop_top2_variance_frac": 0.775832267523032,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.5907467332116277
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.7481724275627716,
+        "n_corners": 5.0,
+        "circularity": 0.31345603591146487,
+        "word_spread_over_diameter": 0.32517833928413614,
+        "within_word_spread_over_diameter": 0.0044588398340193415
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 37,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.725778967641099,
+        "gap_over_diameter": 0.3699300732762224,
+        "diameter": 20.884430668799265,
+        "planarity_top2": 0.8015960518478746,
+        "mean_min_distance": 5.377113160755311,
+        "mean_min_distance_over_diameter": 0.25746994237140314,
+        "turn_angle_std": 0.06365323151262303,
+        "turn_regularity": 0.9401560305306442,
+        "n_corners": 24.0,
+        "mean_turn_angle": 1.6990473466448621,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.31943046999459024,
+        "pc2_variance_frac": 0.2930151853137489,
+        "closure_gap": 6.160402812902144,
+        "closure_gap_over_diameter": 0.38221718297163887,
+        "diameter": 16.117545435834725,
+        "bbox_aspect": 1.0478360720745015,
+        "mean_min_distance": 2.4905900770788296,
+        "mean_min_distance_over_diameter": 0.15452663601874578,
+        "turn_angle_std": 0.07319276487693577,
+        "turn_regularity": 0.9317990511375384,
+        "n_corners": 24.0,
+        "mean_turn_angle": 1.558746648922424
+      },
+      "jpca": {
+        "omega": 283.8252167331495
+      },
+      "state_space": {
+        "corpus_effective_dim": 4.9046022294387175,
+        "corpus_top2_variance_frac": 0.6124456553083389,
+        "corpus_dims_90pct": 9.0,
+        "corpus_mean_abs_corr": 0.3145604766032234,
+        "loop_effective_dim": 3.040287296535408,
+        "loop_top2_variance_frac": 0.8015960518478746,
+        "loop_dims_90pct": 4.0,
+        "loop_mean_abs_corr": 0.4037509491649974
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.9756669443188434,
+        "n_corners": 4.0,
+        "circularity": 0.8441039169038083,
+        "word_spread_over_diameter": 0.18525831939248763,
+        "within_word_spread_over_diameter": 0.28319326613841245
+      }
+    },
+    {
+      "task": "sixteen_word_six_letter_ns",
+      "seed": 53,
+      "summary_seed": "m",
+      "summary_steps": 97,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.384639344139901,
+        "gap_over_diameter": 0.321201330508948,
+        "diameter": 16.764063011843273,
+        "planarity_top2": 0.44135308317922234,
+        "mean_min_distance": 5.880122168016245,
+        "mean_min_distance_over_diameter": 0.3507575797026131,
+        "turn_angle_std": 0.10096877111268089,
+        "turn_regularity": 0.9082909763093115,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.228901807405786,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.26543098979647095,
+        "pc2_variance_frac": 0.1329485454536877,
+        "closure_gap": 2.681632199668805,
+        "closure_gap_over_diameter": 0.3297378936123207,
+        "diameter": 8.13261760815896,
+        "bbox_aspect": 1.1441752185269292,
+        "mean_min_distance": 2.3009121848982477,
+        "mean_min_distance_over_diameter": 0.28292393614939954,
+        "turn_angle_std": 0.38324838869688216,
+        "turn_regularity": 0.722935958697968,
+        "n_corners": 24.0,
+        "mean_turn_angle": 2.597410609275995
+      },
+      "jpca": {
+        "omega": 93.96257662225015
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.463738005135329,
+        "corpus_top2_variance_frac": 0.3983795352501586,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.2432006551040538,
+        "loop_effective_dim": 6.529062670414278,
+        "loop_top2_variance_frac": 0.44135308317922234,
+        "loop_dims_90pct": 9.0,
+        "loop_mean_abs_corr": 0.3034027733712641
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.4509530158917483,
+        "n_corners": 5.0,
+        "circularity": 0.3871340815862442,
+        "word_spread_over_diameter": 0.5151797910813575,
+        "within_word_spread_over_diameter": 0.007907508363319842
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 1,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.240794313586465,
+        "gap_over_diameter": 0.34497367637040866,
+        "diameter": 20.98941110454992,
+        "planarity_top2": 0.5271591199678336,
+        "mean_min_distance": 3.704195621596615,
+        "mean_min_distance_over_diameter": 0.17647925437954037,
+        "turn_angle_std": 0.05412315725078657,
+        "turn_regularity": 0.9486557553749765,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.2776337464009337,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.20908483419290488,
+        "pc2_variance_frac": 0.17591690053852768,
+        "closure_gap": 5.211423348551782,
+        "closure_gap_over_diameter": 0.3090367919064224,
+        "diameter": 16.86343983964803,
+        "bbox_aspect": 1.279370220616059,
+        "mean_min_distance": 0.5561319747933821,
+        "mean_min_distance_over_diameter": 0.0329785607255435,
+        "turn_angle_std": 0.2727438446783228,
+        "turn_regularity": 0.785704055204245,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.6957337589685006
+      },
+      "jpca": {
+        "omega": 113.36119650624461
+      },
+      "state_space": {
+        "corpus_effective_dim": 8.294819433863957,
+        "corpus_top2_variance_frac": 0.3850017347314325,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.22528314317716217,
+        "loop_effective_dim": 4.964932612602859,
+        "loop_top2_variance_frac": 0.5271591199678336,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.2902241251834259
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.47688231069923703,
+        "n_corners": 5.0,
+        "circularity": 0.36141494302144833,
+        "word_spread_over_diameter": 0.13266890951351273,
+        "within_word_spread_over_diameter": 0.002909322256207895
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 2,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 10.1135572178158,
+        "gap_over_diameter": 0.4574784811821912,
+        "diameter": 22.10717582099357,
+        "planarity_top2": 0.8843909487831859,
+        "mean_min_distance": 2.758802544916376,
+        "mean_min_distance_over_diameter": 0.12479217459774046,
+        "turn_angle_std": 0.06183416244534218,
+        "turn_regularity": 0.941766648096025,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.8187753698003646,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.7177987529775747,
+        "pc2_variance_frac": 0.07190118675451773,
+        "closure_gap": 9.123738377679006,
+        "closure_gap_over_diameter": 0.4640910489156505,
+        "diameter": 19.659371580203143,
+        "bbox_aspect": 2.6196315118991778,
+        "mean_min_distance": 0.285293818083833,
+        "mean_min_distance_over_diameter": 0.014511848301963119,
+        "turn_angle_std": 0.06992232515120209,
+        "turn_regularity": 0.934647288398884,
+        "n_corners": 28.0,
+        "mean_turn_angle": 3.047060785542256
+      },
+      "jpca": {
+        "omega": 45.9543816204406
+      },
+      "state_space": {
+        "corpus_effective_dim": 1.9058094165229014,
+        "corpus_top2_variance_frac": 0.7896999397320925,
+        "corpus_dims_90pct": 6.0,
+        "corpus_mean_abs_corr": 0.696524189872021,
+        "loop_effective_dim": 1.4333597713467208,
+        "loop_top2_variance_frac": 0.8843909487831859,
+        "loop_dims_90pct": 3.0,
+        "loop_mean_abs_corr": 0.8041473644725677
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.7417091862706369,
+        "n_corners": 8.0,
+        "circularity": 0.2900628229476579,
+        "word_spread_over_diameter": 0.2989811410893364,
+        "within_word_spread_over_diameter": 1.1772753680098318
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 3,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.1164367903485894,
+        "gap_over_diameter": 0.3408276799100777,
+        "diameter": 20.87986748091046,
+        "planarity_top2": 0.594887161013595,
+        "mean_min_distance": 3.9635701935752774,
+        "mean_min_distance_over_diameter": 0.189827363473403,
+        "turn_angle_std": 0.10527047640262263,
+        "turn_regularity": 0.9047559139141655,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.976015322833559,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2245545680829781,
+        "pc2_variance_frac": 0.20984705880034066,
+        "closure_gap": 5.310259139704856,
+        "closure_gap_over_diameter": 0.34515519985952686,
+        "diameter": 15.385134402918032,
+        "bbox_aspect": 1.1696405864489423,
+        "mean_min_distance": 0.649570155819769,
+        "mean_min_distance_over_diameter": 0.04222063576490874,
+        "turn_angle_std": 0.16497232858501298,
+        "turn_regularity": 0.8583894874263751,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.8026942720241634
+      },
+      "jpca": {
+        "omega": 183.73895133235007
+      },
+      "state_space": {
+        "corpus_effective_dim": 8.303439041725092,
+        "corpus_top2_variance_frac": 0.43440162688331885,
+        "corpus_dims_90pct": 13.0,
+        "corpus_mean_abs_corr": 0.2416205876637929,
+        "loop_effective_dim": 5.005436277806281,
+        "loop_top2_variance_frac": 0.594887161013595,
+        "loop_dims_90pct": 8.0,
+        "loop_mean_abs_corr": 0.3087898852959174
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.7070457494017118,
+        "n_corners": 4.0,
+        "circularity": 0.746710609333458,
+        "word_spread_over_diameter": 0.1355668175640386,
+        "within_word_spread_over_diameter": 0.0325969847289012
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 5,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.846691414616993,
+        "gap_over_diameter": 0.3619952527919814,
+        "diameter": 21.676227392755482,
+        "planarity_top2": 0.6388989388091758,
+        "mean_min_distance": 4.477558609882445,
+        "mean_min_distance_over_diameter": 0.20656540129205841,
+        "turn_angle_std": 0.093701159918077,
+        "turn_regularity": 0.9143265424303878,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.7761565470271192,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2702870581963291,
+        "pc2_variance_frac": 0.24293533248593033,
+        "closure_gap": 5.951867256733248,
+        "closure_gap_over_diameter": 0.34437707452598026,
+        "diameter": 17.28299499879813,
+        "bbox_aspect": 1.054975496881976,
+        "mean_min_distance": 0.8368513078560712,
+        "mean_min_distance_over_diameter": 0.04842050280719669,
+        "turn_angle_std": 0.09781327663868426,
+        "turn_regularity": 0.9109017182428584,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.5826880389609288
+      },
+      "jpca": {
+        "omega": 260.2827347156996
+      },
+      "state_space": {
+        "corpus_effective_dim": 6.433794633052133,
+        "corpus_top2_variance_frac": 0.5132223906822594,
+        "corpus_dims_90pct": 12.0,
+        "corpus_mean_abs_corr": 0.29970154088758777,
+        "loop_effective_dim": 4.399961745340717,
+        "loop_top2_variance_frac": 0.6388989388091758,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.35990615394476483
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.9731500699406076,
+        "n_corners": 4.0,
+        "circularity": 0.865121665782412,
+        "word_spread_over_diameter": 0.10226744075918218,
+        "within_word_spread_over_diameter": 0.5871659793444686
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 7,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.95457607785131,
+        "gap_over_diameter": 0.3137226839705987,
+        "diameter": 18.980381024692996,
+        "planarity_top2": 0.7148738682432253,
+        "mean_min_distance": 6.217896654553865,
+        "mean_min_distance_over_diameter": 0.32759598695434716,
+        "turn_angle_std": 0.05651363368040886,
+        "turn_regularity": 0.9465093190671461,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.9909635709560876,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.18717217542887357,
+        "pc2_variance_frac": 0.17440579144149201,
+        "closure_gap": 2.9238258348971375,
+        "closure_gap_over_diameter": 0.21244923902934051,
+        "diameter": 13.762467911185785,
+        "bbox_aspect": 1.0593888311911381,
+        "mean_min_distance": 1.5104187465762262,
+        "mean_min_distance_over_diameter": 0.10974912031210594,
+        "turn_angle_std": 0.2251206787572884,
+        "turn_regularity": 0.8162461195368594,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.8007778370130119
+      },
+      "jpca": {
+        "omega": 137.91059766330773
+      },
+      "state_space": {
+        "corpus_effective_dim": 9.320071026644738,
+        "corpus_top2_variance_frac": 0.36157796687036553,
+        "corpus_dims_90pct": 11.0,
+        "corpus_mean_abs_corr": 0.2046467901841386,
+        "loop_effective_dim": 3.7002984469945357,
+        "loop_top2_variance_frac": 0.7148738682432253,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.40276866035844894
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.728316975804973,
+        "n_corners": 5.0,
+        "circularity": 0.7377989492869301,
+        "word_spread_over_diameter": 0.1549536215600032,
+        "within_word_spread_over_diameter": 0.01086754223806175
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 8,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.599190327301833,
+        "gap_over_diameter": 0.31978034259905264,
+        "diameter": 20.63663536559543,
+        "planarity_top2": 0.5576263498419326,
+        "mean_min_distance": 5.451515622369527,
+        "mean_min_distance_over_diameter": 0.26416688213903683,
+        "turn_angle_std": 0.09213784298141638,
+        "turn_regularity": 0.9156353352522881,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.1602946405534063,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2450115703765705,
+        "pc2_variance_frac": 0.1733804337692402,
+        "closure_gap": 2.548791686801315,
+        "closure_gap_over_diameter": 0.17762128256970236,
+        "diameter": 14.349584970489756,
+        "bbox_aspect": 1.1618289113439837,
+        "mean_min_distance": 1.412985943161736,
+        "mean_min_distance_over_diameter": 0.09846876728961662,
+        "turn_angle_std": 0.7601252169497876,
+        "turn_regularity": 0.5681413971972699,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.2429683261728472
+      },
+      "jpca": {
+        "omega": 156.7035640756916
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.155454869747453,
+        "corpus_top2_variance_frac": 0.41839200414581057,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.2577150957438157,
+        "loop_effective_dim": 4.559051860236494,
+        "loop_top2_variance_frac": 0.5576263498419326,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.355684512731301
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.6065261793439419,
+        "n_corners": 6.0,
+        "circularity": 0.3768304512337059,
+        "word_spread_over_diameter": 0.19623324369254427,
+        "within_word_spread_over_diameter": 0.00582007424939036
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 11,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.770688318271705,
+        "gap_over_diameter": 0.36552943817134576,
+        "diameter": 21.258720931333343,
+        "planarity_top2": 0.5504310587834876,
+        "mean_min_distance": 4.422588144293143,
+        "mean_min_distance_over_diameter": 0.2080364175520394,
+        "turn_angle_std": 0.12448424848754011,
+        "turn_regularity": 0.8892965831624813,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.761427370491688,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.24548559784282292,
+        "pc2_variance_frac": 0.2263114396510806,
+        "closure_gap": 5.978333122847459,
+        "closure_gap_over_diameter": 0.3520486048676714,
+        "diameter": 16.981556069777934,
+        "bbox_aspect": 1.0009880349320077,
+        "mean_min_distance": 0.8117976096956843,
+        "mean_min_distance_over_diameter": 0.04780466562427928,
+        "turn_angle_std": 0.32488004624559785,
+        "turn_regularity": 0.7547853127034161,
+        "n_corners": 28.0,
+        "mean_turn_angle": 0.9481993933285835
+      },
+      "jpca": {
+        "omega": 170.3211260671335
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.072991256854894,
+        "corpus_top2_variance_frac": 0.4717970374939036,
+        "corpus_dims_90pct": 12.0,
+        "corpus_mean_abs_corr": 0.2889551973446101,
+        "loop_effective_dim": 5.219870756060541,
+        "loop_top2_variance_frac": 0.5504310587834876,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.32113446539520657
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.5549411836592743,
+        "n_corners": 2.0,
+        "circularity": 0.9830738860369258,
+        "word_spread_over_diameter": 0.14939205736569647,
+        "within_word_spread_over_diameter": 0.4124062539708278
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 13,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.357701141409562,
+        "gap_over_diameter": 0.2579091430725043,
+        "diameter": 20.773599096110317,
+        "planarity_top2": 0.5908786989655819,
+        "mean_min_distance": 6.266963818805746,
+        "mean_min_distance_over_diameter": 0.3016792511404142,
+        "turn_angle_std": 0.11085383493142681,
+        "turn_regularity": 0.9002084419699827,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.5955263088049259,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.23071821540949045,
+        "pc2_variance_frac": 0.19558534603546127,
+        "closure_gap": 3.4016884499478497,
+        "closure_gap_over_diameter": 0.2158152772370505,
+        "diameter": 15.762037301054693,
+        "bbox_aspect": 1.1924583078572586,
+        "mean_min_distance": 1.3159890854858478,
+        "mean_min_distance_over_diameter": 0.08349105260636519,
+        "turn_angle_std": 0.25212757034446753,
+        "turn_regularity": 0.7986406686380161,
+        "n_corners": 28.0,
+        "mean_turn_angle": 0.9020222880137809
+      },
+      "jpca": {
+        "omega": 170.49666069048627
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.544013435425375,
+        "corpus_top2_variance_frac": 0.4263035614449517,
+        "corpus_dims_90pct": 12.0,
+        "corpus_mean_abs_corr": 0.2715344632519382,
+        "loop_effective_dim": 4.529877230409441,
+        "loop_top2_variance_frac": 0.5908786989655819,
+        "loop_dims_90pct": 5.0,
+        "loop_mean_abs_corr": 0.36568344198222724
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.8226961492961692,
+        "n_corners": 3.0,
+        "circularity": 0.9475455219824452,
+        "word_spread_over_diameter": 0.17643318545505704,
+        "within_word_spread_over_diameter": 0.26227011032889913
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 17,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.005751788336854,
+        "gap_over_diameter": 0.33034797882812345,
+        "diameter": 21.207188290326645,
+        "planarity_top2": 0.6582385697952577,
+        "mean_min_distance": 3.1605136245494254,
+        "mean_min_distance_over_diameter": 0.14903029959851152,
+        "turn_angle_std": 0.08321972967444448,
+        "turn_regularity": 0.9231737316126473,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.9271304352662566,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2555178464300707,
+        "pc2_variance_frac": 0.2245638674506799,
+        "closure_gap": 5.589656675262196,
+        "closure_gap_over_diameter": 0.33504104873885104,
+        "diameter": 16.683498025995835,
+        "bbox_aspect": 1.0817625777645574,
+        "mean_min_distance": 0.33794449852289127,
+        "mean_min_distance_over_diameter": 0.020256213534854267,
+        "turn_angle_std": 0.16948699875133758,
+        "turn_regularity": 0.8550757734525488,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.8050896451092664
+      },
+      "jpca": {
+        "omega": 204.32109536729178
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.102375149913381,
+        "corpus_top2_variance_frac": 0.4800817138807506,
+        "corpus_dims_90pct": 12.0,
+        "corpus_mean_abs_corr": 0.2757613294349208,
+        "loop_effective_dim": 4.194610887891163,
+        "loop_top2_variance_frac": 0.6582385697952577,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.3566999770828249
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.8344480689603939,
+        "n_corners": 6.0,
+        "circularity": 0.7436008208791903,
+        "word_spread_over_diameter": 0.050517003651776304,
+        "within_word_spread_over_diameter": 0.003938876928359249
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 19,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.537214232088566,
+        "gap_over_diameter": 0.36702963717472253,
+        "diameter": 20.53571011351466,
+        "planarity_top2": 0.4515972868492903,
+        "mean_min_distance": 3.7635027873083664,
+        "mean_min_distance_over_diameter": 0.1832662599201566,
+        "turn_angle_std": 0.07632381674113924,
+        "turn_regularity": 0.929088425291721,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.131135087297835,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.20013611153687638,
+        "pc2_variance_frac": 0.13399450399611104,
+        "closure_gap": 3.9133534845016973,
+        "closure_gap_over_diameter": 0.23525719159706932,
+        "diameter": 16.63436283471492,
+        "bbox_aspect": 1.1324886442905222,
+        "mean_min_distance": 0.6903292386921165,
+        "mean_min_distance_over_diameter": 0.041500191233741796,
+        "turn_angle_std": 0.5245697979456655,
+        "turn_regularity": 0.65592274053145,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.4340488993235496
+      },
+      "jpca": {
+        "omega": 102.55423812477505
+      },
+      "state_space": {
+        "corpus_effective_dim": 9.58072494232482,
+        "corpus_top2_variance_frac": 0.33413061553298745,
+        "corpus_dims_90pct": 12.0,
+        "corpus_mean_abs_corr": 0.20007491835196503,
+        "loop_effective_dim": 6.099715841280555,
+        "loop_top2_variance_frac": 0.4515972868492903,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.23551756647789776
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.589572160699936,
+        "n_corners": 6.0,
+        "circularity": 0.27539249690510115,
+        "word_spread_over_diameter": 0.10549628870772587,
+        "within_word_spread_over_diameter": 0.011527210968210782
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 23,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.461540164459441,
+        "gap_over_diameter": 0.3178272531279258,
+        "diameter": 20.33035273365517,
+        "planarity_top2": 0.4523861328008595,
+        "mean_min_distance": 3.9866492922928765,
+        "mean_min_distance_over_diameter": 0.19609346402009628,
+        "turn_angle_std": 0.07298779049205663,
+        "turn_regularity": 0.9319770540365744,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.092409319152875,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.17534116401003957,
+        "pc2_variance_frac": 0.13889327042511682,
+        "closure_gap": 4.107618249599277,
+        "closure_gap_over_diameter": 0.2739729983450765,
+        "diameter": 14.992784962062645,
+        "bbox_aspect": 1.2663326708081137,
+        "mean_min_distance": 0.6553138099983654,
+        "mean_min_distance_over_diameter": 0.04370861128579877,
+        "turn_angle_std": 0.7667617391283038,
+        "turn_regularity": 0.5660072763933559,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.0417970362716056
+      },
+      "jpca": {
+        "omega": 108.68976816300133
+      },
+      "state_space": {
+        "corpus_effective_dim": 10.645195992048738,
+        "corpus_top2_variance_frac": 0.3142344344351565,
+        "corpus_dims_90pct": 13.0,
+        "corpus_mean_abs_corr": 0.1950770142754162,
+        "loop_effective_dim": 5.97077875274536,
+        "loop_top2_variance_frac": 0.4523861328008595,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.23708931076413853
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.8747596336187593,
+        "n_corners": 3.0,
+        "circularity": 0.5366399461324368,
+        "word_spread_over_diameter": 0.0910817314762184,
+        "within_word_spread_over_diameter": 0.004850576325217454
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 29,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.247226644936664,
+        "gap_over_diameter": 0.359457100121655,
+        "diameter": 20.16158991569204,
+        "planarity_top2": 0.5123260749021108,
+        "mean_min_distance": 4.056177169163885,
+        "mean_min_distance_over_diameter": 0.20118339804178373,
+        "turn_angle_std": 0.08348886947457862,
+        "turn_regularity": 0.9229444142651274,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.1338753842363696,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.20777797846296725,
+        "pc2_variance_frac": 0.12505767902556145,
+        "closure_gap": 4.237763891798828,
+        "closure_gap_over_diameter": 0.29114937567132654,
+        "diameter": 14.555291015230496,
+        "bbox_aspect": 1.358820921521179,
+        "mean_min_distance": 0.7753416007553576,
+        "mean_min_distance_over_diameter": 0.05326871169693884,
+        "turn_angle_std": 0.5817986087338062,
+        "turn_regularity": 0.6321917306530427,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.0995143545650823
+      },
+      "jpca": {
+        "omega": 98.18019235219032
+      },
+      "state_space": {
+        "corpus_effective_dim": 9.84828028688404,
+        "corpus_top2_variance_frac": 0.3328356574885287,
+        "corpus_dims_90pct": 12.0,
+        "corpus_mean_abs_corr": 0.2077284855806399,
+        "loop_effective_dim": 5.557473081678457,
+        "loop_top2_variance_frac": 0.5123260749021108,
+        "loop_dims_90pct": 7.0,
+        "loop_mean_abs_corr": 0.2876569574974036
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.8991647002850622,
+        "n_corners": 4.0,
+        "circularity": 0.5331844466146674,
+        "word_spread_over_diameter": 0.15430557303714926,
+        "within_word_spread_over_diameter": 0.0050914272616999915
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 31,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.260979826384504,
+        "gap_over_diameter": 0.3533185912298555,
+        "diameter": 20.550800344555856,
+        "planarity_top2": 0.5160379190891224,
+        "mean_min_distance": 3.883157159485402,
+        "mean_min_distance_over_diameter": 0.18895405990911177,
+        "turn_angle_std": 0.0752134611350507,
+        "turn_regularity": 0.9300478799292081,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.0790780789643533,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2109290090403794,
+        "pc2_variance_frac": 0.17595552723224595,
+        "closure_gap": 4.216989936703848,
+        "closure_gap_over_diameter": 0.2935096647910122,
+        "diameter": 14.367465342943554,
+        "bbox_aspect": 1.245179673558267,
+        "mean_min_distance": 0.6972809141441038,
+        "mean_min_distance_over_diameter": 0.048531936392424764,
+        "turn_angle_std": 0.2536822130708517,
+        "turn_regularity": 0.7976503052958965,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.8009145418543804
+      },
+      "jpca": {
+        "omega": 151.60459471799578
+      },
+      "state_space": {
+        "corpus_effective_dim": 8.65846912176892,
+        "corpus_top2_variance_frac": 0.3868845362726254,
+        "corpus_dims_90pct": 12.0,
+        "corpus_mean_abs_corr": 0.22873743509162836,
+        "loop_effective_dim": 5.553227441187895,
+        "loop_top2_variance_frac": 0.5160379190891224,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.27200771221820674
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.7653632967917925,
+        "n_corners": 5.0,
+        "circularity": 0.6912567544575188,
+        "word_spread_over_diameter": 0.09153522969167986,
+        "within_word_spread_over_diameter": 0.003908465162831487
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 37,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.338723492769929,
+        "gap_over_diameter": 0.3536546178391333,
+        "diameter": 20.751103258909204,
+        "planarity_top2": 0.5007183828298292,
+        "mean_min_distance": 4.133343858851848,
+        "mean_min_distance_over_diameter": 0.19918670382391612,
+        "turn_angle_std": 0.09971541273277483,
+        "turn_regularity": 0.9093261660441917,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.1847353563437713,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.20636133481184113,
+        "pc2_variance_frac": 0.1571779621757675,
+        "closure_gap": 2.5797912339055262,
+        "closure_gap_over_diameter": 0.17407041653521574,
+        "diameter": 14.8203886981773,
+        "bbox_aspect": 1.0390097669091707,
+        "mean_min_distance": 0.7239706341942682,
+        "mean_min_distance_over_diameter": 0.04884963876037249,
+        "turn_angle_std": 0.6399008284767524,
+        "turn_regularity": 0.6097929720109146,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.376547399629643
+      },
+      "jpca": {
+        "omega": 131.31905092508535
+      },
+      "state_space": {
+        "corpus_effective_dim": 8.945581310678945,
+        "corpus_top2_variance_frac": 0.3635392969876087,
+        "corpus_dims_90pct": 12.0,
+        "corpus_mean_abs_corr": 0.215559229140361,
+        "loop_effective_dim": 5.28732006452809,
+        "loop_top2_variance_frac": 0.5007183828298292,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.29218263702498376
+      },
+      "shape": {
+        "polygon_order": 5.0,
+        "polygon_score": 0.5026774103525147,
+        "n_corners": 5.0,
+        "circularity": 0.27310654384131683,
+        "word_spread_over_diameter": 0.14748241922982008,
+        "within_word_spread_over_diameter": 0.01575682254231561
+      }
+    },
+    {
+      "task": "sixteen_word_seven_letter_ns",
+      "seed": 53,
+      "summary_seed": "f",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 7.769837177619186,
+        "gap_over_diameter": 0.41574179100276976,
+        "diameter": 18.68909343676595,
+        "planarity_top2": 0.5150932144122637,
+        "mean_min_distance": 3.7611278480318457,
+        "mean_min_distance_over_diameter": 0.20124720659980225,
+        "turn_angle_std": 0.09837640735943293,
+        "turn_regularity": 0.9104347046237673,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.12904996598223,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.1758506237438206,
+        "pc2_variance_frac": 0.155553724799309,
+        "closure_gap": 3.80636055086194,
+        "closure_gap_over_diameter": 0.268539525534777,
+        "diameter": 14.174302808057206,
+        "bbox_aspect": 1.1653112499148637,
+        "mean_min_distance": 0.763687095937941,
+        "mean_min_distance_over_diameter": 0.05387828285309614,
+        "turn_angle_std": 0.6448130173751353,
+        "turn_regularity": 0.6079718420491612,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.0610075365106124
+      },
+      "jpca": {
+        "omega": 94.39859616877088
+      },
+      "state_space": {
+        "corpus_effective_dim": 10.646400218999528,
+        "corpus_top2_variance_frac": 0.3314043485431296,
+        "corpus_dims_90pct": 15.0,
+        "corpus_mean_abs_corr": 0.30806512948195053,
+        "loop_effective_dim": 5.4290115944731285,
+        "loop_top2_variance_frac": 0.5150932144122637,
+        "loop_dims_90pct": 6.0,
+        "loop_mean_abs_corr": 0.4468313770669286
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.7434372341277323,
+        "n_corners": 4.0,
+        "circularity": 0.5275289365882897,
+        "word_spread_over_diameter": 0.09126725936467713,
+        "within_word_spread_over_diameter": 0.008695314854497396
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 1,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 4.715290085917727,
+        "gap_over_diameter": 0.3350277190187277,
+        "diameter": 14.074328236864924,
+        "planarity_top2": 0.37884297921092536,
+        "mean_min_distance": 5.154918782032511,
+        "mean_min_distance_over_diameter": 0.3662639307025837,
+        "turn_angle_std": 0.20168670514741366,
+        "turn_regularity": 0.8321636544005268,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.1032370354681174,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.16476501309510444,
+        "pc2_variance_frac": 0.11017645757200863,
+        "closure_gap": 1.1827484427129045,
+        "closure_gap_over_diameter": 0.13695032791122433,
+        "diameter": 8.636331586439141,
+        "bbox_aspect": 1.0552945234985935,
+        "mean_min_distance": 1.1596702160176597,
+        "mean_min_distance_over_diameter": 0.1342781022718704,
+        "turn_angle_std": 0.6725299306001804,
+        "turn_regularity": 0.5978966245711096,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.141614617137534
+      },
+      "jpca": {
+        "omega": 38.83540989400475
+      },
+      "state_space": {
+        "corpus_effective_dim": 12.870186188865464,
+        "corpus_top2_variance_frac": 0.274941470667113,
+        "corpus_dims_90pct": 16.0,
+        "corpus_mean_abs_corr": 0.18109401039171452,
+        "loop_effective_dim": 10.106696614651316,
+        "loop_top2_variance_frac": 0.37884297921092536,
+        "loop_dims_90pct": 17.0,
+        "loop_mean_abs_corr": 0.3201427925986177
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.8099037676707493,
+        "n_corners": 6.0,
+        "circularity": 0.6849547060086216,
+        "word_spread_over_diameter": 0.6982504494059603,
+        "within_word_spread_over_diameter": 0.1021616607118964
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 2,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 4.865460932835368,
+        "gap_over_diameter": 0.27456440512660396,
+        "diameter": 17.720654396522605,
+        "planarity_top2": 0.46320473176654536,
+        "mean_min_distance": 5.997093175584401,
+        "mean_min_distance_over_diameter": 0.33842391152107987,
+        "turn_angle_std": 0.18735264155906395,
+        "turn_regularity": 0.842209774079368,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.1322078798555,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2475255446482937,
+        "pc2_variance_frac": 0.15853028603876887,
+        "closure_gap": 1.2605325918241026,
+        "closure_gap_over_diameter": 0.10245573021645733,
+        "diameter": 12.30319269757764,
+        "bbox_aspect": 1.120004832361338,
+        "mean_min_distance": 1.847938554943829,
+        "mean_min_distance_over_diameter": 0.15019991967675736,
+        "turn_angle_std": 0.5461462241259616,
+        "turn_regularity": 0.6467693575135827,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.2833753088145694
+      },
+      "jpca": {
+        "omega": 67.62234391966251
+      },
+      "state_space": {
+        "corpus_effective_dim": 8.859454143822333,
+        "corpus_top2_variance_frac": 0.4060558306870625,
+        "corpus_dims_90pct": 15.0,
+        "corpus_mean_abs_corr": 0.23594034301291372,
+        "loop_effective_dim": 7.361544962687315,
+        "loop_top2_variance_frac": 0.46320473176654536,
+        "loop_dims_90pct": 14.0,
+        "loop_mean_abs_corr": 0.41698136532258195
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.6465386651271736,
+        "n_corners": 8.0,
+        "circularity": 0.6519713990035102,
+        "word_spread_over_diameter": 0.8098999230404152,
+        "within_word_spread_over_diameter": 0.13016872239057578
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 3,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 4.2606609732295375,
+        "gap_over_diameter": 0.2669794645390002,
+        "diameter": 15.958759152455874,
+        "planarity_top2": 0.3292235679265462,
+        "mean_min_distance": 6.308534046014728,
+        "mean_min_distance_over_diameter": 0.39530229046936366,
+        "turn_angle_std": 0.18212176038744465,
+        "turn_regularity": 0.8459365469021114,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.0971400651671375,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.17681585256110935,
+        "pc2_variance_frac": 0.14217682794618766,
+        "closure_gap": 0.7434651557118284,
+        "closure_gap_over_diameter": 0.08847339026224145,
+        "diameter": 8.40326287382166,
+        "bbox_aspect": 1.1203889292272609,
+        "mean_min_distance": 1.7127335357445077,
+        "mean_min_distance_over_diameter": 0.20381767909226262,
+        "turn_angle_std": 0.5847059809708114,
+        "turn_regularity": 0.6310318835216279,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.089193937170823
+      },
+      "jpca": {
+        "omega": 61.47662302520772
+      },
+      "state_space": {
+        "corpus_effective_dim": 11.093726961536445,
+        "corpus_top2_variance_frac": 0.318992680507297,
+        "corpus_dims_90pct": 14.0,
+        "corpus_mean_abs_corr": 0.19118789633936537,
+        "loop_effective_dim": 11.510371351065244,
+        "loop_top2_variance_frac": 0.3292235679265462,
+        "loop_dims_90pct": 16.0,
+        "loop_mean_abs_corr": 0.40366900196878663
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.3655738918644011,
+        "n_corners": 7.0,
+        "circularity": 0.5212746827279663,
+        "word_spread_over_diameter": 0.8455487985828422,
+        "within_word_spread_over_diameter": 0.10278950818082411
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 5,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.0778066064897605,
+        "gap_over_diameter": 0.32932300750064886,
+        "diameter": 18.45545700744211,
+        "planarity_top2": 0.4500038266983752,
+        "mean_min_distance": 6.47293478233849,
+        "mean_min_distance_over_diameter": 0.35073283634907,
+        "turn_angle_std": 0.15775049193467436,
+        "turn_regularity": 0.8637439646680146,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.034089213637608,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.19291573743418075,
+        "pc2_variance_frac": 0.16406010391328188,
+        "closure_gap": 1.7592149150254233,
+        "closure_gap_over_diameter": 0.14227426147400116,
+        "diameter": 12.36495552181726,
+        "bbox_aspect": 1.112166495900778,
+        "mean_min_distance": 1.4577988035341756,
+        "mean_min_distance_over_diameter": 0.1178976180676083,
+        "turn_angle_std": 0.5576318545076013,
+        "turn_regularity": 0.6420002243188074,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.854729421487421
+      },
+      "jpca": {
+        "omega": 82.44135801759286
+      },
+      "state_space": {
+        "corpus_effective_dim": 9.849810925608852,
+        "corpus_top2_variance_frac": 0.35697584134746263,
+        "corpus_dims_90pct": 15.0,
+        "corpus_mean_abs_corr": 0.22020140348179323,
+        "loop_effective_dim": 7.955799734163079,
+        "loop_top2_variance_frac": 0.4500038266983752,
+        "loop_dims_90pct": 16.0,
+        "loop_mean_abs_corr": 0.37802465060954427
+      },
+      "shape": {
+        "polygon_order": 5.0,
+        "polygon_score": 0.352310593773229,
+        "n_corners": 9.0,
+        "circularity": 0.7721549163679889,
+        "word_spread_over_diameter": 0.6981406302402671,
+        "within_word_spread_over_diameter": 0.3600694013128435
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 7,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.5904687343764685,
+        "gap_over_diameter": 0.35160231437593087,
+        "diameter": 15.899977064426192,
+        "planarity_top2": 0.36816782932062153,
+        "mean_min_distance": 5.595855819288329,
+        "mean_min_distance_over_diameter": 0.3519411252364769,
+        "turn_angle_std": 0.15079806771575946,
+        "turn_regularity": 0.8689621820315694,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.127124194560553,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.18541154417080272,
+        "pc2_variance_frac": 0.1286569001943301,
+        "closure_gap": 1.0951941757367996,
+        "closure_gap_over_diameter": 0.10382935420761681,
+        "diameter": 10.548020683503946,
+        "bbox_aspect": 1.0494267813956915,
+        "mean_min_distance": 1.5669990741163262,
+        "mean_min_distance_over_diameter": 0.1485585894391501,
+        "turn_angle_std": 0.6602616420722386,
+        "turn_regularity": 0.6023147042967638,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.0836772079796777
+      },
+      "jpca": {
+        "omega": 50.970155336114345
+      },
+      "state_space": {
+        "corpus_effective_dim": 11.764394443714568,
+        "corpus_top2_variance_frac": 0.3140684443651328,
+        "corpus_dims_90pct": 17.0,
+        "corpus_mean_abs_corr": 0.19395429125258573,
+        "loop_effective_dim": 10.15510130308973,
+        "loop_top2_variance_frac": 0.36816782932062153,
+        "loop_dims_90pct": 16.0,
+        "loop_mean_abs_corr": 0.37315296462920694
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.5672747046531232,
+        "n_corners": 7.0,
+        "circularity": 0.560118038663632,
+        "word_spread_over_diameter": 0.635697170254031,
+        "within_word_spread_over_diameter": 0.05648682961701863
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 8,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.640025122027943,
+        "gap_over_diameter": 0.32578426569678554,
+        "diameter": 20.381663024229532,
+        "planarity_top2": 0.6723892262299253,
+        "mean_min_distance": 6.256545349968392,
+        "mean_min_distance_over_diameter": 0.30696932544369265,
+        "turn_angle_std": 0.10071521100004557,
+        "turn_regularity": 0.908500209687716,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.300054273879989,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.293327180026226,
+        "pc2_variance_frac": 0.2321944413444219,
+        "closure_gap": 2.5897894452239045,
+        "closure_gap_over_diameter": 0.15549715319801666,
+        "diameter": 16.65489941109055,
+        "bbox_aspect": 1.1186113718560726,
+        "mean_min_distance": 1.1297746363835197,
+        "mean_min_distance_over_diameter": 0.06783437164629161,
+        "turn_angle_std": 0.15680410127242358,
+        "turn_regularity": 0.8644506004949781,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.40429088666877
+      },
+      "jpca": {
+        "omega": 118.72469951611849
+      },
+      "state_space": {
+        "corpus_effective_dim": 6.3170197449978875,
+        "corpus_top2_variance_frac": 0.525521621370648,
+        "corpus_dims_90pct": 14.0,
+        "corpus_mean_abs_corr": 0.3188082485530605,
+        "loop_effective_dim": 4.184574789821443,
+        "loop_top2_variance_frac": 0.6723892262299253,
+        "loop_dims_90pct": 10.0,
+        "loop_mean_abs_corr": 0.3329821606327271
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.4664419150415861,
+        "n_corners": 9.0,
+        "circularity": 0.7865310261867209,
+        "word_spread_over_diameter": 0.6257650527878547,
+        "within_word_spread_over_diameter": 0.9722631560706566
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 11,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.812974651599207,
+        "gap_over_diameter": 0.292674744901348,
+        "diameter": 19.861551954401087,
+        "planarity_top2": 0.7254888939630185,
+        "mean_min_distance": 6.428060656907834,
+        "mean_min_distance_over_diameter": 0.3236434228133644,
+        "turn_angle_std": 0.20220316348138712,
+        "turn_regularity": 0.8318061625325963,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.5011888858908493,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.23645845940936733,
+        "pc2_variance_frac": 0.23212863575359463,
+        "closure_gap": 3.0493511811432943,
+        "closure_gap_over_diameter": 0.22292704174119862,
+        "diameter": 13.678695762191827,
+        "bbox_aspect": 1.1049299021917247,
+        "mean_min_distance": 1.4994048998962008,
+        "mean_min_distance_over_diameter": 0.10961607202644161,
+        "turn_angle_std": 0.09640401916023349,
+        "turn_regularity": 0.9120725412571252,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.0542540708225832
+      },
+      "jpca": {
+        "omega": 132.6683501078485
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.612410878203408,
+        "corpus_top2_variance_frac": 0.46858709516296204,
+        "corpus_dims_90pct": 15.0,
+        "corpus_mean_abs_corr": 0.2856906486688321,
+        "loop_effective_dim": 3.697250076259499,
+        "loop_top2_variance_frac": 0.7254888939630185,
+        "loop_dims_90pct": 9.0,
+        "loop_mean_abs_corr": 0.4205669870061465
+      },
+      "shape": {
+        "polygon_order": 6.0,
+        "polygon_score": 0.8982957078642234,
+        "n_corners": 6.0,
+        "circularity": 0.9503842301907737,
+        "word_spread_over_diameter": 0.17941413513793958,
+        "within_word_spread_over_diameter": 0.7468426204519498
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 13,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.41698260136708,
+        "gap_over_diameter": 0.3225146369625558,
+        "diameter": 16.796082969704088,
+        "planarity_top2": 0.41570056297513097,
+        "mean_min_distance": 5.126913041571467,
+        "mean_min_distance_over_diameter": 0.3052445651059911,
+        "turn_angle_std": 0.1623248062245006,
+        "turn_regularity": 0.8603447114307324,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.1037294372853776,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.1617626761321797,
+        "pc2_variance_frac": 0.12355442178907214,
+        "closure_gap": 2.379439636400497,
+        "closure_gap_over_diameter": 0.2035952154332931,
+        "diameter": 11.687109794483888,
+        "bbox_aspect": 1.0286937806963676,
+        "mean_min_distance": 0.7877803285140496,
+        "mean_min_distance_over_diameter": 0.06740591492396761,
+        "turn_angle_std": 0.5714783394774312,
+        "turn_regularity": 0.6363434829986477,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.090730681849662
+      },
+      "jpca": {
+        "omega": 43.29351595292548
+      },
+      "state_space": {
+        "corpus_effective_dim": 13.020265015324066,
+        "corpus_top2_variance_frac": 0.28531709792125187,
+        "corpus_dims_90pct": 16.0,
+        "corpus_mean_abs_corr": 0.19186737934455558,
+        "loop_effective_dim": 8.722825191335039,
+        "loop_top2_variance_frac": 0.41570056297513097,
+        "loop_dims_90pct": 15.0,
+        "loop_mean_abs_corr": 0.4723836150722398
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.6816857841970839,
+        "n_corners": 8.0,
+        "circularity": 0.7012823769184189,
+        "word_spread_over_diameter": 0.5311508282027662,
+        "within_word_spread_over_diameter": 0.08036319735347472
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 17,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.5843544994108445,
+        "gap_over_diameter": 0.32935881583141013,
+        "diameter": 16.955230074270503,
+        "planarity_top2": 0.6924721902356037,
+        "mean_min_distance": 5.948333224564287,
+        "mean_min_distance_over_diameter": 0.35082586308226277,
+        "turn_angle_std": 0.1436550660041953,
+        "turn_regularity": 0.874389516319715,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.6777476835975587,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.5192098091262782,
+        "pc2_variance_frac": 0.07638853978416271,
+        "closure_gap": 3.7750990470865777,
+        "closure_gap_over_diameter": 0.3698676553461891,
+        "diameter": 10.2066211860379,
+        "bbox_aspect": 1.1224914093733986,
+        "mean_min_distance": 3.1216493212689174,
+        "mean_min_distance_over_diameter": 0.3058455158048937,
+        "turn_angle_std": 0.2885422903961268,
+        "turn_regularity": 0.7760707641908886,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.921255284049163
+      },
+      "jpca": {
+        "omega": 37.73576290755544
+      },
+      "state_space": {
+        "corpus_effective_dim": 3.4707104784761618,
+        "corpus_top2_variance_frac": 0.5955983489104408,
+        "corpus_dims_90pct": 12.0,
+        "corpus_mean_abs_corr": 0.4937460252457976,
+        "loop_effective_dim": 2.4883548720239514,
+        "loop_top2_variance_frac": 0.6924721902356037,
+        "loop_dims_90pct": 10.0,
+        "loop_mean_abs_corr": 0.5772753954913058
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.4270668864096068,
+        "n_corners": 9.0,
+        "circularity": 0.40460268305868335,
+        "word_spread_over_diameter": 0.9073252544711482,
+        "within_word_spread_over_diameter": 0.888462892482333
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 19,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.476752203218052,
+        "gap_over_diameter": 0.3619456643122009,
+        "diameter": 17.894266575967176,
+        "planarity_top2": 0.3225941610634501,
+        "mean_min_distance": 5.945447563974204,
+        "mean_min_distance_over_diameter": 0.33225433066696425,
+        "turn_angle_std": 0.1884103964696803,
+        "turn_regularity": 0.8414601580149612,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.0869339244790317,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.19438043281192094,
+        "pc2_variance_frac": 0.16745514692354965,
+        "closure_gap": 2.4350562718575905,
+        "closure_gap_over_diameter": 0.24647773502352022,
+        "diameter": 9.879416782311898,
+        "bbox_aspect": 1.245711146009217,
+        "mean_min_distance": 2.206966590992911,
+        "mean_min_distance_over_diameter": 0.22339037208595783,
+        "turn_angle_std": 0.6725514914661266,
+        "turn_regularity": 0.5978889170840529,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.7873633696151316
+      },
+      "jpca": {
+        "omega": 78.98069105627654
+      },
+      "state_space": {
+        "corpus_effective_dim": 10.173059260730739,
+        "corpus_top2_variance_frac": 0.3618355797354706,
+        "corpus_dims_90pct": 15.0,
+        "corpus_mean_abs_corr": 0.20672440300802097,
+        "loop_effective_dim": 11.039894363832957,
+        "loop_top2_variance_frac": 0.3225941610634501,
+        "loop_dims_90pct": 16.0,
+        "loop_mean_abs_corr": 0.33364931115339574
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.4620273541568476,
+        "n_corners": 10.0,
+        "circularity": 0.7118711600992695,
+        "word_spread_over_diameter": 0.8409157786447565,
+        "within_word_spread_over_diameter": 0.12052577082949817
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 23,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.698417729268006,
+        "gap_over_diameter": 0.3235977931758887,
+        "diameter": 17.609569191872335,
+        "planarity_top2": 0.41554929766641846,
+        "mean_min_distance": 5.969074195681168,
+        "mean_min_distance_over_diameter": 0.33896764484370145,
+        "turn_angle_std": 0.17235151868842316,
+        "turn_regularity": 0.8529864840528012,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.087930375677749,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.18947435504920196,
+        "pc2_variance_frac": 0.13430059513582407,
+        "closure_gap": 1.8403594678823325,
+        "closure_gap_over_diameter": 0.14463624892564014,
+        "diameter": 12.724054181109823,
+        "bbox_aspect": 1.2136496111812638,
+        "mean_min_distance": 1.1650649867822673,
+        "mean_min_distance_over_diameter": 0.09156397561650807,
+        "turn_angle_std": 0.4735235092444406,
+        "turn_regularity": 0.6786454330224816,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.1214965345732835
+      },
+      "jpca": {
+        "omega": 62.0059875315987
+      },
+      "state_space": {
+        "corpus_effective_dim": 11.4314840117544,
+        "corpus_top2_variance_frac": 0.3237749501850261,
+        "corpus_dims_90pct": 16.0,
+        "corpus_mean_abs_corr": 0.20013067941836496,
+        "loop_effective_dim": 8.955960917522194,
+        "loop_top2_variance_frac": 0.41554929766641846,
+        "loop_dims_90pct": 16.0,
+        "loop_mean_abs_corr": 0.388165269719957
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.7134202629818133,
+        "n_corners": 7.0,
+        "circularity": 0.6745456918874151,
+        "word_spread_over_diameter": 0.6781752047718942,
+        "within_word_spread_over_diameter": 0.12463174186657813
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 29,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 8.640997653256914,
+        "gap_over_diameter": 0.4244644638968901,
+        "diameter": 20.35741125164241,
+        "planarity_top2": 0.941306354582857,
+        "mean_min_distance": 4.823590510492498,
+        "mean_min_distance_over_diameter": 0.2369451818243018,
+        "turn_angle_std": 0.08806318753449985,
+        "turn_regularity": 0.9190642707671721,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.949370874620253,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.6334452218607521,
+        "pc2_variance_frac": 0.06299832853021729,
+        "closure_gap": 7.278414381035707,
+        "closure_gap_over_diameter": 0.42951742844464946,
+        "diameter": 16.945562389381955,
+        "bbox_aspect": 2.8311083754699,
+        "mean_min_distance": 0.7386638495084924,
+        "mean_min_distance_over_diameter": 0.04359040039717638,
+        "turn_angle_std": 0.07885742436095301,
+        "turn_regularity": 0.9269065378053424,
+        "n_corners": 28.0,
+        "mean_turn_angle": 3.0694367189930842
+      },
+      "jpca": {
+        "omega": 30.02024256019597
+      },
+      "state_space": {
+        "corpus_effective_dim": 2.4246977238084093,
+        "corpus_top2_variance_frac": 0.6964435503909694,
+        "corpus_dims_90pct": 10.0,
+        "corpus_mean_abs_corr": 0.596819092843698,
+        "loop_effective_dim": 1.161256325391767,
+        "loop_top2_variance_frac": 0.941306354582857,
+        "loop_dims_90pct": 1.0,
+        "loop_mean_abs_corr": 0.8910120713396157
+      },
+      "shape": {
+        "polygon_order": 4.0,
+        "polygon_score": 0.6363914724719391,
+        "n_corners": 6.0,
+        "circularity": 0.26913690194398093,
+        "word_spread_over_diameter": 0.35423623447355884,
+        "within_word_spread_over_diameter": 0.9073238407537914
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 31,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 4.824469267920973,
+        "gap_over_diameter": 0.2655466037003805,
+        "diameter": 18.168069938354325,
+        "planarity_top2": 0.4326370951870283,
+        "mean_min_distance": 5.678649296370113,
+        "mean_min_distance_over_diameter": 0.31256205615886623,
+        "turn_angle_std": 0.2042959027497758,
+        "turn_regularity": 0.8303607092880532,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.1465127640338064,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.2850186876489938,
+        "pc2_variance_frac": 0.17923347550689622,
+        "closure_gap": 1.6346951026621452,
+        "closure_gap_over_diameter": 0.11458124909847783,
+        "diameter": 14.266689493471944,
+        "bbox_aspect": 1.389925949037983,
+        "mean_min_distance": 1.5372492576021946,
+        "mean_min_distance_over_diameter": 0.10775094378451278,
+        "turn_angle_std": 0.5742185744484105,
+        "turn_regularity": 0.6352358028492895,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.1922351410131458
+      },
+      "jpca": {
+        "omega": 81.44716279357826
+      },
+      "state_space": {
+        "corpus_effective_dim": 7.398409793847102,
+        "corpus_top2_variance_frac": 0.46425216315589013,
+        "corpus_dims_90pct": 14.0,
+        "corpus_mean_abs_corr": 0.27127710049049386,
+        "loop_effective_dim": 8.13738530794595,
+        "loop_top2_variance_frac": 0.4326370951870283,
+        "loop_dims_90pct": 15.0,
+        "loop_mean_abs_corr": 0.35743043572195093
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.8470858885659371,
+        "n_corners": 6.0,
+        "circularity": 0.5563882058361261,
+        "word_spread_over_diameter": 0.9645999721610575,
+        "within_word_spread_over_diameter": 0.2716622371923343
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 37,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 5.444028232381228,
+        "gap_over_diameter": 0.32516662736407165,
+        "diameter": 16.742272343606288,
+        "planarity_top2": 0.37870888302521255,
+        "mean_min_distance": 5.172962042771352,
+        "mean_min_distance_over_diameter": 0.3089761017265291,
+        "turn_angle_std": 0.15458720650205132,
+        "turn_regularity": 0.8661104110356548,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.1671155014950965,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.16602853429945935,
+        "pc2_variance_frac": 0.13705565460393723,
+        "closure_gap": 1.84297378019414,
+        "closure_gap_over_diameter": 0.16656651246307108,
+        "diameter": 11.064491613239124,
+        "bbox_aspect": 1.0427285675491933,
+        "mean_min_distance": 0.9534057325063238,
+        "mean_min_distance_over_diameter": 0.08616805596070354,
+        "turn_angle_std": 0.6187864945174906,
+        "turn_regularity": 0.6177466907382796,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.1277206697496425
+      },
+      "jpca": {
+        "omega": 45.79804615896682
+      },
+      "state_space": {
+        "corpus_effective_dim": 11.937850222582306,
+        "corpus_top2_variance_frac": 0.3030841889033965,
+        "corpus_dims_90pct": 16.0,
+        "corpus_mean_abs_corr": 0.20299086899277302,
+        "loop_effective_dim": 9.698397128056726,
+        "loop_top2_variance_frac": 0.37870888302521255,
+        "loop_dims_90pct": 14.0,
+        "loop_mean_abs_corr": 0.5714989102848558
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.5258449137705105,
+        "n_corners": 7.0,
+        "circularity": 0.6199585174214598,
+        "word_spread_over_diameter": 0.6215798194291838,
+        "within_word_spread_over_diameter": 0.07954439806024703
+      }
+    },
+    {
+      "task": "sixteen_word_mixed_ns",
+      "seed": 53,
+      "summary_seed": "b",
+      "summary_steps": 113,
+      "n_geometry_trials": 8,
+      "full_space": {
+        "gap": 6.038358108435766,
+        "gap_over_diameter": 0.33895476017498705,
+        "diameter": 17.81464318518033,
+        "planarity_top2": 0.4136660104192268,
+        "mean_min_distance": 6.069098055663738,
+        "mean_min_distance_over_diameter": 0.3406803039823165,
+        "turn_angle_std": 0.1843987241275113,
+        "turn_regularity": 0.8443102644649091,
+        "n_corners": 28.0,
+        "mean_turn_angle": 2.0132139682807724,
+        "hidden_size": 128
+      },
+      "pca_2d": {
+        "pc1_variance_frac": 0.17148787401350546,
+        "pc2_variance_frac": 0.15596709680683382,
+        "closure_gap": 2.815968662205138,
+        "closure_gap_over_diameter": 0.24310464178700925,
+        "diameter": 11.583360323791295,
+        "bbox_aspect": 1.1260901932849063,
+        "mean_min_distance": 1.2984939578356016,
+        "mean_min_distance_over_diameter": 0.11209993659340796,
+        "turn_angle_std": 0.5717139589386983,
+        "turn_regularity": 0.636248087199818,
+        "n_corners": 28.0,
+        "mean_turn_angle": 1.7716912957696833
+      },
+      "jpca": {
+        "omega": 60.241079783412125
+      },
+      "state_space": {
+        "corpus_effective_dim": 11.017969696981526,
+        "corpus_top2_variance_frac": 0.3274549708203393,
+        "corpus_dims_90pct": 16.0,
+        "corpus_mean_abs_corr": 0.20690786361978533,
+        "loop_effective_dim": 8.528945434474506,
+        "loop_top2_variance_frac": 0.4136660104192268,
+        "loop_dims_90pct": 14.0,
+        "loop_mean_abs_corr": 0.31623249686479077
+      },
+      "shape": {
+        "polygon_order": 3.0,
+        "polygon_score": 0.5150469468738714,
+        "n_corners": 7.0,
+        "circularity": 0.7288953439330416,
+        "word_spread_over_diameter": 0.4585485873921559,
+        "within_word_spread_over_diameter": 0.24927533020770237
+      }
+    }
+  ]
+}
