@@ -24,10 +24,11 @@ sys.path[:0] = [
     str(REPO / "scripts" / "sweep"),
     str(REPO / "scripts" / "paper_figures" / "lib"),
 ]
+from rnn.variant import act, DALE, EXP, FIGS, RELU  # noqa: E402
 from probe_utils import BURN, N_PROBE, build_stream_with_word_meta, cv_cc_logreg  # noqa: E402
 
-RICH = REPO / "experiments" / "sgd_2d_100x100_rich"
-OUT = REPO / "paper" / "figures" / "compare" / "fig_history_vs_pcs_units.jpg"
+RICH = EXP / "sgd_2d_100x100_rich"
+OUT = FIGS / "compare" / "fig_history_vs_pcs_units.jpg"
 
 
 def build_stream(v):
@@ -56,7 +57,7 @@ def eval_run(args):
     h = np.zeros(H)
     X = np.empty((L - BURN, H), dtype=np.float64)
     for t in range(L):
-        h = np.tanh(Wxh[:, seq[t]] + Whh @ h + bh)
+        h = act(Wxh[:, seq[t]] + Whh @ h + bh)
         if t >= BURN:
             X[t - BURN] = h
 
@@ -83,11 +84,11 @@ def eval_run(args):
 
 def main():
     t0 = time.perf_counter()
-    ph = json.loads((REPO / "experiments/sgd_2d_100x100_4rep/dfa_h_100x100_4rep.json").read_text(encoding="utf-8"))
+    ph = json.loads((EXP / "sgd_2d_100x100_4rep/dfa_h_100x100_4rep.json").read_text(encoding="utf-8"))
     orc = json.loads((RICH / "oracles.json").read_text(encoding="utf-8"))
     vocabs = {v["vid"]: v for v in ph["vocabs"]}
 
-    dfa_target = 48
+    dfa_target = 36 if (RELU and not DALE) else 48
     configs = [
         (16,  [1, 2, 3, 4, 6, 8, 10, 12, 14, 16]),
         (100, [1, 2, 4, 6, 8, 12, 16, 24, 36, 50, 75, 100]),
@@ -126,9 +127,10 @@ def main():
         }
 
     # Cache for plot_100x100_rich.py Fig 5 H-I
+    h_tight, h_ample = configs[0][0], configs[1][0]
     cache_payload = {
         str(H_tgt): {"ks": all_res[H_tgt][0], "runs": all_res[H_tgt][1], "oracles": all_orc[H_tgt]}
-        for H_tgt in (16, 100)
+        for H_tgt in (h_tight, h_ample)
     }
     (RICH / "history_vs_pcs.json").write_text(json.dumps(cache_payload), encoding="utf-8")
     print("Cached", RICH / "history_vs_pcs.json", flush=True)
@@ -148,8 +150,8 @@ def main():
     ]
 
     for ax, (H_tgt, title_lbl, panel_lbl) in zip(axs, [
-        (16,  "Tight capacity: H = 16, DFA = 48 (DFA/H = 3)",      "A"),
-        (100, "Ample capacity: H = 100, DFA = 48 (DFA/H = 0.48)",  "B"),
+        (h_tight, f"Tight capacity: H = {h_tight}, DFA = {dfa_target} (DFA/H = {dfa_target / h_tight:.2g})", "A"),
+        (h_ample, f"Ample capacity: H = {h_ample}, DFA = {dfa_target} (DFA/H = {dfa_target / h_ample:.2g})", "B"),
     ]):
         ks, rlist = all_res[H_tgt]
         ks_arr = np.array(ks, float)

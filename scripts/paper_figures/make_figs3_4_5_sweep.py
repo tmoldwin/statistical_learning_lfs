@@ -622,6 +622,8 @@ def fig5_training(d):
 # ------------------------------------------------------------------ Fig 4: tries and lookback
 
 def fig4_lookback(d, dfa_row=48, h_tight=16, h_ample=100):
+    if RELU and not DALE:
+        dfa_row, h_tight, h_ample = 36, 16, 100
     A = arrays(d)
     runs, s_ = A["runs"], A["solved"]
     orc = d.get("oracles") or {}
@@ -634,12 +636,43 @@ def fig4_lookback(d, dfa_row=48, h_tight=16, h_ample=100):
     bold = dict(fontsize=11.5, fontweight="bold", pad=8)
 
     ax = r0[0]
-    for k in (1, 2, 3, 4):
-        y = np.array([peak_minus_final(r, f"k{k}") for r in runs])
-        x, m, se = binned(A["ratio"][s_], y[s_], EDGES)
-        ax.errorbar(x, m, se, fmt="-o", color=K_COLS[k], ms=4, lw=2, capsize=2, label=f"{k} back")
-    ratio_axis(ax); ax.set_ylabel("post-peak decay (peak − final)"); ax.set_title("Forgetting of earlier letters", **bold)
+    # C: 2x2 sub-grid (1..4 back) via inset_axes inside Panel C, comparing peak (dashed) vs final (solid)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title("Peak vs. final k-back decoding", **bold)
+    ax.set_xlabel("capacity load  DFA / H", labelpad=14)
+    ax.set_ylabel("decoding (chance-corr.)", labelpad=18)
     label(ax, "C", x=-0.2)
+    rects_c = [
+        [0.02, 0.54, 0.45, 0.43], [0.53, 0.54, 0.45, 0.43],
+        [0.02, 0.03, 0.45, 0.43], [0.53, 0.03, 0.45, 0.43],
+    ]
+    for idx_k, k in enumerate((1, 2, 3, 4)):
+        axc = ax.inset_axes(rects_c[idx_k])
+        yp = np.array([max((s.get(f"k{k}", np.nan) for s in r.get("snaps", [])), default=np.nan) for r in runs], float)
+        yf = np.array([F(r, f"k{k}") for r in runs], float)
+        xp, mp, _ = binned(A["ratio"][s_], yp[s_], EDGES)
+        xf, mf, _ = binned(A["ratio"][s_], yf[s_], EDGES)
+        axc.plot(xp, mp, "--", color=K_COLS[k], lw=1.7, label="peak")
+        axc.plot(xf, mf, "-",  color=K_COLS[k], lw=2.0, label="final")
+        axc.fill_between(xp, mf, mp, color=K_COLS[k], alpha=0.22, lw=0)
+        if orc:
+            o = np.array([orc[str(r["vid"])][f"k{k}"] for r in runs], float)
+            xo, mo, _ = binned(A["ratio"][s_], o[s_], EDGES)
+            axc.plot(xo, mo, ":", color="#666666", lw=1.1)
+        axc.axvline(1.0, color=DIAG, ls="--", lw=0.9, alpha=0.75)
+        axc.set_xscale("log")
+        axc.set_xlim(0.07, 6.0); axc.set_ylim(0.0, 1.05)
+        axc.set_xticks([0.2, 1, 5])
+        axc.set_xticklabels(["0.2", "1", "5"] if idx_k >= 2 else [], fontsize=7.8)
+        axc.set_yticks([0.0, 0.5, 1.0])
+        axc.set_yticklabels(["0", ".5", "1"] if idx_k % 2 == 0 else [], fontsize=7.8)
+        axc.grid(True, alpha=0.20)
+        axc.text(0.06, 0.10, f"{k} back", transform=axc.transAxes, fontsize=8.2,
+                 fontweight="bold", color=K_COLS[k], va="bottom", ha="left")
+        if idx_k == 0:
+            axc.legend(frameon=False, loc="lower right", fontsize=7.2, handlelength=1.4, borderpad=0.1)
 
     ax = r0[1]
     for k in (1, 2, 3, 4):
@@ -698,10 +731,11 @@ def fig4_lookback(d, dfa_row=48, h_tight=16, h_ample=100):
         ("k1_out", "#CB181D", "^", "prev 1-back"),
         ("k2_out", "#FB6A4A", "^", "prev 2-back"),
     ]
-    for ax_p, H_key, ttl_p, lb_p, k_cut, x_brk, x_full, xticks_k in [
+    gh_specs = [
         (G_[2, 0], "16",  "Top-k PCs: tight (H = 16)",  "G", 14, 15.3, 16.6, [1, 4, 8, 12, 14]),
         (G_[2, 1], "100", "Top-k PCs: ample (H = 100)", "H", 36, 39.2, 42.5, [1, 8, 16, 24, 36]),
-    ]:
+    ]
+    for ax_p, H_key, ttl_p, lb_p, k_cut, x_brk, x_full, xticks_k in gh_specs:
         entry = hp_data.get(H_key)
         if entry:
             ks_arr = np.array(entry["ks"], float)
