@@ -45,3 +45,18 @@ def rate_kw(x: np.ndarray) -> dict:
     if RELU:
         return {"cmap": "Greys", "vmin": 0.0, "vmax": float(np.percentile(x, 99))}
     return {"cmap": "RdBu_r", "vmin": -1, "vmax": 1}
+
+
+try:
+    from matplotlib.container import ErrorbarContainer
+    from matplotlib.legend import Legend
+    from matplotlib.legend_handler import HandlerLine2D
+
+    class _NoErrbarHandler(HandlerLine2D):
+        """Render ErrorbarContainer legend entries as clean line+marker without errorbars."""
+        def create_artists(self, legend, orig_handle, xdescent, ydescent, width, height, fontsize, trans):
+            return super().create_artists(legend, orig_handle[0], xdescent, ydescent, width, height, fontsize, trans)
+
+    Legend.update_default_handler_map({ErrorbarContainer: _NoErrbarHandler()})
+except Exception:
+    pass
