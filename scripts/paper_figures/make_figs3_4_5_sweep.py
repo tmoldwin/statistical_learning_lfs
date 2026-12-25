@@ -621,9 +621,9 @@ def fig5_training(d):
 
 # ------------------------------------------------------------------ Fig 4: tries and lookback
 
-def fig4_lookback(d, dfa_row=48, h_tight=16, h_ample=100):
-    if RELU and not DALE:
-        dfa_row, h_tight, h_ample = 36, 16, 100
+def fig4_lookback(d, dfa_row=None, h_tight=16, h_ample=100):
+    if dfa_row is None:
+        dfa_row = 36 if (RELU and not DALE) else 48
     A = arrays(d)
     runs, s_ = A["runs"], A["solved"]
     orc = d.get("oracles") or {}
@@ -811,7 +811,8 @@ def fig4_lookback(d, dfa_row=48, h_tight=16, h_ample=100):
         ce = np.array([r["ce_curve"] for r in rr], float)
         axc = ax.twinx(); axc.spines["right"].set_visible(True)
         axc.plot(ev, np.nanmean(ce, 0), color="#E07B00", ls=":", lw=2.0)
-        axc.set_ylim(3.1, 0.0); axc.set_ylabel("val CE / char (inverted)", color="#E07B00")
+        ce_top = 0.85 if len(d["vocabs"][0]["chars"]) == 2 else 3.1
+        axc.set_ylim(ce_top, 0.0); axc.set_ylabel("val CE / char (inverted)", color="#E07B00")
         axc.tick_params(axis="y", colors="#E07B00")
         ax.set_xscale("log"); ax.set_ylim(-0.03, 1.05); ax.set_xlim(30, d["total_steps"])
         ax.set_xlabel("training iteration"); ax.set_ylabel("decoding (chance-corr.) / accuracy")

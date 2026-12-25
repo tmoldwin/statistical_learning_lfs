@@ -4,7 +4,7 @@ Grid:
   - Minimal DFA states: 4, 8, 12, ..., 100  (25 linear steps, 2 distinct prefix-free binary vocabs each = 50 vocabs)
   - Hidden size H:      4, 8, 12, ..., 100  (25 linear steps)
   - Total models:       50 x 25 = 1,250 unconstrained ReLU RNNs (2 GPU buckets of B = 625 on RTX 5060)
-  - Training:           vanilla SGD, LR = 0.01, T_BPTT = 16, grad clip [-5, 5], 40,000 steps
+  - Training:           SGD with cosine LR 0.01 -> 0.001, T_BPTT = 16, grad clip [-5, 5], 60,000 steps
 
 Saves exact same schema as experiments/relu_paper/sgd_2d_100x100_rich/ into:
   experiments/relu_paper/binary_100x100/{vocabs.json, bucket_0.json, bucket_1.json,
@@ -13,6 +13,7 @@ Saves exact same schema as experiments/relu_paper/sgd_2d_100x100_rich/ into:
 from __future__ import annotations
 
 import json
+import math
 import os
 import random
 import sys
@@ -40,13 +41,14 @@ DFA_TARGETS = list(range(4, 101, 4))
 H_VALUES = list(range(4, 101, 4))
 N_REPS = 2
 LR = 0.01
+LR_MIN = 0.001
 T_BPTT = 16
-TOTAL_STEPS = 40_000
+TOTAL_STEPS = 60_000
 EVAL_EVERY = 1000
 TARGET_ACC = 0.97
 GEN_LEN = 800
 BURN = 100
-SNAP_STEPS = [0, 500, 2000, 6000, 15000, 25000, 40000]
+SNAP_STEPS = [0, 500, 2000, 6000, 15000, 30000, 45000, 60000]
 
 OUT_ROOT = REPO / "experiments" / "relu_paper" / "binary_100x100"
 OUT_JSON = OUT_ROOT / "rich.json"
@@ -120,7 +122,7 @@ def run_bucket(bucket_hs, bucket_vocabs, meta_list, device, pool, tag, w_path):
     from run_2d_dfa_h_linear_gpu import compute_word_accuracy
 
     @torch.jit.script
-    def train_relu_jit(Wxh, Whh, Why, bh, by, h, h_mask, stream, lr: float, start_step: int, n_steps: int, T: int):
+    def train_relu_jit(Wxh, Whh, Why, bh, by, h, h_mask, stream, lr0: float, lr_min: float, total_steps: int, start_step: int, n_steps: int, T: int):
         B, H, V = Wxh.size(0), Wxh.size(1), Why.size(1)
         hs = torch.empty((T + 1, B, H), device=Wxh.device, dtype=Wxh.dtype)
         ps = torch.empty((T, B, V), device=Wxh.device, dtype=Wxh.dtype)
@@ -133,10 +135,11 @@ def run_bucket(bucket_hs, bucket_vocabs, meta_list, device, pool, tag, w_path):
         bidx = torch.arange(B, device=Wxh.device)
 
         for s in range(n_steps):
-            p = (start_step + s) * T
+            step_g = start_step + s
+            p = step_g * T
             hs[0] = h
             for t in range(T):
-                x = stream[:, p + t]
+                x = stream[:, p + t].long()
                 pre = Wxh[bidx, :, x] + torch.bmm(Whh, h.unsqueeze(-1)).squeeze(-1) + bh
                 h = torch.relu(pre.clamp(-50.0, 50.0)) * h_mask
                 hs[t + 1] = h
@@ -145,8 +148,8 @@ def run_bucket(bucket_hs, bucket_vocabs, meta_list, device, pool, tag, w_path):
 
             dWxh.zero_(); dWhh.zero_(); dWhy.zero_(); dbh.zero_(); dby.zero_(); dhnext.zero_()
             for t in range(T - 1, -1, -1):
-                x = stream[:, p + t]
-                y = stream[:, p + t + 1]
+                x = stream[:, p + t].long()
+                y = stream[:, p + t + 1].long()
                 dy = ps[t]
                 dy[bidx, y] -= 1.0
                 ht = hs[t + 1]
@@ -160,6 +163,7 @@ def run_bucket(bucket_hs, bucket_vocabs, meta_list, device, pool, tag, w_path):
                 dWhh.baddbmm_(dhraw.unsqueeze(-1), hprev.unsqueeze(1))
                 dhnext = torch.bmm(Whh.transpose(1, 2), dhraw.unsqueeze(-1)).squeeze(-1)
 
+            lr = lr_min + 0.5 * (lr0 - lr_min) * (1.0 + math.cos(3.14159265 * float(step_g) / float(total_steps)))
             Wxh.add_(dWxh.clamp_(-5.0, 5.0), alpha=-lr)
             Whh.add_(dWhh.clamp_(-5.0, 5.0), alpha=-lr)
             Why.add_(dWhy.clamp_(-5.0, 5.0), alpha=-lr)
@@ -209,7 +213,7 @@ def run_bucket(bucket_hs, bucket_vocabs, meta_list, device, pool, tag, w_path):
     B = len(jobs)
     t0 = time.perf_counter()
     stream_len = TOTAL_STEPS * T_BPTT + 1
-    streams_np = np.zeros((B, stream_len), dtype=np.int64)
+    streams_np = np.zeros((B, stream_len), dtype=np.uint8)
     probe_max = max(len(meta_list[v["vid"]]["seq_idx"]) for v in bucket_vocabs)
     probe_np = np.zeros((B, probe_max), dtype=np.int64)
     h_mask_np = np.zeros((B, H_pad), dtype=np.float32)
@@ -220,7 +224,10 @@ def run_bucket(bucket_hs, bucket_vocabs, meta_list, device, pool, tag, w_path):
         wv = v["words"]
         n_draw = (stream_len // max(min(len(w) for w in wv), 1)) + 32
         txt = "".join(wv[i] for i in rng_s.integers(0, len(wv), size=n_draw))
-        streams_np[b] = [c2i[c] for c in txt[:stream_len]]
+        lut = np.zeros(128, dtype=np.uint8)
+        for ch_, ci_ in c2i.items():
+            lut[ord(ch_)] = ci_
+        streams_np[b] = lut[np.frombuffer(txt[:stream_len].encode("ascii"), dtype=np.uint8)]
         sp = meta_list[v["vid"]]["seq_idx"]
         probe_np[b, : len(sp)] = sp
         h_mask_np[b, :H] = 1.0
@@ -258,7 +265,7 @@ def run_bucket(bucket_hs, bucket_vocabs, meta_list, device, pool, tag, w_path):
         prev = 0
         for step in milestones:
             if step > prev:
-                h = train_relu_jit(Wxh, Whh, Why, bh, by, h, h_mask, stream, LR, prev, step - prev, T_BPTT)
+                h = train_relu_jit(Wxh, Whh, Why, bh, by, h, h_mask, stream, LR, LR_MIN, TOTAL_STEPS, prev, step - prev, T_BPTT)
                 prev = step
             need_eval = step in eval_steps
             need_snap = step in SNAP_STEPS
